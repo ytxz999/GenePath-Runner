@@ -368,9 +368,11 @@
 
 /* ------------------------------------------------------------- marquee --- */
 
+/* A wider fade than the base layer, so items dissolve at the edges instead of
+   being sliced mid-glyph. */
 .marquee {
-  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
 }
 
 .marquee:focus-within .marquee__track {
