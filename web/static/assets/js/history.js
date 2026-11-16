@@ -188,18 +188,23 @@
     }
   }
 
+  function paintStatusButtons() {
+    Array.prototype.slice
+      .call($("statusFilter").querySelectorAll("button"))
+      .forEach(function (btn) {
+        const active = btn.getAttribute("data-status") === state.status;
+        btn.classList.toggle("is-active", active);
+        // The group is a set of independent toggles, not a tablist, so the
+        // pressed state has to be announced explicitly.
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+  }
+
   function setStatusFilter(status) {
     state.status = status;
     state.offset = 0;
     syncUrl();
-    Array.prototype.slice
-      .call($("statusFilter").querySelectorAll("button"))
-      .forEach(function (btn) {
-        btn.classList.toggle(
-          "is-active",
-          btn.getAttribute("data-status") === status
-        );
-      });
+    paintStatusButtons();
     load();
   }
 
@@ -207,14 +212,11 @@
     Array.prototype.slice
       .call($("statusFilter").querySelectorAll("button"))
       .forEach(function (btn) {
-        btn.classList.toggle(
-          "is-active",
-          btn.getAttribute("data-status") === state.status
-        );
         btn.addEventListener("click", function () {
           setStatusFilter(btn.getAttribute("data-status"));
         });
       });
+    paintStatusButtons();
 
     $("searchInput").value = state.q;
     let searchTimer = null;

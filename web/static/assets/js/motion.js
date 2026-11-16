@@ -117,7 +117,10 @@
       el.dataset.splitReady = "1";
       const text = el.textContent || "";
       el.textContent = "";
-      el.classList.add("split");
+      // NOTE: this used to add "split", which is ALSO the two-column layout
+      // class from pages.css. A heading carrying both became a grid container
+      // and collapsed to nothing. The effect class is namespaced to avoid it.
+      el.classList.add("is-split");
       const frag = document.createDocumentFragment();
       let index = 0;
       const parts = text.split(/(\s+)/);

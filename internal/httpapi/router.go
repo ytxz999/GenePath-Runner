@@ -192,10 +192,18 @@ func securityHeaders(dev bool) gin.HandlerFunc {
 	}
 }
 
+// notFoundPage is served on any unknown route. The stylesheet is a real asset
+// rather than an inline <style> block, because the production CSP is
+// style-src 'self' and would otherwise strip the styling entirely.
 const notFoundPage = `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>页面不存在 · GenePath</title>
-<style>body{font-family:system-ui,sans-serif;background:#f6f7f9;color:#1b2436;display:grid;place-items:center;height:100vh;margin:0}
-.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:40px 48px;box-shadow:0 8px 30px rgba(20,30,60,.06);text-align:center}
-h1{margin:0 0 8px;font-size:20px}p{margin:0 0 20px;color:#5b6577;font-size:14px}
-a{color:#2547b8;text-decoration:none;font-weight:600}</style></head>
-<body><div class="card"><h1>404 · 页面不存在</h1><p>你访问的地址没有对应的页面。</p><a href="/">返回工作台</a></div></body></html>`
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面不存在 · GenePath Runner</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/404.css"></head>
+<body><div class="notfound" role="main">
+<span class="notfound__mark" aria-hidden="true">404</span>
+<h1>页面不存在</h1>
+<p>你访问的地址没有对应的页面，可能已被移动或删除。</p>
+<a href="/">返回工作台</a>
+</div></body></html>`

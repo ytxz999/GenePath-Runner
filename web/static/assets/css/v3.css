@@ -1,0 +1,1226 @@
+/* ==========================================================================
+   GenePath Runner — v3 visual layer
+   Loaded after tokens/app/pages/polish/v2. Purely additive: it deepens the
+   existing components (depth, glass, gradient accents, motion primitives)
+   without renaming or removing anything from v2.
+
+   Rollback: delete this file plus the matching <link rel="stylesheet"
+   href="/assets/css/v3.css" /> and <script src="/assets/js/v3.js"> tags.
+   ========================================================================== */
+
+:root {
+  --v3-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v3-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --v3-glass: rgba(255, 255, 255, 0.74);
+  --v3-glass-strong: rgba(255, 255, 255, 0.88);
+  --v3-ink: #0b1327;
+  --v3-line-soft: rgba(19, 32, 61, 0.07);
+  --v3-accent-a: #3150dd;
+  --v3-accent-b: #0f9d97;
+  --v3-grad-accent: linear-gradient(120deg, #4a68ef 0%, #3150dd 52%, #0f9d97 118%);
+  --v3-grad-ink: linear-gradient(112deg, #101c38 0%, #2740b4 54%, #0b8f8a 100%);
+  /* Layered elevation: a tight contact shadow, a wide ambient one, and a
+     hairline highlight on top so light cards keep a crisp edge on dark bg. */
+  --v3-elev-1: 0 1px 2px rgba(11, 20, 42, 0.05), 0 10px 26px -20px rgba(11, 20, 42, 0.4);
+  --v3-elev-2: 0 1px 2px rgba(11, 20, 42, 0.06), 0 18px 40px -26px rgba(11, 20, 42, 0.46);
+  --v3-elev-3: 0 1px 2px rgba(11, 20, 42, 0.07), 0 28px 60px -34px rgba(11, 20, 42, 0.55);
+  --v3-glow-accent: 0 10px 30px -18px rgba(49, 80, 221, 0.75);
+  --v3-glow-teal: 0 10px 30px -18px rgba(16, 163, 160, 0.7);
+  /* Grain: a tiny feTurbulence tile keeps the flat panels from looking plastic.
+     Served as a data: URI, which the production CSP allows via img-src. */
+  --v3-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------- environment -- */
+
+/* A slow, GPU-cheap drift over the existing ambient radials. Animating the
+   transform of the fixed layer instead of background-position keeps this off
+   the paint path. */
+.workspace::before {
+  animation: v3-aurora 42s ease-in-out infinite alternate;
+}
+
+@keyframes v3-aurora {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.09) translate3d(-1.6%, 1.2%, 0);
+  }
+}
+
+/* Film grain above the workspace content (below the sidebar, which is a
+   sibling of .workspace). pointer-events none, so it never blocks input. */
+.workspace::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image: var(--v3-grain);
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+.workspace > * {
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(49, 80, 221, 0.16);
+  color: var(--v3-ink);
+}
+
+/* ------------------------------------------------------------- sidebar -- */
+
+.sidebar {
+  isolation: isolate;
+}
+
+/* A top-down sheen so the navy rail reads as a lit surface, not a flat block. */
+.sidebar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 36% at 0% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(90% 30% at 100% 100%, rgba(45, 192, 184, 0.16), transparent 64%);
+}
+
+.brand-mark {
+  box-shadow: 0 10px 22px -12px rgba(49, 80, 221, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  position: relative;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 12px;
+  background: conic-gradient(from 140deg, rgba(74, 104, 239, 0.5), rgba(45, 192, 184, 0.45), rgba(74, 104, 239, 0.5));
+  filter: blur(7px);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+.brand-text strong {
+  letter-spacing: -0.01em;
+}
+
+.nav__item {
+  position: relative;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
+    transform 220ms var(--v3-ease);
+}
+
+.nav__item:hover {
+  transform: translateX(2px);
+}
+
+.nav__item svg {
+  transition: transform 220ms var(--v3-ease-spring), color var(--dur) var(--ease);
+}
+
+.nav__item:hover svg {
+  transform: scale(1.08);
+}
+
+/* Active row gets an inner light rather than a heavier background. */
+.nav__item.is-active {
+  background: linear-gradient(96deg, rgba(74, 104, 239, 0.26), rgba(74, 104, 239, 0.08) 72%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 24px -20px rgba(0, 0, 0, 0.9);
+}
+
+.nav__item.is-active::before {
+  box-shadow: 0 0 12px rgba(45, 192, 184, 0.9);
+}
+
+.nav__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.provider-card {
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.dot--live,
+.dot--idle {
+  position: relative;
+}
+
+.provider-card .dot {
+  box-shadow: 0 0 0 3px rgba(240, 179, 87, 0.14);
+}
+
+.provider-card .dot--live {
+  box-shadow: 0 0 0 3px rgba(45, 192, 184, 0.18);
+}
+
+.avatar {
+  background: var(--v3-grad-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px -12px rgba(49, 80, 221, 0.9);
+}
+
+/* -------------------------------------------------------------- topbar -- */
+
+.topbar {
+  backdrop-filter: saturate(150%) blur(14px);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  transition: box-shadow 260ms var(--ease), background 260ms var(--ease);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(49, 80, 221, 0.2) 22%, rgba(16, 163, 160, 0.2) 62%, transparent);
+  pointer-events: none;
+}
+
+.topbar.is-scrolled {
+  background: var(--v3-glass-strong);
+  box-shadow: 0 10px 30px -26px rgba(11, 20, 42, 0.7);
+}
+
+.topbar__eyebrow .sep {
+  opacity: 0.45;
+  margin: 0 2px;
+}
+
+.scroll-progress {
+  box-shadow: 0 0 12px rgba(74, 104, 239, 0.9), 0 0 3px rgba(16, 163, 160, 0.9);
+  height: 2px;
+}
+
+/* ---------------------------------------------------------- page header -- */
+
+/* Gradient-filled text only works while the heading owns its own text node.
+   motion.js splits headings into <span> children, and a clipped background on
+   the parent is not painted behind descendants — the title would vanish. The
+   :has() guard flips the treatment off the moment the split runs. */
+.page-head h2 {
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+  text-wrap: balance;
+}
+
+.page-head h2:not(:has(*)) {
+  background: var(--v3-grad-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-head p {
+  max-width: 76ch;
+}
+
+.page-head h2::after {
+  height: 3px;
+  width: 54px;
+  background: var(--v3-grad-accent);
+  box-shadow: 0 3px 12px -4px rgba(49, 80, 221, 0.6);
+}
+
+.section-head h3 {
+  letter-spacing: -0.012em;
+}
+
+.section-head__hint {
+  color: var(--text-3);
+}
+
+/* --------------------------------------------------------------- cards -- */
+
+.card {
+  border-color: var(--line);
+  box-shadow: var(--v3-elev-1);
+  transition: box-shadow 300ms var(--ease), border-color 300ms var(--ease),
+    transform 300ms var(--v3-ease);
+}
+
+.card:hover {
+  box-shadow: var(--v3-elev-2);
+}
+
+.card__head {
+  position: relative;
+}
+
+.card__title {
+  letter-spacing: -0.008em;
+}
+
+/* A specular sheen that follows the pointer across any spotlight surface.
+   Reuses the --mx/--my custom properties that motion.js already maintains. */
+.flow-step::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms var(--ease);
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0) 62%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.flow-step {
+  overflow: hidden;
+}
+
+.flow-step:hover::after {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------- hero --- */
+
+.hero-strip {
+  background:
+    radial-gradient(120% 160% at 88% -10%, rgba(74, 104, 239, 0.5), transparent 58%),
+    radial-gradient(90% 130% at 8% 120%, rgba(16, 163, 160, 0.4), transparent 62%),
+    linear-gradient(126deg, #070f1e 0%, #0c1834 40%, #082636 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-strip::before {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.16) 1px, transparent 0),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px, 44px 44px;
+  mask-image: radial-gradient(120% 140% at 92% 0%, #000 0%, transparent 76%);
+  filter: none;
+  width: auto;
+  height: auto;
+  inset: 0;
+  border-radius: 0;
+  animation: none;
+}
+
+/* Shimmering gradient sweep across the headline. Runs on the background
+   position rather than a transform so the glyph clip stays intact. */
+.hero-strip h3 {
+  background: linear-gradient(
+    96deg,
+    #ffffff 8%,
+    #cedbfe 34%,
+    #9ff0ea 50%,
+    #cedbfe 64%,
+    #ffffff 92%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: v3-shimmer 9s linear infinite;
+}
+
+@keyframes v3-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: -220% 50%;
+  }
+}
+
+.hero-strip__eyebrow {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Contrast fix. pages.css gave the hero CTA a white fill with dark ink, but the
+   v2 layer swapped in a #4a68ef→#0f9d97 gradient and left the ink dark — that
+   combination measured 1.9–3.3:1. White ink on the same gradient is 4.7:1+. */
+.hero-strip__actions .btn--primary {
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(9, 20, 48, 0.28);
+  box-shadow: var(--v3-glow-accent), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.hero-strip__actions .btn--primary svg {
+  color: #fff;
+}
+
+.hero-strip__actions .btn--primary:hover {
+  color: #fff;
+  box-shadow: 0 14px 34px -14px rgba(74, 104, 239, 1), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* -------------------------------------------------------------- buttons -- */
+
+.btn {
+  transition: background 200ms var(--ease), border-color 200ms var(--ease),
+    color 200ms var(--ease), box-shadow 260ms var(--ease), transform 180ms var(--v3-ease);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.btn--primary {
+  box-shadow: 0 6px 16px -12px rgba(49, 80, 221, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 14px 28px -16px rgba(49, 80, 221, 1), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.btn--teal {
+  box-shadow: 0 6px 16px -12px rgba(16, 163, 160, 0.9);
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.menu__item:focus-visible {
+  outline: 2px solid var(--indigo-500);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(74, 104, 239, 0.16);
+}
+
+.icon-btn {
+  transition: background 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--v3-ease);
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Click ripple, injected by v3.js on .btn/.icon-btn/.quick-item/.chip. */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%);
+  transform: scale(0);
+  opacity: 0.85;
+  animation: v3-ripple 620ms var(--v3-ease) forwards;
+}
+
+.btn--secondary .ripple,
+.btn--ghost .ripple,
+.icon-btn .ripple,
+.chip .ripple,
+.quick-item .ripple {
+  background: radial-gradient(circle, rgba(74, 104, 239, 0.28), rgba(74, 104, 239, 0) 70%);
+}
+
+@keyframes v3-ripple {
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ kpi -- */
+
+.kpi {
+  box-shadow: var(--v3-elev-1);
+  transition: box-shadow 320ms var(--ease), border-color 320ms var(--ease),
+    transform 320ms var(--v3-ease);
+}
+
+.kpi:hover {
+  box-shadow: var(--v3-elev-3);
+  border-color: rgba(49, 80, 221, 0.22);
+}
+
+.kpi__value {
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+}
+
+.kpi--accent .kpi__value,
+.kpi:hover .kpi__value {
+  color: var(--indigo-700);
+}
+
+.kpi--accent .kpi__value:not(:has(*)),
+.kpi:hover .kpi__value:not(:has(*)) {
+  background: var(--v3-grad-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.kpi__num {
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi__label svg {
+  color: var(--text-3);
+}
+
+.kpi__foot svg {
+  opacity: 0.8;
+}
+
+/* ----------------------------------------------------------- flow steps -- */
+
+.flow {
+  position: relative;
+}
+
+.flow-step {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(250, 251, 254, 0.92));
+  box-shadow: var(--v3-elev-1);
+  transition: box-shadow 320ms var(--ease), border-color 320ms var(--ease),
+    transform 320ms var(--v3-ease);
+}
+
+.flow-step:hover {
+  box-shadow: var(--v3-elev-2), 0 0 0 1px rgba(49, 80, 221, 0.1);
+  border-color: rgba(49, 80, 221, 0.2);
+}
+
+.flow-step__index {
+  background: var(--v3-grad-accent);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 18px -12px rgba(49, 80, 221, 0.95);
+  position: relative;
+}
+
+.flow-step h4 {
+  transition: color 220ms var(--ease);
+}
+
+.flow-step:hover h4 {
+  color: var(--indigo-700);
+}
+
+.flow-step__tag {
+  border: 1px solid rgba(16, 163, 160, 0.18);
+  background: linear-gradient(96deg, var(--teal-100), rgba(217, 244, 241, 0.4));
+}
+
+/* Dashed connector between the three steps (desktop only). */
+@media (min-width: 901px) {
+  .flow-step::before {
+    content: "";
+    position: absolute;
+    top: 31px;
+    right: -8px;
+    width: 8px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-strong), transparent);
+    z-index: 2;
+  }
+}
+
+/* -------------------------------------------------------------- tables -- */
+
+.table thead th {
+  background: linear-gradient(180deg, rgba(251, 251, 253, 0.98), rgba(245, 246, 249, 0.92));
+  backdrop-filter: blur(6px);
+  color: var(--text-3);
+  letter-spacing: 0.055em;
+}
+
+.table tbody tr {
+  transition: background 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+
+.table tbody tr:hover {
+  box-shadow: inset 2px 0 0 var(--indigo-500);
+}
+
+.table tbody tr:hover td {
+  color: var(--text);
+}
+
+.table-wrap {
+  scrollbar-gutter: stable;
+}
+
+.cell-mono,
+.hash-cell {
+  letter-spacing: 0.01em;
+}
+
+.table__row-title {
+  transition: color 180ms var(--ease);
+}
+
+tr:hover .table__row-title {
+  color: var(--indigo-700);
+}
+
+/* -------------------------------------------------------------- charts -- */
+
+.activity__fill {
+  animation: v3-rise 640ms var(--v3-ease) backwards;
+}
+
+@keyframes v3-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.activity__bar {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .activity__bar:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .activity__bar::after {
+    content: attr(data-value);
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translate(-50%, 4px);
+    margin-bottom: 4px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--navy-900);
+    color: #dbe4fb;
+    font-size: 10.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms var(--ease), transform 220ms var(--v3-ease);
+    z-index: 3;
+  }
+}
+
+.donut svg {
+  animation: v3-orbit 900ms var(--v3-ease) backwards;
+}
+
+@keyframes v3-orbit {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-90deg) scale(1);
+  }
+}
+
+.donut svg circle {
+  transition: stroke-dashoffset 720ms var(--v3-ease);
+}
+
+.donut__center strong {
+  background: var(--v3-grad-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.status-list__row {
+  transition: transform 200ms var(--v3-ease);
+}
+
+.status-list__row:hover {
+  transform: translateX(2px);
+}
+
+.term-chart__fill {
+  animation: v3-sweep 700ms var(--v3-ease) backwards;
+  box-shadow: 0 6px 14px -10px rgba(49, 80, 221, 0.8);
+}
+
+@keyframes v3-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.term-chart__fill {
+  transform-origin: left center;
+}
+
+.term-chart__row {
+  transition: transform 200ms var(--v3-ease);
+}
+
+.term-chart__row:hover {
+  transform: translateX(2px);
+}
+
+.hit-bar__fill {
+  background: linear-gradient(90deg, var(--teal-500), var(--teal-400));
+  box-shadow: 0 0 10px -3px rgba(16, 163, 160, 0.7);
+}
+
+.source-row__bar i {
+  box-shadow: 0 0 10px -4px rgba(49, 80, 221, 0.8);
+}
+
+.swatch {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+/* ------------------------------------------------------- pills & chips --- */
+
+.badge {
+  letter-spacing: 0.006em;
+}
+
+.badge--succeeded {
+  box-shadow: inset 0 0 0 1px rgba(15, 127, 88, 0.1);
+}
+
+.badge--running,
+.badge--queued {
+  box-shadow: inset 0 0 0 1px rgba(49, 80, 221, 0.1);
+}
+
+.chip {
+  transition: background 180ms var(--ease), border-color 180ms var(--ease),
+    color 180ms var(--ease), transform 180ms var(--v3-ease), box-shadow 180ms var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+}
+
+.chip--active {
+  background: var(--indigo-700);
+  border-color: var(--indigo-700);
+  color: #fff;
+  box-shadow: 0 8px 18px -12px rgba(49, 80, 221, 0.9);
+}
+
+.chip__count {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.chip:not(.chip--active) .chip__count {
+  background: var(--bg-sunken);
+}
+
+.meta-pill {
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease),
+    transform 180ms var(--v3-ease);
+}
+
+.meta-pill:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--v3-elev-1);
+}
+
+.gene-tag {
+  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.gene-tag:hover {
+  background: var(--indigo-50);
+  border-color: var(--indigo-200);
+  color: var(--indigo-700);
+}
+
+.segmented {
+  box-shadow: inset 0 1px 2px rgba(11, 20, 42, 0.05);
+}
+
+.segmented button.is-active {
+  box-shadow: 0 1px 2px rgba(11, 20, 42, 0.07), 0 6px 14px -10px rgba(11, 20, 42, 0.5);
+}
+
+/* ------------------------------------------------------------ results --- */
+
+.verdict {
+  box-shadow: var(--v3-elev-1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.verdict::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 180% at 100% 0%, rgba(45, 192, 184, 0.14), transparent 62%);
+}
+
+/* results.js emits `verdict--ok` on the healthy branch, but no stylesheet ever
+   defined it — the default case was the only unstyled one. */
+.verdict--ok {
+  border-left-color: var(--teal-500);
+  background: linear-gradient(
+    96deg,
+    rgba(16, 163, 160, 0.1),
+    rgba(49, 80, 221, 0.06) 55%,
+    transparent
+  );
+}
+
+.verdict--ok::after {
+  background: radial-gradient(120% 180% at 100% 0%, rgba(45, 192, 184, 0.2), transparent 62%);
+}
+
+/* Keep the copy above the decorative wash above. */
+.verdict__text {
+  position: relative;
+  z-index: 1;
+}
+
+.verdict__head {
+  color: var(--text);
+}
+
+.verdict__body code {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.stat-strip {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 248, 251, 0.9));
+  box-shadow: var(--v3-elev-1);
+}
+
+.stat-strip > div {
+  transition: background 200ms var(--ease);
+}
+
+.stat-strip > div:hover {
+  background: rgba(74, 104, 239, 0.045);
+}
+
+.stat-strip .v:not(:has(*)) {
+  background: var(--v3-grad-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hash-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.hash-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 40%, rgba(120, 160, 255, 0.18) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: v3-shine 6.5s ease-in-out 1s infinite;
+}
+
+@keyframes v3-shine {
+  0%,
+  62% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.hash-box code {
+  position: relative;
+  z-index: 1;
+}
+
+.hash-box .dot {
+  box-shadow: 0 0 8px rgba(45, 192, 184, 0.9);
+  position: relative;
+  z-index: 1;
+}
+
+.timeline::before {
+  background: linear-gradient(180deg, var(--indigo-200), var(--teal-100) 60%, transparent);
+}
+
+.timeline__item::before {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9);
+  transition: transform 220ms var(--v3-ease-spring);
+}
+
+.timeline__item:hover::before {
+  transform: scale(1.18);
+}
+
+.timeline__item--success::before {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 10px rgba(15, 127, 88, 0.5);
+}
+
+.timeline__item--error::before {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 10px rgba(185, 54, 43, 0.5);
+}
+
+.thr {
+  transition: background 200ms var(--ease);
+}
+
+.thr:hover {
+  background: linear-gradient(96deg, rgba(49, 80, 221, 0.12), transparent 82%);
+}
+
+.card__divider {
+  background: linear-gradient(90deg, var(--line), rgba(16, 163, 160, 0.18) 40%, transparent 85%);
+}
+
+.artifact-list__item {
+  transition: background 180ms var(--ease), padding-left 200ms var(--v3-ease);
+}
+
+.artifact-list__item:hover {
+  background: rgba(74, 104, 239, 0.045);
+}
+
+.artifact-list__link svg {
+  transition: transform 200ms var(--v3-ease-spring);
+}
+
+.artifact-list__link:hover svg {
+  transform: translateY(-1px);
+}
+
+.note-list code {
+  background: var(--bg-sunken);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* -------------------------------------------------------------- history -- */
+
+.history-stats__item {
+  background: var(--v3-glass);
+  box-shadow: var(--v3-elev-1);
+  transition: transform 260ms var(--v3-ease), box-shadow 260ms var(--ease),
+    border-color 260ms var(--ease);
+}
+
+.history-stats__item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--v3-elev-2);
+  border-color: rgba(49, 80, 221, 0.18);
+}
+
+.history-stats__item strong {
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.history-stats__item strong.is-mono {
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.filter-bar {
+  backdrop-filter: blur(8px);
+  border-bottom-color: var(--line);
+}
+
+.row-actions .icon-btn {
+  border-radius: 7px;
+}
+
+/* ----------------------------------------------------------------- new --- */
+
+.card:has(.check-grid) .check:hover {
+  border-color: var(--indigo-200);
+  background: var(--indigo-50);
+}
+
+.check {
+  transition: background 180ms var(--ease), border-color 180ms var(--ease),
+    color 180ms var(--ease), transform 180ms var(--v3-ease), box-shadow 180ms var(--ease);
+}
+
+.check:hover {
+  transform: translateY(-1px);
+}
+
+.check:has(input:checked) {
+  box-shadow: 0 6px 16px -14px rgba(49, 80, 221, 0.9);
+}
+
+.textarea-wrap .textarea:focus {
+  box-shadow: 0 0 0 3px rgba(74, 104, 239, 0.12);
+}
+
+.gene-counter strong {
+  transition: color 200ms var(--ease);
+}
+
+.sample-row .chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.mini-btn {
+  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.summary-list__row {
+  transition: background 180ms var(--ease);
+}
+
+.notice {
+  transition: border-color 200ms var(--ease);
+}
+
+.notice--info {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* --------------------------------------------------------------- states -- */
+
+.skeleton {
+  background: linear-gradient(90deg, #e9edf6 8%, #f7f9fd 18%, #e9edf6 33%);
+  background-size: 200% 100%;
+}
+
+.empty__icon {
+  position: relative;
+  background: linear-gradient(180deg, #fff, var(--bg-sunken));
+  box-shadow: inset 0 1px 0 #fff, var(--v3-elev-1);
+}
+
+.empty__icon::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 16px;
+  border: 1px dashed rgba(49, 80, 221, 0.18);
+  pointer-events: none;
+}
+
+.empty h4 {
+  letter-spacing: -0.01em;
+}
+
+.spinner {
+  border-color: rgba(49, 80, 221, 0.18);
+  border-top-color: var(--indigo-600);
+}
+
+.toast {
+  background: var(--v3-glass-strong);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--v3-elev-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.toast::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--indigo-500);
+}
+
+.toast--success::before {
+  background: var(--success);
+}
+
+.toast--error::before {
+  background: var(--danger);
+}
+
+.menu {
+  background: var(--v3-glass-strong);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--v3-elev-3);
+  animation: v3-menu-in 180ms var(--v3-ease);
+}
+
+@keyframes v3-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+
+.menu__item {
+  transition: background 160ms var(--ease), transform 160ms var(--v3-ease);
+}
+
+.menu__item:hover {
+  transform: translateX(1px);
+}
+
+/* --------------------------------------------------------------- footer -- */
+
+.footer {
+  backdrop-filter: blur(4px);
+}
+
+.footer code {
+  color: var(--text-2);
+}
+
+.footer__dot {
+  box-shadow: 0 0 6px rgba(45, 192, 184, 0.5);
+}
+
+/* --------------------------------------------------------------- code --- */
+
+code {
+  font-feature-settings: "calt" 0;
+}
+
+.kbd {
+  box-shadow: 0 1px 0 rgba(11, 20, 42, 0.04);
+}
+
+/* ------------------------------------------------------- stagger helper -- */
+
+[data-stagger] > * {
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* ------------------------------------------------------- v3.js states --- */
+
+/* Rows replay this whenever a renderer swaps the table body. v3.js removes and
+   re-adds the class after a forced reflow so the same node animates twice. */
+.row-in {
+  animation: v3-row-in 320ms var(--v3-ease) both;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+
+@keyframes v3-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Copy affordance: the click target itself acknowledges the copy, in addition
+   to the toast that ui.js already raises. */
+.is-copied {
+  animation: v3-copied 900ms var(--v3-ease);
+}
+
+@keyframes v3-copied {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 163, 160, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 3px rgba(16, 163, 160, 0.32);
+  }
+}
+
+/* Pointer tilt, driven by --rx/--ry from v3.js. The transform stays off until
+   the first pointermove so static rendering is untouched. */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+}
+
+[data-tilt].is-tilting {
+  transition: transform 120ms linear;
+}
+
+[data-tilt]:not(.is-tilting) {
+  transition: transform 420ms var(--v3-ease);
+}
+
+/* Scroll parallax, driven by --py from v3.js. */
+[data-parallax] {
+  transform: translate3d(0, var(--py, 0px), 0);
+  will-change: transform;
+}
+
+/* Split headline: the effect class is namespaced to `is-split` precisely
+   because `split` is the two-column layout from pages.css. Keeping the two
+   apart is what stops <h2 data-split> from turning into a grid container. */
+.is-split {
+  display: inline;
+}
+
+/* ------------------------------------------------------------- reduced -- */
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace::before,
+  .hero-strip h3,
+  .hash-box::after,
+  .activity__fill,
+  .donut svg,
+  .term-chart__fill,
+  .row-in,
+  .is-copied,
+  .menu {
+    animation: none !important;
+  }
+
+  [data-tilt],
+  [data-parallax],
+  .nav__item:hover,
+  .nav__item:hover svg,
+  .kpi:hover,
+  .flow-step:hover,
+  .history-stats__item:hover,
+  .status-list__row:hover,
+  .term-chart__row:hover,
+  .chip:hover,
+  .meta-pill:hover,
+  .btn:active,
+  .icon-btn:hover,
+  .check:hover {
+    transform: none !important;
+  }
+
+  .workspace::after {
+    opacity: 0.18;
+  }
+}
+
+/* ----------------------------------------------------------- responsive -- */
+
+@media (max-width: 900px) {
+  .flow-step::before {
+    display: none;
+  }
+
+  .workspace::after {
+    opacity: 0.24;
+  }
+
+  .hero-strip h3 {
+    animation: none;
+    background-position: 0% 50%;
+  }
+}
+
+@media (max-width: 620px) {
+  .page-head h2::after {
+    width: 40px;
+    height: 2.5px;
+  }
+
+  .history-stats__item,
+  .kpi {
+    box-shadow: var(--v3-elev-1);
+  }
+}

@@ -35,8 +35,13 @@
 
   /* Text */
   --text: #121a2c;
+  /* Alias kept for the v2 layer, which referenced --text-1 before it existed.
+     Without it the declaration was invalid and the colour silently inherited. */
+  --text-1: #121a2c;
   --text-2: #4c5670;
-  --text-3: #7d879b;
+  /* Was #7d879b (3.61:1 on white — below the 4.5:1 body-text floor). The
+     darker value keeps the muted feel and reaches 4.69:1. */
+  --text-3: #6b7488;
   --text-inv: #eef2fb;
   --text-inv-2: #9fadc9;
 
@@ -61,6 +66,10 @@
   /* Shape */
   --radius-xs: 4px;
   --radius-sm: 6px;
+  /* --radius-md is referenced by the v2 layer (verdict, history stats); it was
+     never declared, so those declarations were dropped and the corners
+     computed to 0. Keep it as an alias of the base radius. */
+  --radius-md: 10px;
   --radius: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;

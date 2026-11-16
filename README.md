@@ -293,8 +293,8 @@ internal/
 web/
   embed.go                  go:embed 整个前端
   static/                   index.html / new.html / results.html / history.html
-    assets/css/             tokens / app / pages / polish
-    assets/js/              api / ui / 各页面脚本（原生 ES2020）
+    assets/css/             tokens / app / pages / polish / v2 / v3 / 404（独立 404 页）
+    assets/js/              api / ui / motion / v3 / 各页面脚本（原生 ES2020）
 docs/
   API.md  DESIGN.md  testing.md  screens/
 Dockerfile  docker-compose.yml  Makefile  .github/workflows/ci.yml

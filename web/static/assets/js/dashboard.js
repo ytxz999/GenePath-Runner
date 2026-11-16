@@ -152,6 +152,9 @@
         wrap.classList.add("activity__bar--today");
       }
       wrap.title = day.day + " · " + day.count + " 次运行";
+      // Read by the CSS tooltip (`content: attr(data-value)`), so the hover
+      // label needs no inline style and survives the production CSP.
+      wrap.dataset.value = day.count + " 次";
 
       const fill = document.createElement("div");
       fill.className = "activity__fill";

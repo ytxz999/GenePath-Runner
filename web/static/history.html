@@ -11,9 +11,11 @@
     <link rel="stylesheet" href="/assets/css/pages.css" />
     <link rel="stylesheet" href="/assets/css/polish.css" />
     <link rel="stylesheet" href="/assets/css/v2.css" />
+    <link rel="stylesheet" href="/assets/css/v3.css" />
     <script src="/assets/js/api.js" defer></script>
     <script src="/assets/js/ui.js" defer></script>
     <script src="/assets/js/motion.js" defer></script>
+    <script src="/assets/js/v3.js" defer></script>
     <script src="/assets/js/history.js" defer></script>
   </head>
   <body class="app">
@@ -122,12 +124,12 @@
         </div>
 
         <div class="history-head">
-          <div class="segmented" id="statusFilter" role="tablist" aria-label="按状态筛选">
-            <button type="button" data-status="" class="is-active">全部</button>
-            <button type="button" data-status="succeeded">已完成</button>
-            <button type="button" data-status="failed">失败</button>
-            <button type="button" data-status="queued">排队中</button>
-            <button type="button" data-status="interrupted">中断</button>
+          <div class="segmented" id="statusFilter" role="group" aria-label="按状态筛选">
+            <button type="button" data-status="" class="is-active" aria-pressed="true">全部</button>
+            <button type="button" data-status="succeeded" aria-pressed="false">已完成</button>
+            <button type="button" data-status="failed" aria-pressed="false">失败</button>
+            <button type="button" data-status="queued" aria-pressed="false">排队中</button>
+            <button type="button" data-status="interrupted" aria-pressed="false">中断</button>
           </div>
 
           <div class="input-group">
