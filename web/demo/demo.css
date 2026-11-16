@@ -1,0 +1,86 @@
+/* Styles that only exist in the static GitHub Pages demo. Kept apart from
+   polish.css so the shipped application never pays for demo-only chrome. */
+
+.has-demo-bar body {
+  padding-bottom: 44px;
+}
+
+.demo-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: 44px;
+  background: rgba(11, 27, 51, 0.96);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #dbe4f2;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.demo-bar__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+.demo-bar__text {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-bar__link {
+  flex: none;
+  color: #a8c0e8;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(168, 192, 232, 0.35);
+  padding-bottom: 1px;
+}
+
+.demo-bar__link:hover {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+.demo-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #d8ddf7;
+  border-radius: 10px;
+  background: #f4f6ff;
+  color: #3c4670;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.demo-note strong {
+  flex: none;
+  color: #2d3a8c;
+  font-weight: 600;
+}
+
+@media (max-width: 620px) {
+  .demo-bar {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .demo-note {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

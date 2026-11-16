@@ -1,9 +1,38 @@
-﻿# GenePath Runner
+# GenePath Runner
 
 > 把一组基因变成一份可复现的富集分析记录。
 > 输入基因 → 调用 g:Profiler → 保存原始请求/响应、结果、数据源版本 → 导出 HTML / Markdown / manifest 报告。
 
 GenePath Runner 是一个**围绕 g:Profiler 的运行记录与可复现性平台**：它不重新实现富集算法，只负责把"谁、用什么输入、什么参数、在哪个数据源版本下、得到了什么"完整地留下来，并且能被第三方复核。
+
+## 在线演示（只读静态快照）
+
+**https://ytxz999.github.io/GenePath-Runner/**
+
+GitHub Pages 只能托管静态文件、跑不了 Go 后端，所以线上版本是一份**只读快照**：
+
+- 页面就是仓库里这套真实前端，数据取自一次真实运行（2026-10-30，g:Profiler 数据源 `e114_eg62_p19_9dc92ac8`）导出的 API 快照；
+- 可以浏览工作台、运行历史、结果表格与图表，下载当时真实生成的 HTML / Markdown / manifest 报告；
+- 输入框能体验实时校验与哈希计算——哈希规则与后端 `internal/gene.Hash` 逐字节一致——但**提交不会写入数据**，也不会调用上游；
+- 页面底部常驻提示条说明这是快照，不把演示数据伪装成实时结果。
+
+需要完整功能（真实提交、重跑、写库）请用下面的"本地快速开始"，或看 `docs/deploy.md` 里的真实部署方式。
+
+快照的生成与更新：
+
+```bash
+# 1. 本地起一个真实实例，跑几次分析
+go run ./cmd/server -addr 127.0.0.1:8092 -db run3.db
+
+# 2. 抓取 API 快照（含 5 类归档产物）
+go run ./cmd/democtl capture -base http://127.0.0.1:8092 -out web/demo/fixtures
+
+# 3. 构建静态包并本地预览（会模拟 GitHub Pages 的 404 路由）
+go run ./cmd/democtl build -out dist
+go run ./cmd/democtl serve -dir dist -addr 127.0.0.1:8099
+
+# 4. 提交 fixtures 后由 .github/workflows/pages.yml 自动发布
+```
 
 ![工作台](docs/screens/p4-dashboard.png)
 

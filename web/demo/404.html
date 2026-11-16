@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GenePath Runner · 正在打开快照</title>
+    <style>
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #f5f7fa;
+        color: #0b1b33;
+        font: 14px/1.6 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      main {
+        text-align: center;
+        padding: 24px;
+      }
+      p {
+        color: #5b6478;
+      }
+      a {
+        color: #4f46e5;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>正在打开 GenePath Runner 静态演示…</p>
+      <p><a href="index.html" id="fallback">如果页面没有自动跳转，点这里</a></p>
+    </main>
+    <script>
+      // GitHub Pages answers unknown paths with this file, which is exactly what
+      // the demo needs: the app's client-side routes (/runs/<id>, /new, /history)
+      // become real page loads on the static bundle.
+      //
+      // Redirect targets must be resolved against the *site root*, not the 404
+      // URL: for /GenePath-Runner/runs/run_x a relative "results.html" would
+      // resolve to /GenePath-Runner/runs/results.html and loop forever.
+      (function () {
+        "use strict";
+
+        var path = window.location.pathname.replace(/\/+$/, "");
+        var route = path.match(/^(.*?)\/runs\/([^/]+)$/);
+        var base;
+        var target;
+
+        if (route) {
+          base = route[1] + "/";
+          target = "results.html?id=" + encodeURIComponent(decodeURIComponent(route[2]));
+        } else if (/^(.*?)\/new$/.test(path)) {
+          base = path.replace(/\/new$/, "") + "/";
+          target = "new.html";
+        } else if (/^(.*?)\/history$/.test(path)) {
+          base = path.replace(/\/history$/, "") + "/";
+          target = "history.html";
+        } else {
+          base = path.replace(/\/[^/]*$/, "") + "/";
+          target = "index.html";
+        }
+
+        var destination = base + target + window.location.hash;
+        var fallback = document.getElementById("fallback");
+        if (fallback) fallback.setAttribute("href", destination);
+
+        window.location.replace(destination);
+      })();
+    </script>
+  </body>
+</html>

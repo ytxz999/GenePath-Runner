@@ -38,3 +38,8 @@ artifacts/
 
 # throwaway databases and scratch space for screenshots / capture helper
 .tmp/
+
+# static demo bundle built by cmd/democtl
+dist/
+.chrome-demo*/
+

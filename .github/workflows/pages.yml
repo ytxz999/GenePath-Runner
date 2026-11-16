@@ -1,0 +1,66 @@
+name: demo
+
+# Publishes the read-only static snapshot of the UI to GitHub Pages.
+# The bundle is generated from web/static + web/demo/fixtures, so the pages are
+# always the real front-end and the data is always a captured real run.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/static/**"
+      - "web/demo/**"
+      - "cmd/democtl/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Test the demo tooling
+        run: go test ./cmd/democtl/
+
+      - name: Build the static bundle
+        run: |
+          go run ./cmd/democtl build -out dist
+          du -sh dist
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/fixtures/runs.json
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: deploy to pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

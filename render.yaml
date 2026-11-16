@@ -1,0 +1,22 @@
+# Render Blueprint draft for GenePath Runner.
+# NOT verified against a live Render account -- treat it as a starting point and
+# follow docs/deploy.md. The key requirement is a persistent disk: SQLite plus
+# the artifacts/ directory must survive restarts.
+services:
+  - type: web
+    name: genepath-runner
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: GENEPATH_ADDR
+        value: 0.0.0.0:8080
+      - key: GENEPATH_DB
+        value: /data/genepath.db
+      - key: GENEPATH_ARTIFACTS
+        value: /data/artifacts
+    disk:
+      name: genepath-data
+      mountPath: /data
+      sizeGB: 1
