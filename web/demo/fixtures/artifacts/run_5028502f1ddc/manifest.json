@@ -1,0 +1,5120 @@
+{
+  "project": "GenePath Runner",
+  "schema_version": "1.0",
+  "run_id": "run_5028502f1ddc",
+  "label": "DNA 损伤应答 — 验收运行",
+  "status": "succeeded",
+  "outcome": "enriched",
+  "input_hash": "bab8f9850e06f38345c4dd9cab525f4d4fb5b637a3b48efd34251dd3bce015ff",
+  "hash_algorithm": "sha256",
+  "organism": "hsapiens",
+  "organism_label": "Homo sapiens",
+  "input_genes": [
+    "RAD51",
+    "BRCA1",
+    "ATM",
+    "CHEK2",
+    "TP53",
+    "MDM2"
+  ],
+  "input_gene_count": 6,
+  "parameters": {
+    "significance": "0.05",
+    "correction": "g_SCS",
+    "background": "annotated",
+    "sources": [
+      "GO:BP",
+      "KEGG"
+    ]
+  },
+  "data_source": "g:Profiler",
+  "data_source_endpoint": "https://biit.cs.ut.ee/gprofiler/api/gost/profile/",
+  "data_version": "e114_eg62_p19_9dc92ac8",
+  "created_at": "2026-10-30T21:15:11.5638358+08:00",
+  "started_at": "2026-10-30T21:15:11.5716831+08:00",
+  "finished_at": "2026-10-30T21:15:14.3093322+08:00",
+  "duration_ms": 2745,
+  "upstream_http_status": 200,
+  "request_snapshot": {
+    "all_results": false,
+    "domain_scope": "annotated",
+    "no_evidences": false,
+    "organism": "hsapiens",
+    "query": [
+      "RAD51",
+      "BRCA1",
+      "ATM",
+      "CHEK2",
+      "TP53",
+      "MDM2"
+    ],
+    "significance_threshold_method": "g_SCS",
+    "sources": [
+      "GO:BP",
+      "KEGG"
+    ],
+    "user_threshold": 0.05
+  },
+  "response_snapshot": {
+    "meta": {
+      "genes_metadata": {
+        "ambiguous": {},
+        "duplicates": [],
+        "failed": [],
+        "query": {
+          "query_1": {
+            "ensgs": [
+              "ENSG00000051180",
+              "ENSG00000012048",
+              "ENSG00000149311",
+              "ENSG00000183765",
+              "ENSG00000141510",
+              "ENSG00000135679"
+            ],
+            "mapping": {
+              "ATM": [
+                "ENSG00000149311"
+              ],
+              "BRCA1": [
+                "ENSG00000012048"
+              ],
+              "CHEK2": [
+                "ENSG00000183765"
+              ],
+              "MDM2": [
+                "ENSG00000135679"
+              ],
+              "RAD51": [
+                "ENSG00000051180"
+              ],
+              "TP53": [
+                "ENSG00000141510"
+              ]
+            }
+          }
+        }
+      },
+      "query_metadata": {
+        "all_results": false,
+        "aresolve": {},
+        "combined": false,
+        "domain_scope": "annotated",
+        "highlight": null,
+        "measure_underrepresentation": false,
+        "no_evidences": false,
+        "no_iea": false,
+        "numeric_ns": "ENTREZGENE_ACC",
+        "ordered": false,
+        "organism": "hsapiens",
+        "queries": {
+          "query_1": [
+            "RAD51",
+            "BRCA1",
+            "ATM",
+            "CHEK2",
+            "TP53",
+            "MDM2"
+          ]
+        },
+        "significance_threshold_method": "g_SCS",
+        "sources": [
+          "GO:BP",
+          "KEGG"
+        ],
+        "user_threshold": 0.05
+      },
+      "result_metadata": {
+        "GO:BP": {
+          "domain_size": 20972,
+          "number_of_terms": 24546,
+          "threshold": 0.000059
+        },
+        "KEGG": {
+          "domain_size": 8716,
+          "number_of_terms": 586,
+          "threshold": 0.000989
+        }
+      },
+      "timestamp": "2026-10-30T13:15:11.636313+00:00",
+      "version": "e114_eg62_p19_9dc92ac8"
+    },
+    "result": [
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a ionizing radiation stimulus. Ionizing radiation is radiation with sufficient energy to remove electrons from atoms and may arise from spontaneous decay of unstable isotopes, resulting in alpha and beta particles and gamma rays. Ionizing radiation also includes X-rays.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 25697,
+        "group_id": 3,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to ionizing radiation",
+        "native": "GO:0071479",
+        "p_value": 9.409741404622678e-13,
+        "parents": [
+          "GO:0010212",
+          "GO:0071478"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.08571428571428572,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 15574,
+        "term_size": 70
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a gamma radiation stimulus. Gamma radiation is a form of electromagnetic radiation (EMR) or light emission of a specific frequency produced from sub-atomic particle interaction, such as electron-positron annihilation and radioactive decay. Gamma rays are generally characterized as EMR having the highest frequency and energy, and also the shortest wavelength, within the electromagnetic radiation spectrum.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 25698,
+        "group_id": 3,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "IEA"
+          ],
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to gamma radiation",
+        "native": "GO:0071480",
+        "p_value": 9.889847111809517e-12,
+        "parents": [
+          "GO:0010332",
+          "GO:0071479"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.19230769230769232,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 15575,
+        "term_size": 26
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a ionizing radiation stimulus. Ionizing radiation is radiation with sufficient energy to remove electrons from atoms and may arise from spontaneous decay of unstable isotopes, resulting in alpha and beta particles and gamma rays. Ionizing radiation also includes X-rays.\" [PMID:12509526]",
+        "effective_domain_size": 20972,
+        "goshv": 13948,
+        "group_id": 3,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IDA",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "response to ionizing radiation",
+        "native": "GO:0010212",
+        "p_value": 5.3909876523005936e-11,
+        "parents": [
+          "GO:0009314"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.044444444444444446,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3825,
+        "term_size": 135
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an electromagnetic radiation stimulus. Electromagnetic radiation is a propagating wave in space with electric and magnetic components. These components oscillate at right angles to each other and to the direction of propagation.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 25696,
+        "group_id": 3,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to radiation",
+        "native": "GO:0071478",
+        "p_value": 2.813437885246503e-10,
+        "parents": [
+          "GO:0009314",
+          "GO:0071214"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.03389830508474576,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 15573,
+        "term_size": 177
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a gamma radiation stimulus. Gamma radiation is a form of electromagnetic radiation (EMR) or light emission of a specific frequency produced from sub-atomic particle interaction, such as electron-positron annihilation and radioactive decay. Gamma rays are generally characterized as EMR having the highest frequency and energy, and also the shortest wavelength, within the electromagnetic radiation spectrum.\" [GOC:tair_curators]",
+        "effective_domain_size": 20972,
+        "goshv": 14017,
+        "group_id": 3,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "IEA"
+          ],
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "response to gamma radiation",
+        "native": "GO:0010332",
+        "p_value": 3.1824578850312303e-10,
+        "parents": [
+          "GO:0010212"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.1,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3894,
+        "term_size": 50
+      },
+      {
+        "description": "\"A cascade of processes induced by the detection of DNA damage within a cell.\" [GOC:go_curators]",
+        "effective_domain_size": 20972,
+        "goshv": 19824,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP"
+          ]
+        ],
+        "name": "signal transduction in response to DNA damage",
+        "native": "GO:0042770",
+        "p_value": 4.6146525461052947e-10,
+        "parents": [
+          "GO:0006974",
+          "GO:0035556"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.03125,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 9701,
+        "term_size": 192
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an abiotic (non-living) stimulus.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 25465,
+        "group_id": 3,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to abiotic stimulus",
+        "native": "GO:0071214",
+        "p_value": 1.2989234059409339e-8,
+        "parents": [
+          "GO:0009628",
+          "GO:0104004"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.018018018018018018,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 15342,
+        "term_size": 333
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an environmental stimulus.\" [GOC:dos]",
+        "effective_domain_size": 20972,
+        "goshv": 28078,
+        "group_id": 3,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to environmental stimulus",
+        "native": "GO:0104004",
+        "p_value": 1.2989234059409339e-8,
+        "parents": [
+          "GO:0051716"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.018018018018018018,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 17955,
+        "term_size": 333
+      },
+      {
+        "description": "\"A signal transduction process that contributes to a DNA damage checkpoint.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 10150,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "DNA damage checkpoint signaling",
+        "native": "GO:0000077",
+        "p_value": 2.299303794715863e-8,
+        "parents": [
+          "GO:0031570",
+          "GO:0042770"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.043478260869565216,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 27,
+        "term_size": 115
+      },
+      {
+        "description": "\"A signaling process that controls cell cycle progression in response to changes in DNA structure by monitoring the integrity of the DNA. The DNA integrity checkpoint begins with detection of DNA damage, defects in DNA structure or DNA replication, and progresses through signal transduction and ends with cell cycle effector processes.\" [GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 16884,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "DNA integrity checkpoint signaling",
+        "native": "GO:0031570",
+        "p_value": 3.3718745126145864e-8,
+        "parents": [
+          "GO:0000075"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.04032258064516129,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 6761,
+        "term_size": 124
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of cell cycle phase transition.\" [GOC:mtg_cell_cycle, GOC:TermGenie, PMID:22841721]",
+        "effective_domain_size": 20972,
+        "goshv": 30567,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ]
+        ],
+        "name": "regulation of cell cycle phase transition",
+        "native": "GO:1901987",
+        "p_value": 6.256737849454769e-8,
+        "parents": [
+          "GO:0010564",
+          "GO:0044770"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.013888888888888888,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20444,
+        "term_size": 432
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an electromagnetic radiation stimulus. Electromagnetic radiation is a propagating wave in space with electric and magnetic components. These components oscillate at right angles to each other and to the direction of propagation.\" [GOC:jl, Wikipedia:Electromagnetic_radiation]",
+        "effective_domain_size": 20972,
+        "goshv": 13427,
+        "group_id": 3,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IDA",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "response to radiation",
+        "native": "GO:0009314",
+        "p_value": 6.256737849454769e-8,
+        "parents": [
+          "GO:0009628"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.013888888888888888,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3304,
+        "term_size": 432
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of a cellular response to stress. Cellular response to stress is a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus indicating the organism is under stress. The stress is usually, but not necessarily, exogenous (e.g. temperature, humidity, ionizing radiation).\" [GOC:dhl]",
+        "effective_domain_size": 20972,
+        "goshv": 26757,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "regulation of cellular response to stress",
+        "native": "GO:0080135",
+        "p_value": 2.0281188395530967e-7,
+        "parents": [
+          "GO:0033554",
+          "GO:0050794",
+          "GO:0080134"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.011428571428571429,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 16634,
+        "term_size": 525
+      },
+      {
+        "description": "\"The cell cycle process by which a cell commits to entering the next cell cycle phase.\" [GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 20518,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ]
+        ],
+        "name": "cell cycle phase transition",
+        "native": "GO:0044770",
+        "p_value": 2.2469619139402728e-7,
+        "parents": [
+          "GO:0022402"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.011235955056179775,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 10395,
+        "term_size": 534
+      },
+      {
+        "description": "\"A signaling process that controls cell cycle progression by monitoring the integrity of specific cell cycle events. A cell cycle checkpoint begins with detection of deficiencies or defects and ends with signal transduction.\" [GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 10148,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "cell cycle checkpoint signaling",
+        "native": "GO:0000075",
+        "p_value": 2.625224993386176e-7,
+        "parents": [
+          "GO:0035556",
+          "GO:1901988"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.026881720430107527,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 25,
+        "term_size": 186
+      },
+      {
+        "description": "\"Any process that stops, prevents or reduces the frequency, rate or extent of cell cycle phase transition.\" [GOC:mtg_cell_cycle, GOC:TermGenie, PMID:22841721]",
+        "effective_domain_size": 20972,
+        "goshv": 30568,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "negative regulation of cell cycle phase transition",
+        "native": "GO:1901988",
+        "p_value": 0.0000011415475896494563,
+        "parents": [
+          "GO:0010948",
+          "GO:0044770",
+          "GO:1901987"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.020080321285140562,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20445,
+        "term_size": 249
+      },
+      {
+        "description": "\"Any process that modulates a cellular process that is involved in the progression of biochemical and morphological phases and events that occur in a cell during successive cell replication or nuclear replication events.\" [GOC:dph, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 14154,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ]
+        ],
+        "name": "regulation of cell cycle process",
+        "native": "GO:0010564",
+        "p_value": 0.0000014534725395040578,
+        "parents": [
+          "GO:0022402",
+          "GO:0051726"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.008241758241758242,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 4031,
+        "term_size": 728
+      },
+      {
+        "description": "\"A signal transduction process involved in mitotic DNA damage checkpoint.\" [GOC:mtg_cell_cycle, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 20521,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "mitotic DNA damage checkpoint signaling",
+        "native": "GO:0044773",
+        "p_value": 0.0000015249843367731337,
+        "parents": [
+          "GO:0000077",
+          "GO:0044774"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.056338028169014086,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 10398,
+        "term_size": 71
+      },
+      {
+        "description": "\"A process that is part of the mitotic cell cycle.\" [GO_REF:0000060, GOC:mtg_cell_cycle, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 31273,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ]
+        ],
+        "name": "mitotic cell cycle process",
+        "native": "GO:1903047",
+        "p_value": 0.0000016973480537265903,
+        "parents": [
+          "GO:0000278",
+          "GO:0022402"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.008032128514056224,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 21150,
+        "term_size": 747
+      },
+      {
+        "description": "\"A signaling process that controls cell cycle progression in response to changes in DNA structure by monitoring the integrity of the DNA during mitosis. The DNA integrity checkpoint begins with detection of DNA damage, defects in DNA structure or DNA replication, and ends with signal transduction.\" [GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 20522,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "mitotic DNA integrity checkpoint signaling",
+        "native": "GO:0044774",
+        "p_value": 0.0000019070691213221934,
+        "parents": [
+          "GO:0007093",
+          "GO:0031570"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.05333333333333334,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 10399,
+        "term_size": 75
+      },
+      {
+        "description": "\"Any process that decreases the rate, frequency or extent of a cellular process that is involved in the progression of biochemical and morphological phases and events that occur in a cell during successive cell replication or nuclear replication events.\" [GOC:dph, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 14436,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "negative regulation of cell cycle process",
+        "native": "GO:0010948",
+        "p_value": 0.0000024562122087245945,
+        "parents": [
+          "GO:0010564",
+          "GO:0022402",
+          "GO:0045786"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.017241379310344827,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 4313,
+        "term_size": 290
+      },
+      {
+        "description": "Platinum drug resistance",
+        "effective_domain_size": 8716,
+        "goshv": 38941,
+        "group_id": 9,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ]
+        ],
+        "name": "Platinum drug resistance",
+        "native": "KEGG:01524",
+        "p_value": 0.0000035845922805802158,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.05405405405405406,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 203,
+        "term_size": 74
+      },
+      {
+        "description": "p53 signaling pathway",
+        "effective_domain_size": 8716,
+        "goshv": 39016,
+        "group_id": 10,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ]
+        ],
+        "name": "p53 signaling pathway",
+        "native": "KEGG:04115",
+        "p_value": 0.0000037858414162750165,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.05333333333333334,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 278,
+        "term_size": 75
+      },
+      {
+        "description": "\"The series of molecular signals in which an intracellular signal is conveyed to trigger the apoptotic death of a cell. The pathway starts with reception of an intracellular signal (e.g. DNA damage, endoplasmic reticulum stress, oxidative stress etc.), and ends when the execution phase of apoptosis is triggered. The intrinsic apoptotic signaling pathway is crucially regulated by permeabilization of the mitochondrial outer membrane (MOMP).\" [GOC:mtg_apoptosis, GOC:yaf, PMID:11919192, PMID:17340152, PMID:18852119]",
+        "effective_domain_size": 20972,
+        "goshv": 27439,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "ISS",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ]
+        ],
+        "name": "intrinsic apoptotic signaling pathway",
+        "native": "GO:0097193",
+        "p_value": 0.000003901702685599414,
+        "parents": [
+          "GO:0035556",
+          "GO:0097190"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.015723270440251572,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 17316,
+        "term_size": 318
+      },
+      {
+        "description": "\"The repair of double-strand breaks in DNA via homologous and nonhomologous mechanisms to reform a continuous DNA helix.\" [GOC:elh]",
+        "effective_domain_size": 20972,
+        "goshv": 12124,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "TAS"
+          ],
+          [
+            "IEA"
+          ],
+          []
+        ],
+        "name": "double-strand break repair",
+        "native": "GO:0006302",
+        "p_value": 0.000004154313547090428,
+        "parents": [
+          "GO:0006281"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.015527950310559006,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 2001,
+        "term_size": 322
+      },
+      {
+        "description": "\"Progression through the phases of the mitotic cell cycle, the most common eukaryotic cell cycle, which canonically comprises four successive phases called G1, S, G2, and M and includes replication of the genome and the subsequent segregation of chromosomes into daughter cells. In some variant cell cycles nuclear replication or nuclear division may not be followed by cell division, or G1 and G2 phases may be absent.\" [GOC:mah, ISBN:0815316194]",
+        "effective_domain_size": 20972,
+        "goshv": 10198,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "mitotic cell cycle",
+        "native": "GO:0000278",
+        "p_value": 0.000004970365210335466,
+        "parents": [
+          "GO:0007049"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.006718924972004479,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 75,
+        "term_size": 893
+      },
+      {
+        "description": "\"The process by which normal somatic cells reach an irreversible stage of cell cycle arrest following multiple rounds of replication; this end stage is associated with marked changes in gene expression and function. This is a natural barrier to unlimited proliferation of somatic cells, and is believed to be contolled by telomere shortening.\" [PMID:17014937, PMID:23061726]",
+        "effective_domain_size": 20972,
+        "goshv": 27183,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [],
+          [
+            "IMP"
+          ],
+          [
+            "NAS"
+          ],
+          [
+            "IMP"
+          ],
+          []
+        ],
+        "name": "replicative senescence",
+        "native": "GO:0090399",
+        "p_value": 0.000006166289299092999,
+        "parents": [
+          "GO:0022402"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.1875,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 17060,
+        "term_size": 16
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus indicating damage to its DNA from environmental insults or errors during metabolism.\" [GOC:go_curators]",
+        "effective_domain_size": 20972,
+        "goshv": 12593,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP"
+          ]
+        ],
+        "name": "DNA damage response",
+        "native": "GO:0006974",
+        "p_value": 0.000006304601850330027,
+        "parents": [
+          "GO:0033554"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.006458557588805167,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 2470,
+        "term_size": 929
+      },
+      {
+        "description": "\"The series of molecular signals in which an intracellular signal is conveyed to trigger the apoptotic death of a cell. The pathway is induced by the detection of DNA damage, and ends when the execution phase of apoptosis is triggered.\" [GOC:go_curators, GOC:mtg_apoptosis]",
+        "effective_domain_size": 20972,
+        "goshv": 13201,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "intrinsic apoptotic signaling pathway in response to DNA damage",
+        "native": "GO:0008630",
+        "p_value": 0.000008077305399734926,
+        "parents": [
+          "GO:0006974",
+          "GO:0097193"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.037383177570093455,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3078,
+        "term_size": 107
+      },
+      {
+        "description": "\"Any process that stops, prevents or reduces the rate or extent of progression through the cell cycle.\" [GOC:dph, GOC:go_curators, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 20969,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "negative regulation of cell cycle",
+        "native": "GO:0045786",
+        "p_value": 0.00000880155920384941,
+        "parents": [
+          "GO:0007049",
+          "GO:0048523",
+          "GO:0051726"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.013368983957219251,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 10846,
+        "term_size": 374
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of signal transduction by p53 class mediator.\" [GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 30430,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [],
+          [
+            "IMP",
+            "TAS"
+          ],
+          [
+            "TAS"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "regulation of signal transduction by p53 class mediator",
+        "native": "GO:1901796",
+        "p_value": 0.000009717354891766043,
+        "parents": [
+          "GO:0072331",
+          "GO:1902531"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.03571428571428571,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20307,
+        "term_size": 112
+      },
+      {
+        "description": "\"Any process that modulates the rate or extent of progression through the cell cycle.\" [GOC:ai, GOC:dph, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 23108,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "regulation of cell cycle",
+        "native": "GO:0051726",
+        "p_value": 0.000016306670353104758,
+        "parents": [
+          "GO:0007049",
+          "GO:0050794"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0055147058823529415,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 12985,
+        "term_size": 1088
+      },
+      {
+        "description": "\"The cell cycle process by which a cell commits to entering the next mitotic cell cycle phase.\" [GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 20520,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ]
+        ],
+        "name": "mitotic cell cycle phase transition",
+        "native": "GO:0044772",
+        "p_value": 0.00001689530052112106,
+        "parents": [
+          "GO:0044770",
+          "GO:1903047"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.011737089201877934,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 10397,
+        "term_size": 426
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an abiotic (not derived from living organisms) stimulus.\" [GOC:hb]",
+        "effective_domain_size": 20972,
+        "goshv": 13515,
+        "group_id": 3,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IDA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IEP"
+          ]
+        ],
+        "name": "response to abiotic stimulus",
+        "native": "GO:0009628",
+        "p_value": 0.00001819444959666609,
+        "parents": [
+          "GO:0050896"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.005415162454873646,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3392,
+        "term_size": 1108
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of a DNA damage checkpoint.\" [GOC:obol]",
+        "effective_domain_size": 20972,
+        "goshv": 33637,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "NAS"
+          ],
+          [],
+          [
+            "IEA"
+          ],
+          [],
+          []
+        ],
+        "name": "regulation of DNA damage checkpoint",
+        "native": "GO:2000001",
+        "p_value": 0.000019486240070392005,
+        "parents": [
+          "GO:0000077",
+          "GO:0080135",
+          "GO:1901976"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.13043478260869565,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 23514,
+        "term_size": 23
+      },
+      {
+        "description": "\"A signaling process that ensures accurate chromosome replication and segregation by preventing progression through a mitotic cell cycle until conditions are suitable for the cell to proceed to the next stage.\" [GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 12665,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "mitotic cell cycle checkpoint signaling",
+        "native": "GO:0007093",
+        "p_value": 0.00002193076340247479,
+        "parents": [
+          "GO:0000075",
+          "GO:0045930",
+          "GO:1903047"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.029197080291970802,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 2542,
+        "term_size": 137
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an oxygen-containing compound stimulus.\" [GOC:pr, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 30361,
+        "group_id": 2,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IDA",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to oxygen-containing compound",
+        "native": "GO:1901701",
+        "p_value": 0.00002852010719249091,
+        "parents": [
+          "GO:0070887",
+          "GO:1901700"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.005025125628140704,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20238,
+        "term_size": 1194
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of X-ray radiation. An X-ray is a form of electromagnetic radiation with a wavelength in the range of 10 nanometers to 100 picometers (corresponding to frequencies in the range 30 PHz to 3 EHz).\" [GOC:sm, Wikipedia:X-ray]",
+        "effective_domain_size": 20972,
+        "goshv": 13920,
+        "group_id": 3,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "IEA"
+          ],
+          [],
+          [
+            "IDA"
+          ],
+          [],
+          [
+            "IEA"
+          ],
+          []
+        ],
+        "name": "response to X-ray",
+        "native": "GO:0010165",
+        "p_value": 0.00002859847900014729,
+        "parents": [
+          "GO:0010212"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.11538461538461539,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3797,
+        "term_size": 26
+      },
+      {
+        "description": "\"Any process that modulates the rate or extent of progress through the mitotic cell cycle.\" [GOC:dph, GOC:go_curators, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 12842,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "regulation of mitotic cell cycle",
+        "native": "GO:0007346",
+        "p_value": 0.000033688137895978395,
+        "parents": [
+          "GO:0000278",
+          "GO:0051726"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.010224948875255624,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 2719,
+        "term_size": 489
+      },
+      {
+        "description": "\"The cell cycle process by which a cell in G2 phase commits to M phase.\" [GOC:jl, GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 20556,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP"
+          ],
+          []
+        ],
+        "name": "cell cycle G2/M phase transition",
+        "native": "GO:0044839",
+        "p_value": 0.000037016145471529495,
+        "parents": [
+          "GO:0044770"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.02564102564102564,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 10433,
+        "term_size": 156
+      },
+      {
+        "description": "\"The cellular process that ensures successive accurate and complete genome replication and chromosome segregation.\" [GOC:isa_complete, GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 16282,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ]
+        ],
+        "name": "cell cycle process",
+        "native": "GO:0022402",
+        "p_value": 0.00004540155042961838,
+        "parents": [
+          "GO:0007049",
+          "GO:0009987"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.004651162790697674,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 6159,
+        "term_size": 1290
+      },
+      {
+        "description": "\"An intracellular signaling process that is induced by the cell cycle regulator phosphoprotein p53 or an equivalent protein.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 26304,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [],
+          [
+            "IMP",
+            "TAS"
+          ],
+          [
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "signal transduction by p53 class mediator",
+        "native": "GO:0072331",
+        "p_value": 0.00007035517855875972,
+        "parents": [
+          "GO:0035556"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.02185792349726776,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 16181,
+        "term_size": 183
+      },
+      {
+        "description": "Cellular senescence",
+        "effective_domain_size": 8716,
+        "goshv": 39042,
+        "group_id": 11,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ]
+        ],
+        "name": "Cellular senescence",
+        "native": "KEGG:04218",
+        "p_value": 0.0000728379336790976,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.02564102564102564,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 304,
+        "term_size": 156
+      },
+      {
+        "description": "Cell cycle",
+        "effective_domain_size": 8716,
+        "goshv": 39011,
+        "group_id": 12,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ]
+        ],
+        "name": "Cell cycle",
+        "native": "KEGG:04110",
+        "p_value": 0.0000766550022367929,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.02531645569620253,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 273,
+        "term_size": 158
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of a response to stress. Response to stress is a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a disturbance in organismal or cellular homeostasis, usually, but not necessarily, exogenous (e.g. temperature, humidity, ionizing radiation).\" [GOC:dhl]",
+        "effective_domain_size": 20972,
+        "goshv": 26756,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "regulation of response to stress",
+        "native": "GO:0080134",
+        "p_value": 0.00007749577985988553,
+        "parents": [
+          "GO:0006950",
+          "GO:0048583"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.00425531914893617,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 16633,
+        "term_size": 1410
+      },
+      {
+        "description": "Homologous recombination",
+        "effective_domain_size": 8716,
+        "goshv": 38985,
+        "group_id": 13,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [],
+          [],
+          []
+        ],
+        "name": "Homologous recombination",
+        "native": "KEGG:03440",
+        "p_value": 0.00009674796857032639,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.07317073170731707,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 247,
+        "term_size": 41
+      },
+      {
+        "description": "\"The series of molecular signals which triggers the apoptotic death of a cell. The pathway starts with reception of a signal, and ends when the execution phase of apoptosis is triggered.\" [GOC:mtg_apoptosis]",
+        "effective_domain_size": 20972,
+        "goshv": 27436,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IDA",
+            "IMP"
+          ],
+          [
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "ISS",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ]
+        ],
+        "name": "apoptotic signaling pathway",
+        "native": "GO:0097190",
+        "p_value": 0.00010335096421378746,
+        "parents": [
+          "GO:0006915",
+          "GO:0007165"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.008169934640522876,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 17313,
+        "term_size": 612
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of the cascade of processes induced by the cell cycle regulator phosphoprotein p53, or an equivalent protein, in response to the detection of DNA damage.\" [GOC:jl]",
+        "effective_domain_size": 20972,
+        "goshv": 20189,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [],
+          [
+            "IMP"
+          ],
+          [],
+          [
+            "IEA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "regulation of DNA damage response, signal transduction by p53 class mediator",
+        "native": "GO:0043516",
+        "p_value": 0.00010851093251135198,
+        "parents": [
+          "GO:0030330",
+          "GO:0080135",
+          "GO:1901796"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.075,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 10066,
+        "term_size": 40
+      },
+      {
+        "description": "\"The process of restoring DNA after damage. Genomes are subject to damage by chemical and physical agents in the environment (e.g. UV and ionizing radiations, chemical mutagens, fungal and bacterial toxins, etc.) and by free radicals or alkylating agents endogenously generated in metabolism. DNA is also damaged because of errors during its replication. A variety of different DNA repair pathways have been reported that include direct reversal, base excision repair, nucleotide excision repair, photoreactivation, bypass, double-strand break repair pathway, and mismatch repair pathway.\" [PMID:11563486]",
+        "effective_domain_size": 20972,
+        "goshv": 12111,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "DNA repair",
+        "native": "GO:0006281",
+        "p_value": 0.00011205908664078895,
+        "parents": [
+          "GO:0006259",
+          "GO:0006974"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.008038585209003215,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 1988,
+        "term_size": 622
+      },
+      {
+        "description": "\"Any process that stops, prevents or reduces the rate or extent of progression through the mitotic cell cycle.\" [GOC:dph, GOC:go_curators, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 21069,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "negative regulation of mitotic cell cycle",
+        "native": "GO:0045930",
+        "p_value": 0.00015558222586057956,
+        "parents": [
+          "GO:0000278",
+          "GO:0007346",
+          "GO:0045786"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.017937219730941704,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 10946,
+        "term_size": 223
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an actinomycin D stimulus.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 26471,
+        "group_id": 2,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [],
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to actinomycin D",
+        "native": "GO:0072717",
+        "p_value": 0.0001733988775768428,
+        "parents": [
+          "GO:0071236",
+          "GO:0072716",
+          "GO:1901699",
+          "GO:1901701"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.6666666666666666,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 16348,
+        "term_size": 3
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an oxygen-containing compound stimulus.\" [GOC:pr, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 30360,
+        "group_id": 2,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IDA",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "response to oxygen-containing compound",
+        "native": "GO:1901700",
+        "p_value": 0.00018660114649823604,
+        "parents": [
+          "GO:0042221"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.003676470588235294,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20237,
+        "term_size": 1632
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of cell cycle checkpoint.\" [GOC:mtg_cell_cycle, GOC:TermGenie, PMID:23028116]",
+        "effective_domain_size": 20972,
+        "goshv": 30560,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "NAS"
+          ],
+          [],
+          [
+            "IEA"
+          ],
+          [],
+          []
+        ],
+        "name": "regulation of cell cycle checkpoint",
+        "native": "GO:1901976",
+        "p_value": 0.00020215315180406888,
+        "parents": [
+          "GO:0000075",
+          "GO:1901987",
+          "GO:1902531"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.061224489795918366,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20437,
+        "term_size": 49
+      },
+      {
+        "description": "\"The progression of biochemical and morphological phases and events that occur in a cell during successive cell replication or nuclear replication events. Canonically, the cell cycle comprises the replication and segregation of genetic material followed by the division of the cell, but in endocycles or syncytial cells nuclear replication or nuclear division may not be followed by cell division.\" [GOC:go_curators, GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 12639,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "ISS",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "cell cycle",
+        "native": "GO:0007049",
+        "p_value": 0.0002127433542502595,
+        "parents": [
+          "GO:0009987"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0035971223021582736,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 2516,
+        "term_size": 1668
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an actinomycin D stimulus.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 26470,
+        "group_id": 2,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [],
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "response to actinomycin D",
+        "native": "GO:0072716",
+        "p_value": 0.0003467536534661955,
+        "parents": [
+          "GO:0046677",
+          "GO:1901698",
+          "GO:1901700"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.5,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 16347,
+        "term_size": 4
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus indicating the organism is under stress. The stress is usually, but not necessarily, exogenous (e.g. temperature, humidity, ionizing radiation).\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 17852,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEP"
+          ]
+        ],
+        "name": "cellular response to stress",
+        "native": "GO:0033554",
+        "p_value": 0.00040415130565423803,
+        "parents": [
+          "GO:0006950",
+          "GO:0051716"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.003232758620689655,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 7729,
+        "term_size": 1856
+      },
+      {
+        "description": "\"A DNA recombination process that results in the exchange of an equal amount of genetic material between highly homologous DNA molecules.\" [GOC:mah, PMID:11139492, PMID:17304215]",
+        "effective_domain_size": 20972,
+        "goshv": 18799,
+        "group_id": 4,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "NAS"
+          ],
+          [
+            "TAS"
+          ],
+          [],
+          [],
+          []
+        ],
+        "name": "homologous recombination",
+        "native": "GO:0035825",
+        "p_value": 0.0005246107265045053,
+        "parents": [
+          "GO:0006310"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.04477611940298507,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 8676,
+        "term_size": 67
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of intracellular signal transduction.\" [GOC:dph, GOC:signaling, GOC:tb, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 30937,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "regulation of intracellular signal transduction",
+        "native": "GO:1902531",
+        "p_value": 0.0005354941217707532,
+        "parents": [
+          "GO:0009966",
+          "GO:0035556"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.003084832904884319,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20814,
+        "term_size": 1945
+      },
+      {
+        "description": "\"Any process that contributes to the maintenance of proper telomeric length and structure by affecting and monitoring the activity of telomeric proteins and lengthening the telomeric DNA.\" [GOC:dph, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 14360,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "ISS",
+            "IEA"
+          ],
+          [],
+          [
+            "IMP",
+            "IGI",
+            "ISS",
+            "IEA"
+          ],
+          [],
+          [
+            "IDA"
+          ],
+          []
+        ],
+        "name": "telomere maintenance via telomere lengthening",
+        "native": "GO:0010833",
+        "p_value": 0.0006527704176468889,
+        "parents": [
+          "GO:0000723"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.041666666666666664,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 4237,
+        "term_size": 72
+      },
+      {
+        "description": "\"A cascade of processes induced by the cell cycle regulator phosphoprotein p53, or an equivalent protein, in response to the detection of DNA damage.\" [GOC:go_curators]",
+        "effective_domain_size": 20972,
+        "goshv": 16461,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [],
+          [
+            "IMP"
+          ],
+          [],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP"
+          ]
+        ],
+        "name": "DNA damage response, signal transduction by p53 class mediator",
+        "native": "GO:0030330",
+        "p_value": 0.0006527704176468889,
+        "parents": [
+          "GO:0042770",
+          "GO:0072331"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.041666666666666664,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 6338,
+        "term_size": 72
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of mitotic cell cycle phase transition.\" [GOC:mtg_cell_cycle, GOC:TermGenie, PMID:22841721]",
+        "effective_domain_size": 20972,
+        "goshv": 30570,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [],
+          [
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ]
+        ],
+        "name": "regulation of mitotic cell cycle phase transition",
+        "native": "GO:1901990",
+        "p_value": 0.0007197801146048521,
+        "parents": [
+          "GO:0007346",
+          "GO:0044772",
+          "GO:1901987"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.012232415902140673,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20447,
+        "term_size": 327
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a glycoside stimulus.\" [GO_REF:0000071, GOC:BHF, GOC:mtg_cardiac_conduct_nov11, GOC:rl, GOC:TermGenie, PMID:12027881, PMID:16243970]",
+        "effective_domain_size": 20972,
+        "goshv": 31508,
+        "group_id": 2,
+        "intersection_size": 2,
+        "intersections": [
+          [
+            "IEA"
+          ],
+          [],
+          [],
+          [
+            "IEA"
+          ],
+          [],
+          []
+        ],
+        "name": "response to glycoside",
+        "native": "GO:1903416",
+        "p_value": 0.0008666636607194773,
+        "parents": [
+          "GO:1901700"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.3333333333333333,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 21385,
+        "term_size": 6
+      },
+      {
+        "description": "\"The series of molecular signals in which an intracellular signal is conveyed to trigger the apoptotic death of a cell. The pathway is induced by the cell cycle regulator phosphoprotein p53, or an equivalent protein, and ends when the execution phase of apoptosis is triggered.\" [GOC:mah, GOC:mtg_apoptosis]",
+        "effective_domain_size": 20972,
+        "goshv": 26305,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [],
+          [],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ]
+        ],
+        "name": "intrinsic apoptotic signaling pathway by p53 class mediator",
+        "native": "GO:0072332",
+        "p_value": 0.001041555178388451,
+        "parents": [
+          "GO:0072331",
+          "GO:0097193"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.03571428571428571,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 16182,
+        "term_size": 84
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a chemical stimulus.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 25354,
+        "group_id": 2,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP"
+          ],
+          [
+            "IDA",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IEP"
+          ]
+        ],
+        "name": "cellular response to chemical stimulus",
+        "native": "GO:0070887",
+        "p_value": 0.0011193760435668605,
+        "parents": [
+          "GO:0042221",
+          "GO:0051716"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.002728512960436562,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 15231,
+        "term_size": 2199
+      },
+      {
+        "description": "\"Any cellular metabolic process involving deoxyribonucleic acid. This is one of the two main types of nucleic acid, consisting of a long, unbranched macromolecule formed from one, or more commonly, two, strands of linked deoxyribonucleotides.\" [ISBN:0198506732]",
+        "effective_domain_size": 20972,
+        "goshv": 12094,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "ISS",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "DNA metabolic process",
+        "native": "GO:0006259",
+        "p_value": 0.001180548918971036,
+        "parents": [
+          "GO:0090304"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.00501002004008016,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 1971,
+        "term_size": 998
+      },
+      {
+        "description": "MicroRNAs in cancer",
+        "effective_domain_size": 8716,
+        "goshv": 39212,
+        "group_id": 14,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ]
+        ],
+        "name": "MicroRNAs in cancer",
+        "native": "KEGG:05206",
+        "p_value": 0.0013237321417311316,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.01238390092879257,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 474,
+        "term_size": 323
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an antibiotic stimulus. An antibiotic is a chemical substance produced by a microorganism which has the capacity to inhibit the growth of or to kill other microorganisms.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 25487,
+        "group_id": 2,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [],
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to antibiotic",
+        "native": "GO:0071236",
+        "p_value": 0.0025986685703038854,
+        "parents": [
+          "GO:0046677",
+          "GO:0070887"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.2,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 15364,
+        "term_size": 10
+      },
+      {
+        "description": "\"Any signaling pathway that modulates the activity of a cell cycle cyclin-dependent protein kinase to modulate the switch from G2 phase to M phase of the cell cycle.\" [GO_REF:0000058, GOC:jl, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 31056,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [],
+          [
+            "IMP"
+          ],
+          []
+        ],
+        "name": "regulation of cell cycle G2/M phase transition",
+        "native": "GO:1902749",
+        "p_value": 0.0028334151647123607,
+        "parents": [
+          "GO:0044839",
+          "GO:1901987"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.02564102564102564,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20933,
+        "term_size": 117
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of the chemical reactions and pathways involving DNA.\" [GOC:ai]",
+        "effective_domain_size": 20972,
+        "goshv": 22714,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [
+            "IDA"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IGI",
+            "ISS",
+            "IEA"
+          ],
+          [],
+          [
+            "IDA",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "regulation of DNA metabolic process",
+        "native": "GO:0051052",
+        "p_value": 0.003461570305817904,
+        "parents": [
+          "GO:0006259",
+          "GO:0019219",
+          "GO:0060255"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.008247422680412371,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 12591,
+        "term_size": 485
+      },
+      {
+        "description": "\"The mitotic cell cycle transition by which a cell in G2 commits to M phase. The process begins when the kinase activity of M cyclin/CDK complex reaches a threshold high enough for the cell cycle to proceed. This is accomplished by activating a positive feedback loop that results in the accumulation of unphosphorylated and active M cyclin/CDK complex.\" [GOC:mtg_cell_cycle]",
+        "effective_domain_size": 20972,
+        "goshv": 10156,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IMP"
+          ],
+          [],
+          []
+        ],
+        "name": "G2/M transition of mitotic cell cycle",
+        "native": "GO:0000086",
+        "p_value": 0.004759416864173516,
+        "parents": [
+          "GO:0044772",
+          "GO:0044839"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.02158273381294964,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 33,
+        "term_size": 139
+      },
+      {
+        "description": "\"Any process that stops, prevents, or reduces the frequency, rate or extent of signal transduction.\" [GOC:sm]",
+        "effective_domain_size": 20972,
+        "goshv": 13768,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "negative regulation of signal transduction",
+        "native": "GO:0009968",
+        "p_value": 0.005110733090936108,
+        "parents": [
+          "GO:0007165",
+          "GO:0009966",
+          "GO:0010648",
+          "GO:0023057",
+          "GO:0048585"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0037285607755406414,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3645,
+        "term_size": 1341
+      },
+      {
+        "description": "\"The process in which a signal is passed on to downstream components within the cell, which become activated themselves to further propagate the signal and finally trigger a change in the function or state of the cell.\" [GOC:bf, GOC:jl, GOC:signaling, ISBN:3527303782]",
+        "effective_domain_size": 20972,
+        "goshv": 18628,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEP",
+            "ISS",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "intracellular signal transduction",
+        "native": "GO:0035556",
+        "p_value": 0.006710880555650429,
+        "parents": [
+          "GO:0007165"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0020249746878164025,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 8505,
+        "term_size": 2963
+      },
+      {
+        "description": "\"A process that is carried out at the cellular level that results in the assembly, arrangement of constituent parts, or disassembly of chromosomes, structures composed of a very long molecule of DNA and associated proteins that carries hereditary information. This term covers covalent modifications at the molecular level as well as spatial relationships among the major components of a chromosome.\" [GOC:ai, GOC:dph, GOC:jl, GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 22838,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [
+            "ISS",
+            "IBA",
+            "IEA"
+          ],
+          [],
+          [
+            "IMP",
+            "IGI",
+            "ISS",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [
+            "IDA",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "chromosome organization",
+        "native": "GO:0051276",
+        "p_value": 0.00680426494372108,
+        "parents": [
+          "GO:0006996"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.006956521739130435,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 12715,
+        "term_size": 575
+      },
+      {
+        "description": "\"Any process that modulates the occurrence or rate of cell death by apoptotic process.\" [GOC:jl, GOC:mtg_apoptosis]",
+        "effective_domain_size": 20972,
+        "goshv": 19927,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "regulation of apoptotic process",
+        "native": "GO:0042981",
+        "p_value": 0.0069275260617044235,
+        "parents": [
+          "GO:0006915",
+          "GO:0043067"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0035063113604488078,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 9804,
+        "term_size": 1426
+      },
+      {
+        "description": "\"Any process that stops, prevents, or reduces the frequency, rate or extent of a signaling process.\" [GOC:mtg_signal]",
+        "effective_domain_size": 20972,
+        "goshv": 16330,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "negative regulation of signaling",
+        "native": "GO:0023057",
+        "p_value": 0.007498077750547265,
+        "parents": [
+          "GO:0023051",
+          "GO:0023052",
+          "GO:0048519"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.003450655624568668,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 6207,
+        "term_size": 1449
+      },
+      {
+        "description": "\"Any process that decreases the frequency, rate or extent of cell communication. Cell communication is the process that mediates interactions between a cell and its surroundings. Encompasses interactions such as signaling or attachment between one cell and another cell, between a cell and an extracellular matrix, or between a cell and any other aspect of its environment.\" [GOC:dph, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 14230,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "negative regulation of cell communication",
+        "native": "GO:0010648",
+        "p_value": 0.007498077750547265,
+        "parents": [
+          "GO:0007154",
+          "GO:0010646",
+          "GO:0048523"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.003450655624568668,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 4107,
+        "term_size": 1449
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of signal transduction.\" [GOC:sm]",
+        "effective_domain_size": 20972,
+        "goshv": 13766,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "regulation of signal transduction",
+        "native": "GO:0009966",
+        "p_value": 0.007690500483256059,
+        "parents": [
+          "GO:0007165",
+          "GO:0010646",
+          "GO:0023051",
+          "GO:0048583"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.001979544704717915,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3643,
+        "term_size": 3031
+      },
+      {
+        "description": "\"Any process that contributes to the maintenance of proper telomeric length and structure by affecting and monitoring the activity of telomeric proteins, the length of telomeric DNA and the replication and repair of the DNA. These processes includes those that shorten, lengthen, replicate and repair the telomeric DNA sequences.\" [GOC:BHF, GOC:BHF_telomere, GOC:elh, GOC:rl, PMID:11092831]",
+        "effective_domain_size": 20972,
+        "goshv": 10322,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "ISS",
+            "IEA"
+          ],
+          [],
+          [
+            "IMP",
+            "IGI",
+            "ISS",
+            "IBA",
+            "IEA"
+          ],
+          [],
+          [
+            "IDA"
+          ],
+          []
+        ],
+        "name": "telomere maintenance",
+        "native": "GO:0000723",
+        "p_value": 0.007821955176684953,
+        "parents": [
+          "GO:0006259",
+          "GO:0032200"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.018292682926829267,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 199,
+        "term_size": 164
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of programmed cell death, cell death resulting from activation of endogenous cellular processes.\" [GOC:jl]",
+        "effective_domain_size": 20972,
+        "goshv": 19973,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "regulation of programmed cell death",
+        "native": "GO:0043067",
+        "p_value": 0.007970135257960108,
+        "parents": [
+          "GO:0012501",
+          "GO:0050794"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0034083162917518746,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 9850,
+        "term_size": 1467
+      },
+      {
+        "description": "\"Any process that stops, prevents or reduces the frequency, rate or extent of mitotic cell cycle phase transition.\" [GOC:mtg_cell_cycle, GOC:TermGenie, PMID:22841721]",
+        "effective_domain_size": 20972,
+        "goshv": 30571,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP"
+          ],
+          [],
+          [
+            "IMP",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "negative regulation of mitotic cell cycle phase transition",
+        "native": "GO:1901991",
+        "p_value": 0.009181590873185269,
+        "parents": [
+          "GO:0044772",
+          "GO:0045930",
+          "GO:1901988",
+          "GO:1901990"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.017341040462427744,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20448,
+        "term_size": 173
+      },
+      {
+        "description": "Transcriptional misregulation in cancer",
+        "effective_domain_size": 8716,
+        "goshv": 39208,
+        "group_id": 15,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [],
+          [
+            "KEGG"
+          ],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ]
+        ],
+        "name": "Transcriptional misregulation in cancer",
+        "native": "KEGG:05202",
+        "p_value": 0.011100881948806447,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.015151515151515152,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 470,
+        "term_size": 198
+      },
+      {
+        "description": "\"The error-free repair of a double-strand break in DNA in which the broken DNA molecule is repaired using homologous sequences. A strand in the broken DNA searches for a homologous region in an intact chromosome to serve as the template for DNA synthesis. The restoration of two intact DNA molecules results in the exchange, reciprocal or nonreciprocal, of genetic material between the intact DNA molecule and the broken DNA molecule.\" [GOC:elh, PMID:10357855]",
+        "effective_domain_size": 20972,
+        "goshv": 10323,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IBA"
+          ],
+          [
+            "IDA",
+            "IEA"
+          ],
+          [],
+          [],
+          []
+        ],
+        "name": "double-strand break repair via homologous recombination",
+        "native": "GO:0000724",
+        "p_value": 0.011593579139645043,
+        "parents": [
+          "GO:0000725",
+          "GO:0006302"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.016042780748663103,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 200,
+        "term_size": 187
+      },
+      {
+        "description": "\"Any apoptotic process in a thymocyte, an immature T cell located in the thymus.\" [CL:0000893, GOC:add, GOC:mtg_apoptosis, ISBN:0781765196]",
+        "effective_domain_size": 20972,
+        "goshv": 25028,
+        "group_id": 5,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [],
+          [
+            "IEA"
+          ],
+          [
+            "ISS",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "thymocyte apoptotic process",
+        "native": "GO:0070242",
+        "p_value": 0.012110162698484094,
+        "parents": [
+          "GO:0070231"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.09523809523809523,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 14905,
+        "term_size": 21
+      },
+      {
+        "description": "\"A process that is carried out at the cellular level which results in the assembly, arrangement of constituent parts, or disassembly of telomeres, terminal regions of a linear chromosome that include the telomeric DNA repeats and associated proteins.\" [GOC:dph, GOC:jl, GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 17030,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "ISS",
+            "IEA"
+          ],
+          [],
+          [
+            "IMP",
+            "IGI",
+            "ISS",
+            "IBA",
+            "IEA"
+          ],
+          [],
+          [
+            "IDA"
+          ],
+          []
+        ],
+        "name": "telomere organization",
+        "native": "GO:0032200",
+        "p_value": 0.012352433827856833,
+        "parents": [
+          "GO:0051276"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.015706806282722512,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 6907,
+        "term_size": 191
+      },
+      {
+        "description": "\"A DNA repair process that involves the exchange, reciprocal or nonreciprocal, of genetic material between the broken DNA molecule and a homologous DNA region.\" [GOC:elh]",
+        "effective_domain_size": 20972,
+        "goshv": 10324,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IBA"
+          ],
+          [
+            "IDA",
+            "IEA"
+          ],
+          [],
+          [],
+          []
+        ],
+        "name": "recombinational repair",
+        "native": "GO:0000725",
+        "p_value": 0.012547149853659756,
+        "parents": [
+          "GO:0006281",
+          "GO:0006310"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.015625,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 201,
+        "term_size": 192
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a nitrogen compound stimulus.\" [GOC:pr, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 30359,
+        "group_id": 2,
+        "intersection_size": 4,
+        "intersections": [
+          [
+            "IDA",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ],
+          [],
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "cellular response to nitrogen compound",
+        "native": "GO:1901699",
+        "p_value": 0.012916693175897533,
+        "parents": [
+          "GO:0070887",
+          "GO:1901698"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.005917159763313609,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20236,
+        "term_size": 676
+      },
+      {
+        "description": "\"Any process that stops, prevents or reduces the frequency, rate or extent of intracellular signal transduction.\" [GOC:dph, GOC:signaling, GOC:tb, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 30938,
+        "group_id": 1,
+        "intersection_size": 4,
+        "intersections": [
+          [],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "negative regulation of intracellular signal transduction",
+        "native": "GO:1902532",
+        "p_value": 0.01329877139465141,
+        "parents": [
+          "GO:0009968",
+          "GO:0035556",
+          "GO:1902531"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.005873715124816446,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20815,
+        "term_size": 681
+      },
+      {
+        "description": "Human T-cell leukemia virus 1 infection",
+        "effective_domain_size": 8716,
+        "goshv": 39201,
+        "group_id": 16,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          []
+        ],
+        "name": "Human T-cell leukemia virus 1 infection",
+        "native": "KEGG:05166",
+        "p_value": 0.015163078449821912,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.013636363636363636,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 463,
+        "term_size": 220
+      },
+      {
+        "description": "\"Any process that stops, prevents, or reduces the frequency, rate or extent of a response to a stimulus. Response to stimulus is a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus.\" [GOC:jid]",
+        "effective_domain_size": 20972,
+        "goshv": 22130,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "negative regulation of response to stimulus",
+        "native": "GO:0048585",
+        "p_value": 0.016174629095666,
+        "parents": [
+          "GO:0048519",
+          "GO:0048583",
+          "GO:0050896"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0029533372711163615,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 12007,
+        "term_size": 1693
+      },
+      {
+        "description": "Bladder cancer",
+        "effective_domain_size": 8716,
+        "goshv": 39224,
+        "group_id": 17,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ]
+        ],
+        "name": "Bladder cancer",
+        "native": "KEGG:05219",
+        "p_value": 0.01617839677014247,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.04878048780487805,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 486,
+        "term_size": 41
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of a signaling process.\" [GOC:mtg_signal]",
+        "effective_domain_size": 20972,
+        "goshv": 16327,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "regulation of signaling",
+        "native": "GO:0023051",
+        "p_value": 0.017415723740837222,
+        "parents": [
+          "GO:0023052",
+          "GO:0050789"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0017276130146847107,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 6204,
+        "term_size": 3473
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of cell communication. Cell communication is the process that mediates interactions between a cell and its surroundings. Encompasses interactions such as signaling or attachment between one cell and another cell, between a cell and an extracellular matrix, or between a cell and any other aspect of its environment.\" [GOC:dph, GOC:tb]",
+        "effective_domain_size": 20972,
+        "goshv": 14228,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "NAS"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "regulation of cell communication",
+        "native": "GO:0010646",
+        "p_value": 0.017627554572138632,
+        "parents": [
+          "GO:0007154",
+          "GO:0050794"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0017241379310344827,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 4105,
+        "term_size": 3480
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of DNA repair.\" [GOC:go_curators]",
+        "effective_domain_size": 20972,
+        "goshv": 12112,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "IDA"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP"
+          ],
+          [],
+          [],
+          []
+        ],
+        "name": "regulation of DNA repair",
+        "native": "GO:0006282",
+        "p_value": 0.02125776733227546,
+        "parents": [
+          "GO:0006281",
+          "GO:0051052",
+          "GO:0080135"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.013100436681222707,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 1989,
+        "term_size": 229
+      },
+      {
+        "description": "Shigellosis",
+        "effective_domain_size": 8716,
+        "goshv": 39182,
+        "group_id": 18,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [],
+          [
+            "KEGG"
+          ],
+          [],
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ]
+        ],
+        "name": "Shigellosis",
+        "native": "KEGG:05131",
+        "p_value": 0.021852568500471757,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.012048192771084338,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 444,
+        "term_size": 249
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of organelle assembly.\" [GOC:pr, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 30664,
+        "group_id": 6,
+        "intersection_size": 3,
+        "intersections": [
+          [],
+          [
+            "NAS"
+          ],
+          [
+            "IC"
+          ],
+          [
+            "IDA"
+          ],
+          [],
+          []
+        ],
+        "name": "regulation of organelle assembly",
+        "native": "GO:1902115",
+        "p_value": 0.023852633556463377,
+        "parents": [
+          "GO:0033043",
+          "GO:0044087",
+          "GO:0070925"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.012605042016806723,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20541,
+        "term_size": 238
+      },
+      {
+        "description": "Fanconi anemia pathway",
+        "effective_domain_size": 8716,
+        "goshv": 38987,
+        "group_id": 19,
+        "intersection_size": 2,
+        "intersections": [
+          [
+            "KEGG"
+          ],
+          [
+            "KEGG"
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        "name": "Fanconi anemia pathway",
+        "native": "KEGG:03460",
+        "p_value": 0.028120921229086736,
+        "parents": [
+          "KEGG:00000"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.037037037037037035,
+        "significant": true,
+        "source": "KEGG",
+        "source_order": 249,
+        "term_size": 54
+      },
+      {
+        "description": "\"A programmed cell death process which begins when a cell receives an internal (e.g. DNA damage) or external signal (e.g. an extracellular death ligand), and proceeds through a series of biochemical events (signaling pathway phase) which trigger an execution phase. The execution phase is the last step of an apoptotic process, and is typically characterized by rounding-up of the cell, retraction of pseudopodes, reduction of cellular volume (pyknosis), chromatin condensation, nuclear fragmentation (karyorrhexis), plasma membrane blebbing and fragmentation of the cell into apoptotic bodies. When the execution phase is completed, the cell has died.\" [GOC:cjm, GOC:dhl, GOC:ecd, GOC:go_curators, GOC:mtg_apoptosis, GOC:tb, ISBN:0198506732, PMID:18846107, PMID:21494263]",
+        "effective_domain_size": 20972,
+        "goshv": 12556,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IDA",
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "apoptotic process",
+        "native": "GO:0006915",
+        "p_value": 0.028411781851319512,
+        "parents": [
+          "GO:0012501"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0026343519494204425,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 2433,
+        "term_size": 1898
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of intrinsic apoptotic signaling pathway by p53 class mediator.\" [GOC:BHF, GOC:mtg_apoptosis, GOC:rl, GOC:TermGenie, PMID:15705871]",
+        "effective_domain_size": 20972,
+        "goshv": 30770,
+        "group_id": 1,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [],
+          [],
+          [
+            "IEA"
+          ],
+          [
+            "IMP"
+          ]
+        ],
+        "name": "regulation of intrinsic apoptotic signaling pathway by p53 class mediator",
+        "native": "GO:1902253",
+        "p_value": 0.028563046700552396,
+        "parents": [
+          "GO:0072332",
+          "GO:1901796",
+          "GO:2001242"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0625,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20647,
+        "term_size": 32
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a chemical stimulus.\" [GOC:jl]",
+        "effective_domain_size": 20972,
+        "goshv": 19523,
+        "group_id": 2,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP"
+          ],
+          [
+            "IDA",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "IEP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IEP"
+          ]
+        ],
+        "name": "response to chemical",
+        "native": "GO:0042221",
+        "p_value": 0.03299519017639417,
+        "parents": [
+          "GO:0050896"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.001553196997152472,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 9400,
+        "term_size": 3863
+      },
+      {
+        "description": "\"A process which begins when a cell receives an internal or external signal and activates a series of biochemical events (signaling pathway). The process ends with the death of the cell.\" [GOC:lr, GOC:mtg_apoptosis]",
+        "effective_domain_size": 20972,
+        "goshv": 14479,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IDA",
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "programmed cell death",
+        "native": "GO:0012501",
+        "p_value": 0.033115378776356875,
+        "parents": [
+          "GO:0008219"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.002553626149131767,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 4356,
+        "term_size": 1958
+      },
+      {
+        "description": "\"Any biological process that results in permanent cessation of all vital functions of a cell. A cell should be considered dead when any one of the following molecular or morphological criteria is met: (1) the cell has lost the integrity of its plasma membrane; (2) the cell, including its nucleus, has undergone complete fragmentation into discrete bodies (frequently referred to as apoptotic bodies). The cell corpse (or its fragments) may be engulfed by an adjacent cell in vivo, but engulfment of whole cells should not be considered a strict criteria to define cell death as, under some circumstances, live engulfed cells can be released from phagosomes (see PMID:18045538).\" [GOC:mah, GOC:mtg_apoptosis, PMID:25236395]",
+        "effective_domain_size": 20972,
+        "goshv": 13129,
+        "group_id": 1,
+        "intersection_size": 5,
+        "intersections": [
+          [],
+          [
+            "IDA",
+            "IMP"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "IEA"
+          ]
+        ],
+        "name": "cell death",
+        "native": "GO:0008219",
+        "p_value": 0.03344960339620205,
+        "parents": [
+          "GO:0009987"
+        ],
+        "precision": 0.8333333333333334,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0025484199796126403,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3006,
+        "term_size": 1962
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of an antibiotic stimulus. An antibiotic is a chemical substance produced by a microorganism which has the capacity to inhibit the growth of or to kill other microorganisms.\" [GOC:ai, GOC:ef]",
+        "effective_domain_size": 20972,
+        "goshv": 21593,
+        "group_id": 2,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [],
+          [],
+          [
+            "IDA",
+            "IEP"
+          ],
+          [
+            "IDA",
+            "IEP"
+          ]
+        ],
+        "name": "response to antibiotic",
+        "native": "GO:0046677",
+        "p_value": 0.03425106062023589,
+        "parents": [
+          "GO:0042221"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.05714285714285714,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 11470,
+        "term_size": 35
+      },
+      {
+        "description": "\"The pathways that regulate the duration of the adult phase of the life-cycle of an animal.\" [PMID:25561524, PMID:273723695, PMID:3424805]",
+        "effective_domain_size": 20972,
+        "goshv": 13150,
+        "group_id": 7,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [
+            "IEA"
+          ],
+          [],
+          [
+            "ISS",
+            "IEA"
+          ],
+          []
+        ],
+        "name": "determination of adult lifespan",
+        "native": "GO:0008340",
+        "p_value": 0.03626121409660024,
+        "parents": [
+          "GO:0032501"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.05555555555555555,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 3027,
+        "term_size": 36
+      },
+      {
+        "description": "\"A mitotic cell cycle checkpoint that detects and negatively regulates progression through the G2/M transition of the cell cycle in response to DNA damage.\" [GOC:mtg_cell_cycle, PMID:16299494]",
+        "effective_domain_size": 20972,
+        "goshv": 12667,
+        "group_id": 1,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [
+            "IMP",
+            "IBA"
+          ],
+          [
+            "IMP"
+          ],
+          [],
+          [],
+          []
+        ],
+        "name": "mitotic G2 DNA damage checkpoint signaling",
+        "native": "GO:0007095",
+        "p_value": 0.03626121409660024,
+        "parents": [
+          "GO:0044773",
+          "GO:0044818"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.05555555555555555,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 2544,
+        "term_size": 36
+      },
+      {
+        "description": "\"Any cellular process that modulates the frequency, rate or extent of the chemical reactions and pathways involving nucleobases, nucleosides, nucleotides and nucleic acids.\" [GOC:go_curators]",
+        "effective_domain_size": 20972,
+        "goshv": 15397,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "IGI",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IGI",
+            "ISS",
+            "IBA",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP"
+          ]
+        ],
+        "name": "regulation of nucleobase-containing compound metabolic process",
+        "native": "GO:0019219",
+        "p_value": 0.03794558253096244,
+        "parents": [
+          "GO:0006139",
+          "GO:0080090"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0015174506828528073,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 5274,
+        "term_size": 3954
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a disturbance in organismal or cellular homeostasis, usually, but not necessarily, exogenous (e.g. temperature, humidity, ionizing radiation).\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 12574,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "NAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "IEP"
+          ]
+        ],
+        "name": "response to stress",
+        "native": "GO:0006950",
+        "p_value": 0.039707233592189764,
+        "parents": [
+          "GO:0050896"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0015060240963855422,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 2451,
+        "term_size": 3984
+      },
+      {
+        "description": "\"Any process that modulates the frequency, rate or extent of a response to a stimulus. Response to stimulus is a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a stimulus.\" [GOC:jid]",
+        "effective_domain_size": 20972,
+        "goshv": 22128,
+        "group_id": 1,
+        "intersection_size": 6,
+        "intersections": [
+          [
+            "IDA",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "NAS"
+          ],
+          [
+            "IMP",
+            "IBA",
+            "TAS",
+            "IEA"
+          ],
+          [
+            "TAS",
+            "IEA"
+          ],
+          [
+            "IMP",
+            "ISS",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "IMP",
+            "TAS"
+          ]
+        ],
+        "name": "regulation of response to stimulus",
+        "native": "GO:0048583",
+        "p_value": 0.04024882462787712,
+        "parents": [
+          "GO:0050789",
+          "GO:0050896"
+        ],
+        "precision": 1,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.0015026296018031556,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 12005,
+        "term_size": 3993
+      },
+      {
+        "description": "\"Any process that stops, prevents, or reduces the frequency, rate or extent of a process that affects and monitors the activity of telomeric proteins and the length of telomeric DNA.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 17035,
+        "group_id": 1,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [],
+          [
+            "IMP"
+          ],
+          [],
+          [
+            "IDA"
+          ],
+          []
+        ],
+        "name": "negative regulation of telomere maintenance",
+        "native": "GO:0032205",
+        "p_value": 0.04263381453818542,
+        "parents": [
+          "GO:0000723",
+          "GO:0032204",
+          "GO:0051053",
+          "GO:2001251"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.05128205128205128,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 6912,
+        "term_size": 39
+      },
+      {
+        "description": "\"Any process that stops, prevents or reduces the frequency, rate or extent of reactive oxygen species metabolic process.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 33936,
+        "group_id": 8,
+        "intersection_size": 2,
+        "intersections": [
+          [],
+          [
+            "IMP"
+          ],
+          [],
+          [],
+          [
+            "IEA"
+          ],
+          []
+        ],
+        "name": "negative regulation of reactive oxygen species metabolic process",
+        "native": "GO:2000378",
+        "p_value": 0.04263381453818542,
+        "parents": [
+          "GO:0009892",
+          "GO:0072593",
+          "GO:2000377"
+        ],
+        "precision": 0.3333333333333333,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.05128205128205128,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 23813,
+        "term_size": 39
+      },
+      {
+        "description": "\"The cellular metabolic process in which a cell duplicates one or more molecules of DNA. DNA replication begins when specific sequences, known as origins of replication, are recognized and bound by the origin recognition complex, and ends when the original DNA molecule has been completely duplicated and the copies topologically separated. The unit of replication usually corresponds to the genome of the cell, an organelle, or a virus. The template for replication can either be an existing DNA molecule or RNA.\" [GOC:mah]",
+        "effective_domain_size": 20972,
+        "goshv": 12095,
+        "group_id": 1,
+        "intersection_size": 3,
+        "intersections": [
+          [
+            "IDA",
+            "IMP",
+            "IEA"
+          ],
+          [
+            "IDA",
+            "NAS"
+          ],
+          [],
+          [],
+          [
+            "IEA"
+          ],
+          []
+        ],
+        "name": "DNA replication",
+        "native": "GO:0006260",
+        "p_value": 0.047576712280559465,
+        "parents": [
+          "GO:0006259"
+        ],
+        "precision": 0.5,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.01,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 1972,
+        "term_size": 300
+      },
+      {
+        "description": "\"Any process that results in a change in state or activity of a cell or an organism (in terms of movement, secretion, enzyme production, gene expression, etc.) as a result of a nitrogen compound stimulus.\" [GOC:pr, GOC:TermGenie]",
+        "effective_domain_size": 20972,
+        "goshv": 30358,
+        "group_id": 2,
+        "intersection_size": 4,
+        "intersections": [
+          [
+            "IDA",
+            "IEA"
+          ],
+          [
+            "IDA"
+          ],
+          [],
+          [],
+          [
+            "IDA"
+          ],
+          [
+            "IDA"
+          ]
+        ],
+        "name": "response to nitrogen compound",
+        "native": "GO:1901698",
+        "p_value": 0.04761719532889858,
+        "parents": [
+          "GO:0042221"
+        ],
+        "precision": 0.6666666666666666,
+        "query": "query_1",
+        "query_size": 6,
+        "recall": 0.004250797024442083,
+        "significant": true,
+        "source": "GO:BP",
+        "source_order": 20235,
+        "term_size": 941
+      }
+    ]
+  },
+  "result_count": 111,
+  "mapping": {
+    "submitted": 6,
+    "mapped": 6,
+    "unmapped": [],
+    "duplicates": [],
+    "message": "映射 6/6 个基因到注释库"
+  },
+  "artifacts": [
+    {
+      "kind": "report_html",
+      "label": "HTML 报告",
+      "bytes": 45212,
+      "sha256": "38dc7a1f47d1757d141a9fe478065ea9d034f294d53822b32da9ee3018cda126",
+      "href": "/api/v1/runs/run_5028502f1ddc/artifacts/report_html",
+      "createdAt": "2026-10-30T21:15:14.3474006+08:00"
+    },
+    {
+      "kind": "report_md",
+      "label": "Markdown 报告",
+      "bytes": 11262,
+      "sha256": "d4d4d9581b5869b06c68be6679155cddc7fc98fd411ac486cfa153359b61036c",
+      "href": "/api/v1/runs/run_5028502f1ddc/artifacts/report_md",
+      "createdAt": "2026-10-30T21:15:14.3559391+08:00"
+    },
+    {
+      "kind": "request_json",
+      "label": "原始请求",
+      "bytes": 234,
+      "sha256": "dfa2361766c3a508b502396bd8d9c6e3412809c126f1f8b1ee76338f613553fc",
+      "href": "/api/v1/runs/run_5028502f1ddc/artifacts/request_json",
+      "createdAt": "2026-10-30T21:15:14.3619333+08:00"
+    },
+    {
+      "kind": "response_json",
+      "label": "原始响应",
+      "bytes": 85947,
+      "sha256": "2f31b86531ef463d75e011c1b0428d9e3fcdfbb5300b1310295f435507c11efb",
+      "href": "/api/v1/runs/run_5028502f1ddc/artifacts/response_json",
+      "createdAt": "2026-10-30T21:15:14.3701369+08:00"
+    }
+  ],
+  "notes": [
+    "input_hash 只覆盖规范化后的基因符号与物种，不含时间戳，因此同一基因集重复粘贴会得到相同哈希。",
+    "本文件是历史存档：重新打开是回看当时的结果；重新执行会生成新的运行记录。",
+    "g:Profiler 的数据版本会更新，数据源更新后不保证得到完全相同的统计结果。",
+    "所有 p 值、Term 规模等统计量均来自 g:Profiler 返回值，GenePath 未重新计算。"
+  ]
+}

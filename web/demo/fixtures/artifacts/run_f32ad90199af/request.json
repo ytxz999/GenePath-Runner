@@ -1,0 +1,1 @@
+{"organism":"hsapiens","query":["TP53","BAX","CDKN1A","MDM2","BBC3","PUMA"],"sources":["GO:BP","KEGG"],"user_threshold":0.05,"significance_threshold_method":"g_SCS","domain_scope":"annotated","no_evidences":false,"all_results":false}

@@ -34,7 +34,7 @@ probe*.json
 GenePath-Runner/
 
 # generated run artifacts (reports, manifests, raw snapshots)
-artifacts/
+/artifacts/
 
 # throwaway databases and scratch space for screenshots / capture helper
 .tmp/

@@ -1,0 +1,114 @@
+{
+  "project": "GenePath Runner",
+  "schema_version": "1.0",
+  "run_id": "run_9f8e2b8c48b1",
+  "label": "Single gene probe — MCM2",
+  "status": "succeeded",
+  "outcome": "no_significant_terms",
+  "input_hash": "578f747b07ce01ea22ffdca244e3903fcc483ad3a1ad66c78eb1d39a8398b963",
+  "hash_algorithm": "sha256",
+  "organism": "hsapiens",
+  "organism_label": "Homo sapiens",
+  "input_genes": [
+    "MCM2"
+  ],
+  "input_gene_count": 1,
+  "parameters": {
+    "significance": "0.05",
+    "correction": "g_SCS",
+    "background": "annotated",
+    "sources": [
+      "GO:BP"
+    ]
+  },
+  "data_source": "g:Profiler",
+  "data_source_endpoint": "https://biit.cs.ut.ee/gprofiler/api/gost/profile/",
+  "data_version": "e114_eg62_p19_9dc92ac8",
+  "created_at": "2026-10-30T19:42:17.2715221+08:00",
+  "started_at": "2026-10-30T19:42:18.625904+08:00",
+  "finished_at": "2026-10-30T19:42:19.9236118+08:00",
+  "duration_ms": 2652,
+  "upstream_http_status": 200,
+  "request_snapshot": {
+    "all_results": false,
+    "domain_scope": "annotated",
+    "no_evidences": false,
+    "organism": "hsapiens",
+    "query": [
+      "MCM2"
+    ],
+    "significance_threshold_method": "g_SCS",
+    "sources": [
+      "GO:BP"
+    ],
+    "user_threshold": 0.05
+  },
+  "response_snapshot": {
+    "meta": {
+      "genes_metadata": {
+        "ambiguous": {},
+        "duplicates": [],
+        "failed": [],
+        "query": {
+          "query_1": {
+            "ensgs": [
+              "ENSG00000073111"
+            ],
+            "mapping": {
+              "MCM2": [
+                "ENSG00000073111"
+              ]
+            }
+          }
+        }
+      },
+      "query_metadata": {
+        "all_results": false,
+        "aresolve": {},
+        "combined": false,
+        "domain_scope": "annotated",
+        "highlight": null,
+        "measure_underrepresentation": false,
+        "no_evidences": false,
+        "no_iea": false,
+        "numeric_ns": "ENTREZGENE_ACC",
+        "ordered": false,
+        "organism": "hsapiens",
+        "queries": {
+          "query_1": [
+            "MCM2"
+          ]
+        },
+        "significance_threshold_method": "g_SCS",
+        "sources": [
+          "GO:BP"
+        ],
+        "user_threshold": 0.05
+      },
+      "result_metadata": {
+        "GO:BP": {
+          "domain_size": 20972,
+          "number_of_terms": 24546,
+          "threshold": 0.000048
+        }
+      },
+      "timestamp": "2026-10-30T11:42:18.332023+00:00",
+      "version": "e114_eg62_p19_9dc92ac8"
+    },
+    "result": []
+  },
+  "result_count": 0,
+  "mapping": {
+    "submitted": 1,
+    "mapped": 1,
+    "unmapped": [],
+    "duplicates": [],
+    "message": "映射 1/1 个基因到注释库"
+  },
+  "notes": [
+    "input_hash 只覆盖规范化后的基因符号与物种，不含时间戳，因此同一基因集重复粘贴会得到相同哈希。",
+    "本文件是历史存档：重新打开是回看当时的结果；重新执行会生成新的运行记录。",
+    "g:Profiler 的数据版本会更新，数据源更新后不保证得到完全相同的统计结果。",
+    "所有 p 值、Term 规模等统计量均来自 g:Profiler 返回值，GenePath 未重新计算。"
+  ]
+}

@@ -1,0 +1,1 @@
+{"organism":"hsapiens","query":["RAD51","BRCA1","ATM","CHEK2","TP53","MDM2"],"sources":["GO:BP","KEGG"],"user_threshold":0.05,"significance_threshold_method":"g_SCS","domain_scope":"annotated","no_evidences":false,"all_results":false}
