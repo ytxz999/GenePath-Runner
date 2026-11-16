@@ -3,6 +3,11 @@ name: demo
 # Publishes the read-only static snapshot of the UI to GitHub Pages.
 # The bundle is generated from web/static + web/demo/fixtures, so the pages are
 # always the real front-end and the data is always a captured real run.
+#
+# Pages has to be enabled once by a repository admin:
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+# Until then this workflow still builds (and uploads) the bundle, prints the
+# one-line instruction, and stays green.
 
 on:
   push:
@@ -27,6 +32,8 @@ jobs:
   build:
     name: build bundle
     runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.site.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
 
@@ -46,17 +53,38 @@ jobs:
           test -f dist/404.html
           test -f dist/fixtures/runs.json
 
+      - name: Is Pages already enabled?
+        id: site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if curl -sf -H "Authorization: Bearer $GH_TOKEN" \
+               -H "Accept: application/vnd.github+json" \
+               "${{ github.api_url }}/repos/${{ github.repository }}/pages" > /dev/null; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### GitHub Pages 尚未开启"
+              echo ""
+              echo "静态包已构建成功。管理员完成一次以下设置后，重新运行本工作流即可发布："
+              echo ""
+              echo "Settings → Pages → Build and deployment → Source: **GitHub Actions**"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
+        if: steps.site.outputs.enabled == 'true'
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.site.outputs.enabled == 'true'
         with:
           path: dist
 
   deploy:
     name: deploy to pages
     needs: build
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
