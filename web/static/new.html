@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
@@ -10,11 +10,14 @@
     <link rel="stylesheet" href="/assets/css/app.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
     <link rel="stylesheet" href="/assets/css/polish.css" />
+    <link rel="stylesheet" href="/assets/css/v2.css" />
     <script src="/assets/js/api.js" defer></script>
     <script src="/assets/js/ui.js" defer></script>
+    <script src="/assets/js/motion.js" defer></script>
     <script src="/assets/js/new.js" defer></script>
   </head>
   <body class="app">
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <aside class="sidebar" id="sidebar" aria-label="侧边栏">
       <div class="sidebar__brand">
         <span class="brand-mark" aria-hidden="true">
@@ -86,9 +89,9 @@
       </header>
 
       <main class="content">
-        <div class="page-head">
+        <div class="page-head" data-reveal>
           <div class="page-head__main">
-            <h2>提交一组基因做富集分析</h2>
+            <h2 data-split>提交一组基因做富集分析</h2>
             <p>
               粘贴基因符号（每行一个，或用逗号、空格分隔），选择物种与注释来源。
               提交后会生成一条运行记录，包含输入哈希、参数与完整审计轨迹。
@@ -96,7 +99,7 @@
           </div>
         </div>
 
-        <div class="notice mt-10" role="status">
+        <div class="notice mt-10" role="status" data-reveal>
           <i data-icon="info"></i>
           <div>
             提交后任务进入本地队列，由后台 worker 调用 <strong>g:Profiler REST API</strong>
@@ -106,7 +109,7 @@
         </div>
 
         <div class="split mt-14">
-          <form class="card" id="analysisForm" novalidate>
+          <form class="card" id="analysisForm" novalidate data-reveal data-spotlight>
             <div class="card__head card__head--bordered">
               <div>
                 <div class="card__title">
@@ -232,7 +235,7 @@
             </div>
 
             <div class="card__footer gap-12">
-              <button type="submit" class="btn btn--primary" id="submitBtn">
+              <button type="submit" class="btn btn--primary" id="submitBtn" data-magnetic="6" data-spark>
                 <i data-icon="arrowRight"></i>提交分析
               </button>
               <button type="button" class="btn btn--ghost" id="resetBtn">重置</button>
@@ -242,7 +245,7 @@
           </form>
 
           <aside class="sticky-aside">
-            <section class="card">
+            <section class="card" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">提交摘要</div>
@@ -294,7 +297,7 @@
               </div>
             </section>
 
-            <section class="card">
+            <section class="card" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">提交后会发生什么</div>

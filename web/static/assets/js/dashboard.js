@@ -1,4 +1,4 @@
-﻿/* GenePath Runner — dashboard page. */
+/* GenePath Runner — dashboard page. */
 (function () {
   "use strict";
 
@@ -15,6 +15,22 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  const motion = window.GP.motion;
+
+  // Animated counters: numbers scroll up once when the KPI card first paints.
+  // Without motion.js (or with reduced motion) this is a plain assignment.
+  function setNumber(id, value, opts) {
+    const el = $(id);
+    if (!el) return;
+    const canAnimate =
+      motion && typeof motion.countTo === "function" && typeof value === "number" && isFinite(value);
+    if (!canAnimate) {
+      el.textContent = typeof value === "number" ? ui.fmtNumber(value) : String(value);
+      return;
+    }
+    el.textContent = "0";
+    motion.countTo(el, value, opts || { decimals: 0 });
+  }
 
   function greeting() {
     const h = new Date().getHours();
@@ -27,20 +43,20 @@
   function renderStats(data) {
     const s = data.stats;
 
-    $("kpiTotal").textContent = ui.fmtNumber(s.total);
+    setNumber("kpiTotal", s.total);
     const latest = data.recentRuns && data.recentRuns[0];
     $("kpiTotalFoot").innerHTML = latest
       ? "<span>最近一次提交 <strong>" + ui.escapeHtml(ui.fmtRelative(latest.createdAt)) + "</strong></span>"
       : "<span>还没有提交过分析</span>";
 
-    $("kpiSuccess").textContent = ui.fmtNumber(s.succeeded);
+    setNumber("kpiSuccess", s.succeeded);
     $("kpiSuccessFoot").innerHTML = s.total
       ? "<span>成功率 <strong>" +
         (data.successRate * 100).toFixed(0) +
         "%</strong></span>"
       : "<span>还没有可统计的运行</span>";
 
-    $("kpiFailed").textContent = ui.fmtNumber(s.failed);
+    setNumber("kpiFailed", s.failed);
     const others =
       data.statuses
         .filter((x) => x.status === "canceled" || x.status === "interrupted")
@@ -50,10 +66,17 @@
 
     if (data.avgDurationMs) {
       const seconds = data.avgDurationMs >= 1000;
-      $("kpiDuration").innerHTML =
-        ui.escapeHtml(
-          ui.fmtDuration(data.avgDurationMs).replace(seconds ? " s" : " ms", "")
-        ) + "<small>" + (seconds ? "s" : "ms") + "</small>";
+      const unit = seconds ? "s" : "ms";
+      const value = seconds ? data.avgDurationMs / 1000 : data.avgDurationMs;
+      const decimals = seconds ? 2 : 0;
+      const el = $("kpiDuration");
+      el.innerHTML = '<span class="kpi__num">0</span><small>' + unit + "</small>";
+      const num = el.querySelector(".kpi__num");
+      if (motion && typeof motion.countTo === "function") {
+        motion.countTo(num, value, { decimals: decimals });
+      } else {
+        num.textContent = ui.fmtNumber(value);
+      }
       $("kpiDurationFoot").innerHTML = "<span>仅统计成功任务</span>";
     } else {
       $("kpiDuration").textContent = "—";
@@ -93,7 +116,33 @@
     const peak = Math.max(...values);
     $("activityPeak").textContent = "峰值 " + peak + " 次/天";
 
+    if (peak === 0) {
+      // An all-zero window is a legitimate state (fresh install, or a demo
+      // snapshot older than two weeks). Say so instead of drawing a flat line.
+      const empty = document.createElement("div");
+      empty.className = "activity__empty";
+      empty.innerHTML =
+        '<div class="activity__empty-title">最近 14 天没有新的运行</div>' +
+        '<div class="activity__empty-hint">提交一次分析后，这里会按天显示运行次数。</div>';
+      chart.appendChild(empty);
+    }
+
     const todayKey = new Date().toISOString().slice(0, 10);
+
+    if (peak === 0) {
+      // Keep the date axis so the card still reads as "a window of days",
+      // but skip the 2%-tall slivers that look like a broken chart.
+      activity.forEach(function (day, idx) {
+        const label = document.createElement("span");
+        if (idx % 2 === 0 || idx === activity.length - 1) {
+          label.textContent = day.day.slice(5).replace("-", "/");
+        } else {
+          label.textContent = "";
+        }
+        axis.appendChild(label);
+      });
+      return;
+    }
 
     activity.forEach(function (day, idx) {
       const wrap = document.createElement("div");

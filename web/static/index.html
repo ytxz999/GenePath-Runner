@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
@@ -14,11 +14,14 @@
     <link rel="stylesheet" href="/assets/css/app.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
     <link rel="stylesheet" href="/assets/css/polish.css" />
+    <link rel="stylesheet" href="/assets/css/v2.css" />
     <script src="/assets/js/api.js" defer></script>
     <script src="/assets/js/ui.js" defer></script>
+    <script src="/assets/js/motion.js" defer></script>
     <script src="/assets/js/dashboard.js" defer></script>
   </head>
   <body class="app">
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <aside class="sidebar" id="sidebar" aria-label="侧边栏">
       <div class="sidebar__brand">
         <span class="brand-mark" aria-hidden="true">
@@ -94,7 +97,7 @@
       </header>
 
       <main class="content">
-        <div class="page-head">
+        <div class="page-head" data-reveal>
           <div class="page-head__main">
             <h2 id="greeting">欢迎回到工作台</h2>
             <p>
@@ -109,7 +112,7 @@
           </div>
         </div>
 
-        <section class="hero-strip" aria-labelledby="heroTitle">
+        <section class="hero-strip" aria-labelledby="heroTitle" data-reveal>
           <div class="hero-strip__body">
             <span class="hero-strip__eyebrow">
               <i data-icon="spark" data-size="13"></i> 快速开始
@@ -121,11 +124,37 @@
             </p>
           </div>
           <div class="hero-strip__actions">
-            <a class="btn btn--primary" href="/new">
+            <a class="btn btn--primary" href="/new" data-magnetic="8" data-spark>
               <i data-icon="flask"></i>开始一次分析
             </a>
-            <a class="btn btn--secondary" href="/history">查看历史</a>
+            <a class="btn btn--secondary" href="/history" data-magnetic="5">查看历史</a>
           </div>
+        </section>
+
+        <div class="section-head" data-reveal>
+          <h3>三步拿到可复核的结果</h3>
+          <span class="section-head__hint">提交、执行、归档，每一步都留痕</span>
+        </div>
+
+        <section class="flow" aria-label="运行流程">
+          <article class="flow-step" data-reveal data-spotlight>
+            <span class="flow-step__index">1</span>
+            <h4>粘贴基因列表</h4>
+            <p>换行、逗号或空格分隔都可以，重复项自动去重，非法符号即时提示，上限 2,000 个符号。</p>
+            <span class="flow-step__tag">浏览器内校验 + sha256</span>
+          </article>
+          <article class="flow-step" data-reveal data-spotlight>
+            <span class="flow-step__index">2</span>
+            <h4>后台执行分析</h4>
+            <p>任务进入本地队列，worker 调用 g:Profiler REST 接口，超时与上游错误都会落成可读的失败原因。</p>
+            <span class="flow-step__tag">队列 · 重试 · 超时</span>
+          </article>
+          <article class="flow-step" data-reveal data-spotlight>
+            <span class="flow-step__index">3</span>
+            <h4>结果与溯源归档</h4>
+            <p>条目按上游数值入库，同时保存原始请求、原始响应与数据源版本，随时导出 HTML / Markdown 报告。</p>
+            <span class="flow-step__tag">5 类归档产物</span>
+          </article>
         </section>
 
         <div class="section-head">
@@ -134,22 +163,22 @@
         </div>
 
         <section class="kpi-grid" aria-label="关键指标">
-          <article class="kpi kpi--accent">
+          <article class="kpi kpi--accent" data-reveal data-spotlight>
             <div class="kpi__label"><i data-icon="layers"></i>总分析任务</div>
             <div class="kpi__value" id="kpiTotal"><span class="skeleton">00</span></div>
             <div class="kpi__foot" id="kpiTotalFoot">加载中…</div>
           </article>
-          <article class="kpi">
+          <article class="kpi" data-reveal data-spotlight>
             <div class="kpi__label"><i data-icon="check"></i>成功任务</div>
             <div class="kpi__value" id="kpiSuccess"><span class="skeleton">00</span></div>
             <div class="kpi__foot" id="kpiSuccessFoot">加载中…</div>
           </article>
-          <article class="kpi">
+          <article class="kpi" data-reveal data-spotlight>
             <div class="kpi__label"><i data-icon="alert"></i>失败任务</div>
             <div class="kpi__value" id="kpiFailed"><span class="skeleton">00</span></div>
             <div class="kpi__foot" id="kpiFailedFoot">加载中…</div>
           </article>
-          <article class="kpi">
+          <article class="kpi" data-reveal data-spotlight>
             <div class="kpi__label"><i data-icon="clock"></i>平均耗时</div>
             <div class="kpi__value" id="kpiDuration"><span class="skeleton">00</span></div>
             <div class="kpi__foot" id="kpiDurationFoot">加载中…</div>
@@ -158,7 +187,7 @@
 
         <div class="dash-grid mt-14">
           <div class="dash-col">
-            <section class="card">
+            <section class="card" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">近 14 天活动</div>
@@ -179,7 +208,7 @@
               </div>
             </section>
 
-            <section class="card">
+            <section class="card" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">最近运行</div>
@@ -216,7 +245,7 @@
           </div>
 
           <div class="dash-col">
-            <section class="card">
+            <section class="card" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">状态分布</div>
@@ -241,7 +270,7 @@
               </div>
             </section>
 
-            <section class="card">
+            <section class="card" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">快捷操作</div>
@@ -278,7 +307,7 @@
               </div>
             </section>
 
-            <section class="card">
+            <section class="card" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">注释来源</div>
@@ -292,6 +321,50 @@
             </section>
           </div>
         </div>
+
+        <div class="section-head mt-14" data-reveal>
+          <h3>可选的注释来源</h3>
+          <span class="section-head__hint">同一批基因可以同时查多个数据库，条目按来源分开统计</span>
+        </div>
+
+        <div class="marquee" data-reveal aria-label="支持的注释来源">
+          <div class="marquee__track" data-marquee>
+            <div class="marquee__group" data-marquee-group>
+              <span class="marquee__item"><strong>GO Biological Process</strong><code>GO:BP</code></span>
+              <span class="marquee__item"><strong>GO Cellular Component</strong><code>GO:CC</code></span>
+              <span class="marquee__item"><strong>GO Molecular Function</strong><code>GO:MF</code></span>
+              <span class="marquee__item"><strong>KEGG Pathways</strong><code>KEGG</code></span>
+              <span class="marquee__item"><strong>Reactome</strong><code>REAC</code></span>
+              <span class="marquee__item"><strong>WikiPathways</strong><code>WP</code></span>
+              <span class="marquee__item"><strong>多重检验校正</strong><code>g:SCS</code></span>
+              <span class="marquee__item"><strong>物种</strong><code>hsapiens · mmusculus</code></span>
+            </div>
+          </div>
+        </div>
+
+        <section class="trust" aria-label="科学边界" data-reveal>
+          <div class="trust__item">
+            <i data-icon="check" data-size="15"></i>
+            <div>
+              <strong>不重算任何统计量</strong>
+              <span>p 值、校正方法与命中基因全部原样取自上游返回值。</span>
+            </div>
+          </div>
+          <div class="trust__item">
+            <i data-icon="check" data-size="15"></i>
+            <div>
+              <strong>原始响应永久留存</strong>
+              <span>请求体、响应体、数据源版本与 SHA-256 一起写入本地归档。</span>
+            </div>
+          </div>
+          <div class="trust__item">
+            <i data-icon="check" data-size="15"></i>
+            <div>
+              <strong>未映射基因如实列出</strong>
+              <span>上游没匹配到的符号不会被静默丢弃，结果页单独标注。</span>
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer class="footer">
@@ -301,6 +374,9 @@
         <i class="footer__dot" aria-hidden="true"></i>
         <span id="footerState">真实调用 g:Profiler · 结果永久留存</span>
         <span class="pagination__spacer"></span>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/ytxz999/GenePath-Runner" target="_blank" rel="noreferrer">
+          <i data-icon="external" data-size="13"></i>源码
+        </a>
         <a class="btn btn--ghost btn--sm" href="/healthz" target="_blank" rel="noreferrer">
           <i data-icon="external" data-size="13"></i>健康检查
         </a>

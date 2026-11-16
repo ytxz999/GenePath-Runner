@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
@@ -10,11 +10,14 @@
     <link rel="stylesheet" href="/assets/css/app.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
     <link rel="stylesheet" href="/assets/css/polish.css" />
+    <link rel="stylesheet" href="/assets/css/v2.css" />
     <script src="/assets/js/api.js" defer></script>
     <script src="/assets/js/ui.js" defer></script>
+    <script src="/assets/js/motion.js" defer></script>
     <script src="/assets/js/results.js" defer></script>
   </head>
   <body class="app">
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <aside class="sidebar" id="sidebar" aria-label="侧边栏">
       <div class="sidebar__brand">
         <span class="brand-mark" aria-hidden="true">
@@ -116,7 +119,7 @@
       </header>
 
       <main class="content">
-        <div class="result-head">
+        <div class="result-head" data-reveal>
           <div class="result-head__top">
             <h2 id="runTitle">加载中…</h2>
             <span id="runStatus"></span>
@@ -127,7 +130,7 @@
 
         <div id="pageError"></div>
 
-        <section class="stat-strip" aria-label="结果摘要">
+        <section class="stat-strip" aria-label="结果摘要" data-reveal>
           <div>
             <div class="k">显著条目</div>
             <div class="v" id="statTerms">—</div>
@@ -142,9 +145,11 @@
           </div>
         </section>
 
+        <section class="verdict" id="verdict" hidden aria-live="polite"></section>
+
         <div class="result-grid mt-14" id="resultGrid">
           <div class="dash-col">
-            <section class="card" id="chartCard">
+            <section class="card" id="chartCard" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">富集强度概览</div>
@@ -162,7 +167,7 @@
               </div>
             </section>
 
-            <section class="card" id="tableCard">
+            <section class="card" id="tableCard" data-reveal data-spotlight>
               <div class="card__head card__head--bordered">
                 <div>
                   <div class="card__title">富集结果明细</div>
@@ -217,7 +222,7 @@
           </div>
 
           <aside class="sticky-aside">
-            <section class="card">
+            <section class="card" data-reveal data-spotlight>
               <div class="card__head">
                 <div>
                   <div class="card__title">运行参数</div>
@@ -228,6 +233,11 @@
                 <dl class="summary-list" id="paramList">
                   <div class="summary-list__row"><dt>显著性阈值</dt><dd>—</dd></div>
                 </dl>
+                <div class="card__divider"></div>
+                <div class="card__label">校正后的等效阈值</div>
+                <div class="thr-list" id="thresholdList">
+                  <p class="text-sm muted">加载中…</p>
+                </div>
               </div>
             </section>
 

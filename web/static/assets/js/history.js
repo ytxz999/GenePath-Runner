@@ -1,4 +1,4 @@
-﻿/* GenePath Runner — run history page. */
+/* GenePath Runner — run history page. */
 (function () {
   "use strict";
 
@@ -133,6 +133,32 @@
     $("nextPage").disabled = state.offset + PAGE_SIZE >= state.total;
   }
 
+  // A four-up summary of the whole workspace, not just the current page:
+  // history otherwise says "共 N 条" without any shape or scale.
+  async function renderSummary() {
+    const box = $("historyStats");
+    if (!box) return;
+    try {
+      const res = await api.dashboard();
+      const s = res.stats || {};
+      $("hsTotal").textContent = ui.fmtNumber(s.total || 0);
+      $("hsOk").textContent =
+        ui.fmtNumber(s.succeeded || 0) + " / " + ui.fmtNumber(s.failed || 0);
+      $("hsAvg").textContent =
+        typeof res.avgDurationMs === "number" && res.avgDurationMs > 0
+          ? ui.fmtDuration(res.avgDurationMs)
+          : "—";
+      const latest = (res.recentRuns || []).find(function (r) {
+        return r.dataVersion;
+      });
+      $("hsVer").textContent = latest ? latest.dataVersion : "—";
+      box.hidden = false;
+    } catch (err) {
+      // The table itself is the primary content; a failed summary stays hidden.
+      box.hidden = true;
+    }
+  }
+
   async function load() {
     $("resultCount").textContent = "加载中…";
     try {
@@ -242,4 +268,5 @@
   bind();
   loadOrganisms();
   load();
+  renderSummary();
 })();

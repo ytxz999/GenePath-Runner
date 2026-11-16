@@ -1,4 +1,4 @@
-﻿/* GenePath Runner — analysis result page. */
+/* GenePath Runner — analysis result page. */
 (function () {
   "use strict";
 
@@ -12,6 +12,8 @@
 
   const state = { source: "ALL", q: "", sort: "p-asc" };
   let terms = [];
+  let genes = [];
+  let unmapped = [];
   let run = null;
   let data = null;
   let pollTimer = null;
@@ -91,6 +93,61 @@
       $("downloadMenu").hidden = false;
       $("downloadMenuBtn").setAttribute("aria-expanded", "true");
     }
+  }
+
+  // A short, data-derived sentence so the page opens with a reading rather
+  // than a wall of numbers. Every clause comes from the stored payload: no
+  // re-scoring, no interpretation of biology.
+  function renderVerdict() {
+    const box = $("verdict");
+    if (!box) return;
+
+    const significant = terms.filter((t) => t.significant).length;
+    const mapped = typeof run.mappedCount === "number" ? run.mappedCount : 0;
+    const geneCount = run.geneCount || (genes || []).length;
+    const alpha = (run.params && run.params.significance) || "0.05";
+    const correction = (run.params && run.params.correction) || "g:SCS";
+
+    let head;
+    let body;
+    let tone = "ok";
+
+    if (!geneCount) {
+      tone = "muted";
+      head = "这次运行没有可展示的基因输入";
+      body = "";
+    } else if (!terms.length) {
+      tone = "muted";
+      head = "上游没有返回任何条目";
+      body =
+        mapped > 0
+          ? "基因已映射，但该物种与注释来源的组合没有可报告条目。"
+          : "输入符号没有映射到注释库，请检查基因符号与物种设置。";
+    } else if (!significant) {
+      tone = "muted";
+      head =
+        "在 " + geneCount + " 个输入基因中，" + mapped + " 个映射到注释库，" + terms.length +
+        " 条注释未通过阈值";
+      body = "可以放宽显著性阈值，或增加注释来源后重新提交。";
+    } else {
+      const best = terms.reduce((a, b) => (a.pValue <= b.pValue ? a : b));
+      const extra = unmapped.length
+        ? "；" + unmapped.length + " 个符号未映射，已在下方单独列出"
+        : "";
+      head =
+        "在 " + geneCount + " 个输入基因中，" + mapped + " 个映射到注释库，" +
+        significant + " 条条目通过 " + correction + " 校正阈值（α = " + alpha + "）" + extra + "。";
+      body =
+        "最强条目「" + best.name + "」p = " + ui.fmtP(best.pValue) +
+        "，命中 " + best.intersection + " / " + best.querySize + " 个输入基因。";
+    }
+
+    box.className = "verdict verdict--" + tone;
+    box.innerHTML =
+      '<div class="verdict__text"><p class="verdict__head">' + ui.escapeHtml(head) + "</p>" +
+      (body ? '<p class="verdict__body">' + ui.escapeHtml(body) + "</p>" : "") +
+      "</div>";
+    box.hidden = false;
   }
 
   function renderStats() {
@@ -337,6 +394,26 @@
       row("背景基因集", params.background) +
       row("注释来源", (params.sources || []).join(", ") || "—");
 
+    // g:Profiler reports the effective per-source cut-off after correction.
+    const thresholds = (data && data.thresholds) || {};
+    const keys = Object.keys(thresholds);
+    const thresholdBox = $("thresholdList");
+    if (thresholdBox) {
+      if (!keys.length) {
+        thresholdBox.innerHTML = '<p class="text-sm muted">上游没有返回校正阈值。</p>';
+      } else {
+        thresholdBox.innerHTML = keys
+          .map(function (k) {
+            const t = thresholds[k] || {};
+            return (
+              '<div class="thr"><span class="thr__src">' + ui.escapeHtml(k) + "</span>" +
+              '<span class="thr__val">≤ ' + ui.fmtP(t.threshold) + "</span></div>"
+            );
+          })
+          .join("");
+      }
+    }
+
     $("traceList").innerHTML =
       row("运行 ID", run.id, true) +
       row("数据源版本", run.dataVersion || "—") +
@@ -550,9 +627,12 @@
       data = await api.results(runId);
       run = data.run;
       run.events = data.events || [];
+      genes = data.genes || [];
+      unmapped = data.unmapped || [];
       terms = (data.terms || []).slice().sort((a, b) => a.pValue - b.pValue);
       renderHead();
       renderStats();
+      renderVerdict();
       renderChart();
       renderSourceChips();
       renderTable();

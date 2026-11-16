@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
@@ -10,11 +10,14 @@
     <link rel="stylesheet" href="/assets/css/app.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
     <link rel="stylesheet" href="/assets/css/polish.css" />
+    <link rel="stylesheet" href="/assets/css/v2.css" />
     <script src="/assets/js/api.js" defer></script>
     <script src="/assets/js/ui.js" defer></script>
+    <script src="/assets/js/motion.js" defer></script>
     <script src="/assets/js/history.js" defer></script>
   </head>
   <body class="app">
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
     <aside class="sidebar" id="sidebar" aria-label="侧边栏">
       <div class="sidebar__brand">
         <span class="brand-mark" aria-hidden="true">
@@ -84,9 +87,9 @@
       </header>
 
       <main class="content">
-        <div class="page-head">
+        <div class="page-head" data-reveal>
           <div class="page-head__main">
-            <h2>全部运行记录</h2>
+            <h2 data-split>全部运行记录</h2>
             <p>
               每次提交都会留下不可变的记录：输入哈希、参数、数据源版本与耗时。
               演示记录带有「演示数据」标记，不会被误当作真实分析。
@@ -96,6 +99,25 @@
             <button class="btn btn--secondary" id="refreshBtn">
               <i data-icon="refresh"></i>刷新
             </button>
+          </div>
+        </div>
+
+        <div class="history-stats" id="historyStats" data-reveal hidden>
+          <div class="history-stats__item">
+            <span class="k">总运行</span>
+            <strong id="hsTotal">—</strong>
+          </div>
+          <div class="history-stats__item">
+            <span class="k">成功 / 失败</span>
+            <strong id="hsOk">—</strong>
+          </div>
+          <div class="history-stats__item">
+            <span class="k">平均耗时</span>
+            <strong id="hsAvg">—</strong>
+          </div>
+          <div class="history-stats__item">
+            <span class="k">数据源版本</span>
+            <strong id="hsVer" class="is-mono">—</strong>
           </div>
         </div>
 
@@ -127,7 +149,7 @@
           <span class="text-sm muted" id="resultCount">加载中…</span>
         </div>
 
-        <section class="card">
+        <section class="card" data-reveal data-spotlight>
           <div class="table-wrap">
             <table class="table history-table">
               <thead>
