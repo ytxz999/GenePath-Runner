@@ -5,14 +5,37 @@
   const ui = window.GP.ui;
   const api = window.GP.api;
 
-  const STATUS_COLORS = {
-    succeeded: "#10a3a0",
-    failed: "#c25a4e",
-    interrupted: "#b9c1d2",
-    canceled: "#d5dae4",
+  // The status palette lives in tokens.css / v4.css, not in this file. Read it
+  // once through getComputedStyle so a re-theme only touches CSS. Falls back to
+  // the literal values if the custom properties are ever removed.
+  const STATUS_FALLBACK = {
+    succeeded: "#0f9d97",
+    failed: "#c2544a",
+    interrupted: "#a8b4cc",
+    canceled: "#cbd3e2",
     running: "#3150dd",
-    queued: "#e0a34a",
+    queued: "#d99a2b",
   };
+
+  const statusPalette = (function () {
+    const map = Object.assign({}, STATUS_FALLBACK);
+    try {
+      const style = window.getComputedStyle(document.documentElement);
+      Object.keys(map).forEach(function (status) {
+        const value = style.getPropertyValue("--status-" + status).trim();
+        if (value) map[status] = value;
+      });
+      const unknown = style.getPropertyValue("--status-unknown").trim();
+      if (unknown) map.__unknown = unknown;
+    } catch (err) {
+      /* getComputedStyle is universally available; this is belt and braces. */
+    }
+    return map;
+  })();
+
+  function statusColor(status) {
+    return statusPalette[status] || statusPalette.__unknown || "#c9cfdc";
+  }
 
   const $ = (id) => document.getElementById(id);
   const motion = window.GP.motion;
@@ -229,10 +252,14 @@
     const total = data.stats.total;
     $("donutTotal").textContent = ui.fmtNumber(total);
 
-    // Remove previous slices but keep the background ring.
-    while (svg.childNodes.length > 1) {
-      svg.removeChild(svg.lastChild);
-    }
+    // Remove previous slices but keep the background ring. Select it by class
+    // rather than child index: whitespace text nodes in the markup shift the
+    // index, and a re-render must never delete the track.
+    const track = svg.querySelector(".donut__track");
+    Array.prototype.slice.call(svg.querySelectorAll("circle")).forEach(function (node) {
+      if (node === track) return;
+      svg.removeChild(node);
+    });
 
     const C = 2 * Math.PI * 48;
     let offset = 0;
@@ -244,7 +271,7 @@
       circle.setAttribute("cy", "60");
       circle.setAttribute("r", "48");
       circle.setAttribute("fill", "none");
-      circle.setAttribute("stroke", STATUS_COLORS[item.status] || "#c9cfdc");
+      circle.setAttribute("stroke", statusColor(item.status));
       circle.setAttribute("stroke-width", "13");
       circle.setAttribute("stroke-dasharray", len + " " + (C - len));
       circle.setAttribute("stroke-dashoffset", String(-offset));
@@ -267,7 +294,7 @@
 
       const swatch = document.createElement("i");
       swatch.className = "swatch";
-      swatch.style.background = STATUS_COLORS[item.status] || "#c9cfdc";
+      swatch.style.background = statusColor(item.status);
 
       const name = document.createElement("span");
       name.className = "name";

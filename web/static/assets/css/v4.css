@@ -1,0 +1,752 @@
+/* GenePath Runner — v4 polish layer.
+
+   ROLLBACK CONTRACT
+   -----------------
+   Everything in this file is additive. To return to the v3 look, delete this
+   file and remove its <link> plus the /assets/js/v4.js <script> from the four
+   pages (index, new, history, results). No other file depends on these rules.
+
+   WHAT THIS LAYER DOES
+   --------------------
+   1. Token discipline — the status palette and chart chrome move out of JS and
+      markup into tokens.css-backed custom properties, so a re-theme is a
+      one-file edit.
+   2. Rendering quality — rim lights, hairline dividers, tabular numerals,
+      tighter type rhythm, readable long-form copy.
+   3. Motion vocabulary — scroll-linked section emphasis, staggered lists,
+      focused hover affordances, all gated behind the same reduced-motion
+      contract the earlier layers use.
+   4. Robustness — real `forced-colors`, `prefers-contrast` and print stories
+      instead of "gradients break and text disappears". */
+
+/* ------------------------------------------------------------- tokens --- */
+
+:root {
+  /* Status palette. dashboard.js reads these live via getComputedStyle, so
+     the donut and its legend stay in sync with any future re-theme. */
+  --status-succeeded: #0f9d97;
+  --status-failed: #c2544a;
+  --status-interrupted: #a8b4cc;
+  --status-canceled: #cbd3e2;
+  --status-running: #3150dd;
+  --status-queued: #d99a2b;
+  --status-unknown: #c9cfdc;
+
+  /* Rim lights: a 1px inner highlight that makes flat cards read as panels. */
+  --v4-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --v4-rim-dark: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* Chart chrome. */
+  --v4-grid: rgba(19, 32, 61, 0.055);
+  --v4-axis: rgba(19, 32, 61, 0.1);
+
+  /* Focus halo, shared by every interactive surface. */
+  --v4-ring: 0 0 0 3px rgba(74, 104, 239, 0.24);
+  --v4-ring-teal: 0 0 0 3px rgba(15, 157, 151, 0.26);
+
+  --v4-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --v4-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ------------------------------------------------------------- rhythm --- */
+
+/* Anchor jumps (menus, in-page citations) should glide, but never fight a
+   user who asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+[id] {
+  scroll-margin-top: calc(var(--topbar-h) + 18px);
+}
+
+/* Long-form Chinese copy breaks more evenly with a slightly looser leading;
+   the base value stays for dense UI text. */
+.page-head p,
+.card__subtitle,
+.trust__item span,
+.note-list li {
+  line-height: 1.68;
+}
+
+/* Numerals in stat/metric surfaces must not jitter while animating. */
+.kpi__value,
+.stat-strip .v,
+.donut__center strong,
+.activity__axis,
+.status-list__count,
+.status-list .pct {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ------------------------------------------------------- section heads --- */
+
+/* Scroll-linked emphasis: v4.js flags the heading whose section is closest to
+   the reading line. The bar grows and warms up rather than pulsing, which
+   reads as "you are here" instead of decoration. */
+.section-head h3::before {
+  transform-origin: top center;
+  transition: transform 320ms var(--v4-ease-out), filter 320ms var(--ease);
+}
+
+.section-head.is-current h3::before {
+  transform: scaleY(1.18);
+  filter: saturate(1.2) brightness(1.05);
+}
+
+.section-head.is-current h3 {
+  color: var(--v3-ink);
+}
+
+.section-head {
+  transition: color 220ms var(--ease);
+}
+
+/* --------------------------------------------------------------- cards --- */
+
+.card {
+  box-shadow: var(--v3-elev-1), var(--v4-rim);
+}
+
+.card__head {
+  border-bottom-color: var(--v3-line-soft);
+}
+
+/* A 1px gradient hairline under card heads is cheaper than a border and keeps
+   the panel edges from reading as a stack of grey boxes. */
+.card__head::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong) 18%, var(--line-strong) 82%, transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.card__head--bordered::after {
+  display: none;
+}
+
+.card__title {
+  letter-spacing: -0.008em;
+}
+
+/* ---------------------------------------------------------------- hero --- */
+
+/* Rim light + a bottom vignette so the gradient does not end in a hard edge
+   against the page background. */
+.hero-strip {
+  box-shadow:
+    0 30px 60px -42px rgba(8, 17, 32, 0.9),
+    var(--v4-rim-dark),
+    inset 0 -46px 60px -60px rgba(0, 0, 0, 0.9);
+}
+
+.hero-strip h3 {
+  letter-spacing: -0.02em;
+}
+
+.hero-strip__eyebrow {
+  backdrop-filter: blur(6px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-strip[data-tilt] {
+    will-change: transform;
+  }
+}
+
+/* ----------------------------------------------------------------- kpi --- */
+
+.kpi {
+  box-shadow: var(--v3-elev-1), var(--v4-rim);
+}
+
+.kpi::after {
+  transition: opacity 320ms var(--ease), transform 420ms var(--v4-ease-out);
+}
+
+.kpi:hover::after,
+.kpi--accent::after {
+  transform: scaleX(1);
+}
+
+.kpi__label svg {
+  transition: color 220ms var(--ease), transform 260ms var(--v4-ease-out);
+}
+
+.kpi:hover .kpi__label svg {
+  color: var(--indigo-600);
+  transform: translateY(-1px);
+}
+
+.kpi__foot {
+  min-height: 17px;
+}
+
+/* ------------------------------------------------------------- activity --- */
+
+/* The empty-state card keeps a faint baseline so the panel still reads as a
+   chart frame rather than a blank rectangle. */
+.activity {
+  border-bottom: 1px solid var(--v4-grid);
+}
+
+.activity__axis {
+  border-top: 1px solid var(--v4-grid);
+  padding-top: 6px;
+}
+
+.activity__fill {
+  transition:
+    height 420ms var(--v4-ease-out),
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    filter 240ms var(--ease);
+}
+
+.activity__bar:hover .activity__fill {
+  filter: saturate(1.15) brightness(1.03);
+}
+
+.activity__bar--today .activity__fill {
+  box-shadow: 0 0 0 1px rgba(16, 163, 160, 0.28), 0 6px 14px -8px rgba(16, 163, 160, 0.7);
+}
+
+.activity__empty {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-base, 10px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(246, 248, 252, 0.5));
+}
+
+/* ---------------------------------------------------------------- donut --- */
+
+/* Tokenised track (index.html used to hardcode #eef0f5). */
+.donut__track {
+  stroke: var(--bg-sunken);
+}
+
+.donut svg circle:not(.donut__track) {
+  transition: stroke-dashoffset 720ms var(--v3-ease), stroke-width 200ms var(--ease);
+}
+
+.donut:hover svg circle:not(.donut__track) {
+  stroke-width: 15;
+}
+
+.status-list__row {
+  border-radius: var(--radius-sm);
+  padding-inline: 6px;
+  margin-inline: -6px;
+}
+
+.status-list__row:hover {
+  background: var(--surface-2);
+}
+
+/* ---------------------------------------------------------------- pills --- */
+
+.badge,
+.chip,
+.meta-pill {
+  letter-spacing: 0.005em;
+}
+
+.chip:not(.chip--active):hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+/* -------------------------------------------------------------- tables --- */
+
+.table tbody tr {
+  transition: background-color 160ms var(--ease);
+}
+
+.table tbody tr:focus-within {
+  background: var(--indigo-50);
+  outline: 2px solid var(--indigo-200);
+  outline-offset: -2px;
+}
+
+.table tbody td:first-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep the row title from wrapping to a lonely third line. */
+.table__row-title {
+  text-wrap: pretty;
+}
+
+/* ----------------------------------------------------------- term chart --- */
+
+.term-chart__row {
+  border-radius: var(--radius-sm);
+  padding-inline: 4px;
+  margin-inline: -4px;
+}
+
+.term-chart__row:hover {
+  background: var(--surface-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Hovering the label row intensifies the bar it belongs to. */
+  .term-chart__row:hover .term-chart__fill {
+    filter: saturate(1.1) brightness(1.04);
+  }
+}
+
+/* ---------------------------------------------------------- stat strip --- */
+
+.stat-strip > div {
+  transition: background 200ms var(--ease);
+}
+
+.stat-strip > div:hover {
+  background: var(--surface);
+}
+
+.stat-strip .v {
+  letter-spacing: -0.015em;
+}
+
+/* ------------------------------------------------------------- verdict --- */
+
+/* The verdict is the audit answer on the results page: give it a spine. */
+.verdict {
+  position: relative;
+  overflow: hidden;
+}
+
+.verdict::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--indigo-500);
+  opacity: 0.85;
+}
+
+.verdict--ok::before {
+  background: var(--teal-500);
+}
+
+.verdict--warn::before {
+  background: var(--warn);
+}
+
+.verdict--muted::before {
+  background: var(--line-strong);
+}
+
+.verdict__head {
+  letter-spacing: -0.005em;
+}
+
+.verdict__body {
+  line-height: 1.65;
+}
+
+/* ------------------------------------------------------------- timeline --- */
+
+/* The newest event is the one people look for; give it a quiet pulse. */
+.timeline__item:first-child::before {
+  box-shadow: 0 0 0 3px rgba(49, 80, 221, 0.12);
+}
+
+/* ------------------------------------------------------------- verdicts --- */
+
+/* ------------------------------------------------------------- marquee --- */
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__item {
+  transition: color 200ms var(--ease);
+}
+
+.marquee:hover .marquee__item {
+  color: var(--text-2);
+}
+
+/* --------------------------------------------------------------- trust --- */
+
+/* [data-stagger] children carry --i from v4.js; this is the shared recipe.
+   Gated on the ancestor's reveal so the cascade plays when the card enters the
+   viewport rather than while it is still off-screen. */
+[data-reveal].is-in [data-stagger] > * {
+  animation: v4-pop-in 380ms var(--v4-ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 42ms);
+}
+
+@keyframes v4-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.trust__item {
+  transition: background-color 220ms var(--ease);
+}
+
+.trust__item:hover {
+  background: var(--surface-2);
+}
+
+.trust__item i {
+  transition: transform 260ms var(--v4-ease-out);
+}
+
+.trust__item:hover i {
+  transform: scale(1.12);
+}
+
+/* ------------------------------------------------------------ new page --- */
+
+.sample-row .chip {
+  transition:
+    transform 200ms var(--v4-ease-out),
+    border-color 200ms var(--ease),
+    background 200ms var(--ease);
+}
+
+.sample-row .chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--indigo-200);
+  background: var(--indigo-50);
+}
+
+.check {
+  transition:
+    transform 180ms var(--v4-ease-out),
+    border-color 180ms var(--ease),
+    background 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.check:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ------------------------------------------------------------- history --- */
+
+.segmented button.is-active {
+  box-shadow: var(--shadow-xs), var(--v4-rim);
+}
+
+.history-table tbody tr {
+  transition: background-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+/* ------------------------------------------------------------- buttons --- */
+
+.btn--ghost:hover {
+  background: var(--bg-sunken);
+}
+
+.icon-btn {
+  transition: background 180ms var(--ease), color 180ms var(--ease), transform 260ms var(--v4-ease-out);
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+}
+
+.icon-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ------------------------------------------------------------- progress --- */
+
+.scroll-progress {
+  box-shadow: 0 0 12px rgba(49, 80, 221, 0.45);
+}
+
+/* --------------------------------------------------------------- footer --- */
+
+.footer {
+  border-top: 1px solid transparent;
+  background-image: linear-gradient(90deg, transparent, var(--line-strong) 30%, var(--line-strong) 70%, transparent);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: top center;
+}
+
+.footer a {
+  transition: color 180ms var(--ease);
+}
+
+/* ---------------------------------------------------------------- toast --- */
+
+.toast + .toast {
+  margin-top: 8px;
+}
+
+/* ---------------------------------------------------------- row flash --- */
+
+/* v4.js highlights the row a deep link points at. */
+.is-flash {
+  animation: v4-flash 1600ms var(--v4-ease-out) both;
+}
+
+@keyframes v4-flash {
+  0% {
+    background: var(--indigo-100);
+    box-shadow: inset 2px 0 0 var(--indigo-600);
+  }
+  70% {
+    background: var(--indigo-50);
+  }
+  100% {
+    background: transparent;
+    box-shadow: inset 2px 0 0 transparent;
+  }
+}
+
+/* Visually hidden but announced. */
+.status-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------- content fades --- */
+
+/* v4.js adds .content-in once a skeleton placeholder has been replaced, so
+   populated panels ease in instead of snapping. */
+.content-in {
+  animation: v4-content-in 320ms var(--v4-ease-out) both;
+}
+
+@keyframes v4-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------ forced colors --- */
+
+/* Windows High Contrast strips gradients and forces system colours; clipped
+   gradient text then renders as nothing at all. Restore every one of them. */
+@media (forced-colors: active) {
+  .page-head h2,
+  .page-head h2:not(:has(*)),
+  .hero-strip h3,
+  .kpi--accent .kpi__value,
+  .kpi:hover .kpi__value,
+  .kpi--accent .kpi__value:not(:has(*)),
+  .kpi:hover .kpi__value:not(:has(*)),
+  .donut__center strong,
+  .stat-strip .v:not(:has(*)) {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: CanvasText !important;
+  }
+
+  .btn,
+  .card,
+  .chip,
+  .badge,
+  .meta-pill,
+  .flow-step,
+  .kpi {
+    border: 1px solid CanvasText;
+  }
+
+  .nav__item.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .activity__fill,
+  .term-chart__fill,
+  .hit-bar__fill,
+  .source-row__bar i,
+  .swatch,
+  .is-flash {
+    forced-color-adjust: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --line: #c3c9d6;
+    --line-strong: #a7afc0;
+    --text-2: #38415a;
+    --text-3: #55607a;
+  }
+
+  .card {
+    box-shadow: none;
+    border-width: 1.5px;
+  }
+
+  .page-head h2:not(:has(*)) {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--text);
+  }
+}
+
+/* ---------------------------------------------------------------- print --- */
+
+@media print {
+  .sidebar,
+  .topbar,
+  .scroll-progress,
+  .footer .btn,
+  .menu,
+  .toast-stack,
+  .sidebar-scrim,
+  .marquee,
+  .hero-strip__actions,
+  .filter-bar,
+  .pagination {
+    display: none !important;
+  }
+
+  .workspace {
+    margin-left: 0 !important;
+  }
+
+  .workspace::before,
+  .workspace::after {
+    display: none !important;
+  }
+
+  .content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .card,
+  .kpi,
+  .stat-strip {
+    box-shadow: none !important;
+    break-inside: avoid;
+    border: 1px solid #ccc;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* ------------------------------------------------------ reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .section-head h3::before,
+  .section-head.is-current h3::before {
+    transform: none;
+    filter: none;
+  }
+
+  [data-stagger] > *,
+  .content-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .is-flash {
+    animation: none;
+    background: var(--indigo-50);
+    box-shadow: inset 2px 0 0 var(--indigo-600);
+  }
+
+  .activity__fill,
+  .activity__bar:hover .activity__fill,
+  .kpi:hover .kpi__label svg,
+  .trust__item:hover i,
+  .icon-btn:hover,
+  .icon-btn:active,
+  .check:hover,
+  .sample-row .chip:hover,
+  .status-list__row:hover,
+  .term-chart__row:hover,
+  .donut:hover svg circle:not(.donut__track) {
+    transition: none;
+    transform: none;
+    stroke-width: 13;
+  }
+
+  .marquee__track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: auto;
+    gap: 14px 24px;
+  }
+
+  .marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .marquee__group {
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+}
+
+/* --------------------------------------------------------- responsive --- */
+
+@media (max-width: 900px) {
+  .card__head::after {
+    left: 16px;
+    right: 16px;
+  }
+
+  .verdict::before {
+    top: 10px;
+    bottom: 10px;
+  }
+}
+
+@media (max-width: 620px) {
+  .activity__axis {
+    font-size: 9px;
+  }
+
+  .kpi__value {
+    letter-spacing: -0.02em;
+  }
+
+  [data-stagger] > * {
+    animation-delay: 0ms;
+  }
+}

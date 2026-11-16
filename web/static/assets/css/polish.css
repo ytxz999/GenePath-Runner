@@ -1,4 +1,4 @@
-﻿
+
 /* --------------------------- phase 4: final polish ------------------------ */
 
 /* A page should arrive, not pop. 180ms, no layout shift, disabled when the
@@ -79,7 +79,7 @@
     display: none;
   }
 
-  /* Dashboard "鏈€杩戣繍琛? keeps task + status; the rest lives in /history. */
+  /* Dashboard "最近运行" keeps task + status; the rest lives in /history. */
   .table--compact th:nth-child(n + 3),
   .table--compact td:nth-child(n + 3) {
     display: none;

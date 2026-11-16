@@ -15,11 +15,10 @@ import (
 
 // RouterOptions configures the HTTP surface.
 type RouterOptions struct {
-	Service   *service.RunService
-	Repo      *repository.RunRepository
-	Version   string
-	Dev       bool
-	PageFiles fs.FS
+	Service *service.RunService
+	Repo    *repository.RunRepository
+	Version string
+	Dev     bool
 }
 
 // NewRouter builds the complete routing table: JSON API under /v1, probes at

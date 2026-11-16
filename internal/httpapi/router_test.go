@@ -8,7 +8,6 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-	"testing/fstest"
 	"time"
 
 	"genepath/internal/database"
@@ -74,15 +73,11 @@ func newFixture(t *testing.T, attachExecutor bool) *apiFixture {
 		svc.AttachQueue(func(string) error { return nil })
 	}
 
-	pages := fstest.MapFS{
-		"index.html": &fstest.MapFile{Data: []byte("<!doctype html><title>GenePath</title>")},
-	}
 	api := httpapi.NewAPI(db, svc, repo, "0.2.0", upstream.URL, time.Now())
 	router := httpapi.NewRouter(api, httpapi.RouterOptions{
-		Service:   svc,
-		Repo:      repo,
-		Version:   "0.2.0",
-		PageFiles: pages,
+		Service: svc,
+		Repo:    repo,
+		Version: "0.2.0",
 	})
 	return &apiFixture{router: router, svc: svc, artifact: artifactDir, upstream: upstream.URL}
 }

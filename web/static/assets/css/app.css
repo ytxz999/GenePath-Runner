@@ -1518,11 +1518,7 @@ button.chip:hover {
   animation: spin 0.9s linear infinite;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* `spin` is declared once, next to .btn--loading (see the buttons section). */
 
 .empty--loading {
   gap: 12px;
@@ -1547,9 +1543,18 @@ button.chip:hover {
   border-top: 1px dashed var(--line);
 }
 
+/* A slowed spinner still flickers for motion-sensitive users; stop it and
+   keep a static coloured arc so the "busy" affordance survives. */
 @media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .btn--loading::after {
+    animation: none;
+  }
+
   .spinner {
-    animation-duration: 2.4s;
+    border-color: var(--line);
+    border-top-color: var(--indigo-600);
+    border-right-color: var(--indigo-600);
   }
 }
 

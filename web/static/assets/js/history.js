@@ -58,6 +58,8 @@
         return (
           '<tr class="is-clickable" data-href="/runs/' +
           encodeURIComponent(run.id) +
+          '" data-row-id="' +
+          ui.escapeHtml(run.id) +
           '">' +
           '<td><div class="table__row-title"><span class="cell-primary truncate">' +
           ui.escapeHtml(run.label) +

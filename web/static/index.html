@@ -16,10 +16,12 @@
     <link rel="stylesheet" href="/assets/css/polish.css" />
     <link rel="stylesheet" href="/assets/css/v2.css" />
     <link rel="stylesheet" href="/assets/css/v3.css" />
+    <link rel="stylesheet" href="/assets/css/v4.css" />
     <script src="/assets/js/api.js" defer></script>
     <script src="/assets/js/ui.js" defer></script>
     <script src="/assets/js/motion.js" defer></script>
     <script src="/assets/js/v3.js" defer></script>
+    <script src="/assets/js/v4.js" defer></script>
     <script src="/assets/js/dashboard.js" defer></script>
   </head>
   <body class="app">
@@ -258,7 +260,15 @@
                 <div class="donut-wrap">
                   <div class="donut">
                     <svg viewBox="0 0 120 120" width="132" height="132" id="statusDonut">
-                      <circle cx="60" cy="60" r="48" fill="none" stroke="#eef0f5" stroke-width="13" />
+                      <circle
+                        class="donut__track"
+                        cx="60"
+                        cy="60"
+                        r="48"
+                        fill="none"
+                        stroke="#eef0f5"
+                        stroke-width="13"
+                      />
                     </svg>
                     <div class="donut__center">
                       <div>
@@ -267,7 +277,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="status-list" id="statusList"></div>
+                  <div class="status-list" id="statusList" data-stagger></div>
                 </div>
               </div>
             </section>
@@ -280,7 +290,7 @@
                 </div>
               </div>
               <div class="card__body">
-                <div class="quick-list">
+                <div class="quick-list" data-stagger>
                   <a class="quick-item" href="/new">
                     <span class="quick-item__icon"><i data-icon="flask"></i></span>
                     <span class="quick-item__text">
