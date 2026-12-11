@@ -146,7 +146,7 @@ docker run --rm -p 8080:8080 -v genepath-data:/data genepath-runner:0.4.0
 
 镜像基于 Alpine，`CGO_ENABLED=0` 静态编译（SQLite 驱动是纯 Go 实现），以非 root 用户运行，带 `HEALTHCHECK`，数据落在 `/data`。
 
-> 说明：本机开发环境的 Docker daemon 不可用，镜像构建与容器冒烟改由 `.github/workflows/ci.yml` 的 `docker` job 在 GitHub Actions 上执行，已在 [CI run 41069506541](https://github.com/ytxz999/GenePath-Runner/actions/runs/41069506541) 通过（含容器内 `/healthz`、首页、`/api/v1/meta`、`/api/v1/dashboard` 与 404 检查）。
+> 说明：本机开发环境的 Docker daemon 不可用，镜像构建与容器冒烟改由 `.github/workflows/ci.yml` 的 `docker` job 在 GitHub Actions 上执行，已在 [CI run 48706491923](https://github.com/ytxz999/GenePath-Runner/actions/runs/48706491923) 通过（含容器内 `/healthz`、首页、`/api/v1/meta`、`/api/v1/dashboard` 与 404 检查）。
 
 ---
 
