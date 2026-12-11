@@ -482,6 +482,87 @@
   margin-top: 9px;
 }
 
+/* ---------------------------- one-click example analyses ------------------ */
+
+/* Three ready-to-run gene sets on /new. Each card is self-contained: title,
+   a sentence of provenance, the parameter badges actually used, and two
+   actions — run it now, or only fill the form. */
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: 12px;
+}
+
+.example-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+.example-card:hover {
+  border-color: var(--indigo-200);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.example-card__title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-base);
+  font-weight: 620;
+  letter-spacing: -0.005em;
+}
+
+.example-card__title svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--indigo-600);
+}
+
+.example-card__desc {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.example-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.example-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.example-card .btn {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.example-note {
+  margin-bottom: 0;
+}
+
+@media (max-width: 620px) {
+  .example-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .notice {
   display: flex;
   gap: 9px;

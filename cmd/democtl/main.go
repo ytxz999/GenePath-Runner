@@ -384,12 +384,17 @@ func build(static, demo, out string) error {
 		}
 		switch {
 		case strings.HasSuffix(rel, ".html"):
-			rewritten, err := rewriteHTML(string(body))
-			if err != nil {
-				return fmt.Errorf("%s: %w", rel, err)
-			}
 			pages++
-			body = []byte(injectDemo(rewritten))
+			if standalonePages[filepath.Base(rel)] {
+				// Showcase pages have no app shell: no API client, no fixtures.
+				body = []byte(rewriteStandaloneHTML(string(body)))
+			} else {
+				rewritten, err := rewriteHTML(string(body))
+				if err != nil {
+					return fmt.Errorf("%s: %w", rel, err)
+				}
+				body = []byte(injectDemo(rewritten))
+			}
 		case strings.HasSuffix(rel, ".js"):
 			rewritten, err := rewriteJS(rel, string(body))
 			if err != nil {
@@ -432,6 +437,25 @@ func build(static, demo, out string) error {
 	return nil
 }
 
+// standalonePages are showcase pages without an app shell: they load no API
+// client, no fixtures and no demo shim, so they skip injectDemo/rewriteHTML's
+// api.js requirement. They still need their root-absolute URLs made relative.
+var standalonePages = map[string]bool{
+	"landing.html": true,
+}
+
+// rewriteStandaloneHTML makes a showcase page work from a repository sub-path
+// such as https://user.github.io/GenePath-Runner/. Unlike rewriteHTML it does
+// not demand an api.js script tag and does not inject the demo shim.
+func rewriteStandaloneHTML(in string) string {
+	out := strings.ReplaceAll(in, `src="/assets/`, `src="assets/`)
+	out = strings.ReplaceAll(out, `href="/assets/`, `href="assets/`)
+	out = strings.ReplaceAll(out, `data-shot="/assets/`, `data-shot="assets/`)
+	out = strings.ReplaceAll(out, `href="/"`, `href="index.html"`)
+	out = strings.ReplaceAll(out, `href="/README.md"`, `href="https://github.com/ytxz999/GenePath-Runner#readme"`)
+	return out
+}
+
 // htmlRewrites make the pages work from a repository sub-path such as
 // https://user.github.io/GenePath-Runner/. Root-absolute URLs cannot work
 // there, so they become relative ones.
@@ -440,6 +464,7 @@ var htmlRewrites = []struct{ from, to string }{
 	{`src="/assets/`, `src="assets/`},
 	{`href="/new"`, `href="new.html"`},
 	{`href="/history"`, `href="history.html"`},
+	{`href="/landing"`, `href="landing.html"`},
 	{`href="/"`, `href="index.html"`},
 }
 
@@ -531,12 +556,19 @@ func runServe(args []string) error {
 	srv := &http.Server{
 		Addr: *addr,
 		Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			// Preview must never serve a stale page after a rebuild.
+			w.Header().Set("Cache-Control", "no-store, must-revalidate")
+			w.Header().Set("Pragma", "no-cache")
+			w.Header().Set("Expires", "0")
 			// GitHub Pages answers unknown paths with 404.html; reproducing it
 			// locally is what makes the /runs/<id> redirect testable.
 			if _, err := os.Stat(filepath.Join(root, filepath.FromSlash(strings.TrimPrefix(r.URL.Path, "/")))); err != nil {
 				w.Header().Set("Content-Type", "text/html; charset=utf-8")
 				w.WriteHeader(http.StatusNotFound)
-				http.ServeFile(w, r, filepath.Join(root, "404.html"))
+				body, readErr := os.ReadFile(filepath.Join(root, "404.html"))
+				if readErr == nil {
+					_, _ = w.Write(body)
+				}
 				return
 			}
 			handler.ServeHTTP(w, r)

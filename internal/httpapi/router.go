@@ -1,9 +1,12 @@
 package httpapi
 
 import (
+	"bytes"
 	"io/fs"
 	"net/http"
 	"path"
+	"regexp"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -80,6 +83,33 @@ func NewRouter(api *API, opts RouterOptions) *gin.Engine {
 
 	// Pages. Each route names its file explicitly so a typo fails loudly at
 	// request time instead of silently returning the wrong screen.
+	//
+	// Every page references its scripts and stylesheets with a version query
+	// (/assets/js/new.js?v=0.4.0). Rewriting those queries here keeps the HTML
+	// sources plain: when the binary is rebuilt with a new version the browser
+	// treats every asset as a fresh URL and stale CSS/JS — the cause of
+	// "ghost" headings after an upgrade — can no longer be served from cache.
+	assetVersion := strings.ReplaceAll(opts.Version, " ", "")
+	if assetVersion == "" {
+		assetVersion = "dev"
+	}
+	var versioned bytes.Buffer
+	versionAssets := func(src []byte) []byte {
+		versioned.Reset()
+		versioned.Write(src)
+		out := versioned.Bytes()
+		// Only rewrite literal /assets/... references, never data: or // URLs.
+		re := regexp.MustCompile(`(/assets/[A-Za-z0-9_./-]+\.(?:css|js))`)
+		out = re.ReplaceAllFunc(out, func(match []byte) []byte {
+			// Copy before appending: match aliases the shared buffer, and
+			// append on it writes past its length, corrupting the output
+			// (observed as doubled "?v=" fragments).
+			fresh := make([]byte, len(match), len(match)+len(assetVersion)+4)
+			copy(fresh, match)
+			return append(fresh, []byte("?v="+assetVersion)...)
+		})
+		return out
+	}
 	page := func(file string) gin.HandlerFunc {
 		return func(c *gin.Context) {
 			c.Header("Cache-Control", "no-store")
@@ -90,12 +120,13 @@ func NewRouter(api *API, opts RouterOptions) *gin.Engine {
 				return
 			}
 			c.Writer.WriteHeader(http.StatusOK)
-			_, _ = c.Writer.Write(body)
+			_, _ = c.Writer.Write(versionAssets(body))
 		}
 	}
 
 	r.GET("/", page("index.html"))
 	r.GET("/index.html", page("index.html"))
+	r.GET("/landing", page("landing.html"))
 	r.GET("/new", page("new.html"))
 	r.GET("/history", page("history.html"))
 	r.GET("/runs/:id", page("results.html"))

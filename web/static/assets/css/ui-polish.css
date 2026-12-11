@@ -1,0 +1,106 @@
+/* ==========================================================================
+   GenePath Runner — UI/UX Pro Max refinement layer
+   Applied on top of landing.css + home.css.
+   Rules sourced from nextlevelbuilder/ui-ux-pro-max-skill (161 rules / 67 styles).
+
+   Selected design system for this product:
+     Pattern  : Minimal Single Column — one focal CTA, generous whitespace
+     Style    : Data-Dense Dashboard — KPI cards, tables, grid, hover states
+     Palette  : Blue data + amber highlights
+     Type     : Atkinson Hyperlegible (body) + Crimson Pro (Latin display)
+   ========================================================================== */
+
+:root {
+  --cta: #d97706;
+  --cta-deep: #b45309;
+  --cta-soft: #fff7ed;
+  --focus: #1e40af;
+  --font-display: "Crimson Pro", Georgia, "Times New Roman", serif;
+  --font-body: "Atkinson Hyperlegible", var(--font);
+}
+
+/* ---------- typography ---------- */
+body { font-family: var(--font-body); }
+.brand__name, .kpi__value, .stat b, .eyebrow { font-family: var(--font-display, var(--font-body)); }
+.eyebrow { letter-spacing: .16em; }
+.kpi__value, .stat b { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+::selection { background: #dbeafe; color: #1e3a8a; }
+
+/* ---------- focus states (WCAG 2.4.7) ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- pointer / active feedback ---------- */
+button, [data-open], [role="tab"], .quick, .ex-card, .mini-run, .run-row, .artifacts a {
+  cursor: pointer;
+}
+button:disabled { cursor: not-allowed; opacity: .6; }
+.btn:active, .quick:active, .ex-card:active { transform: translateY(0) scale(.985); }
+.btn { transition: transform .18s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+
+/* buttons with an inline icon keep text and icon aligned */
+.btn .ic { margin-right: 2px; }
+.float-card .ok { display: flex; align-items: center; gap: 6px; }
+.float-card .ok .ic { width: 14px; height: 14px; }
+
+/* amber focal CTA — the single primary action above the fold */
+.btn--cta {
+  background: var(--cta);
+  color: #fff;
+  box-shadow: 0 12px 24px -12px rgba(217, 119, 6, .9);
+}
+.btn--cta:hover { background: var(--cta-deep); }
+
+/* spinner for async buttons */
+.btn.is-loading::before {
+  content: ""; display: inline-block; width: 13px; height: 13px;
+  border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: uiSpin .7s linear infinite;
+}
+@keyframes uiSpin { to { transform: rotate(360deg); } }
+
+/* ---------- SVG icons (no emoji glyphs) ---------- */
+.ic { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: middle; }
+.quick__icon .ic, .card__icon .ic { width: 21px; height: 21px; }
+.btn .ic { width: 16px; height: 16px; }
+.app-tab .ic { width: 16px; height: 16px; }
+
+/* ---------- floating navbar (spacing from viewport edges) ---------- */
+.topbar {
+  top: 14px;
+  width: min(100% - 48px, var(--maxw));
+  margin: 14px auto 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: var(--shadow-sm);
+}
+.topbar__in { height: 60px; }
+.topbar .brand__name { font-size: 16px; }
+
+/* ---------- data highlights ---------- */
+#activityPeak { color: var(--cta); font-weight: 700; }
+.kpi--ok .kpi__value { color: #0f766e; }
+.spark__bar:hover { filter: brightness(1.08); }
+
+/* ---------- consistent border radius on interactive surfaces ---------- */
+.ex-card, .quick, .app-tab, .tab, .artifacts a { border-radius: 12px; }
+
+/* ---------- reduced motion: also kill animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 620px) {
+  .topbar { width: calc(100% - 24px); margin-top: 10px; top: 10px; }
+  .topbar__in { height: 56px; }
+}

@@ -230,6 +230,43 @@
   box-shadow: 0 3px 12px -4px rgba(49, 80, 221, 0.6);
 }
 
+/* The headline arrives as ONE block. motion.js deliberately skips splitting
+   .page-head h2 now: a per-character stagger over a 12-character Chinese
+   sentence left every glyph at a different opacity and offset for over a
+   second, which read as the title being painted twice. A single 360ms
+   fade-up keeps the entrance without the ghost. */
+.page-head h2 {
+  animation: page-head-in 360ms var(--ease) 40ms both;
+}
+
+@keyframes page-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-head h2 {
+    animation: none;
+  }
+}
+
+/* Belt and braces: even if some page still ships <h2 data-split>, a page
+   headline never animates per character. */
+.page-head .split__char,
+.page-head .split__word {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  display: inline;
+  white-space: normal;
+}
+
 .section-head h3 {
   letter-spacing: -0.012em;
 }

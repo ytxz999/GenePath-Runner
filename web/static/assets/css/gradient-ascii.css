@@ -1,0 +1,42 @@
+/* ==========================================================================
+   GradientASCII — component CSS + Hero ambient mount
+   Ported from React Bits (JavaScript + CSS variant) to vanilla WebGL2.
+   ========================================================================== */
+
+.gradient-ascii-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.gradient-ascii-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hero ambient layer: sits between the grid texture (::before, z0) and
+   content (wrap, z2). Pointer events pass through to buttons; the
+   component listens on window, so mouse scramble still works. */
+.hero > .gradient-ascii-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .62;
+  mix-blend-mode: screen;
+}
+.hero > .gradient-ascii-container .gradient-ascii-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* On small screens, lighten further so text stays readable. */
+@media (max-width: 900px) {
+  .hero > .gradient-ascii-container { opacity: .42; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero > .gradient-ascii-container { opacity: .38; }
+}

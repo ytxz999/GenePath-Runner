@@ -1,0 +1,204 @@
+/* ==========================================================================
+   GenePath Runner — 生物信息插画风 (bioinformatics illustration style)
+   整页统一美化：青绿/靛蓝/紫主题色、DNA 双螺旋与基因网络插画、网络图片配图、
+   柔和渐变背景与光晕、圆润大卡片。保留全部功能与 DOM id。
+   依赖 landing.css / home.css / biomed.css。
+   ========================================================================== */
+
+:root {
+  --bio-teal: #0e9d8f;
+  --bio-indigo: #2f62e6;
+  --bio-purple: #7c5cff;
+  --bio-grad: linear-gradient(120deg, #0e9d8f, #2f62e6 55%, #7c5cff);
+  --bio-grad-soft: linear-gradient(120deg, rgba(14,157,143,.10), rgba(47,98,230,.10) 55%, rgba(124,92,255,.10));
+  --bio-glow: 0 20px 50px -22px rgba(47, 98, 230, .45);
+}
+
+/* ---------- 整页柔和网格背景 ---------- */
+body {
+  background:
+    radial-gradient(1100px 620px at 6% -8%, rgba(14, 157, 143, .07), transparent 55%),
+    radial-gradient(1000px 600px at 100% 4%, rgba(124, 92, 255, .07), transparent 55%),
+    radial-gradient(900px 500px at 50% 60%, rgba(47, 98, 230, .05), transparent 60%),
+    var(--bg);
+}
+
+/* ---------- Hero：渐变网格 + 配图 + 光晕 ---------- */
+.hero {
+  padding: 108px 0 92px;
+  background:
+    linear-gradient(180deg, rgba(246,248,252,.2), var(--bg) 92%),
+    radial-gradient(760px 420px at 88% 6%, rgba(124, 92, 255, .16), transparent 60%),
+    radial-gradient(700px 380px at 2% 14%, rgba(14, 157, 143, .14), transparent 62%);
+  isolation: isolate;
+}
+/* Hero 背景图（网络图片），低透明度融入渐变 */
+.hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background-image: url("https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1600&q=80&auto=format&fit=crop");
+  background-size: cover; background-position: center 35%;
+  opacity: .07;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 78%);
+  mask-image: linear-gradient(180deg, #000, transparent 78%);
+}
+.hero h1 .grad {
+  background: var(--bio-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.eyebrow { color: var(--bio-teal); }
+.hl { background: var(--bio-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- 可拖拽旋转的 3D DNA 双螺旋（Canvas） ---------- */
+.dna-scene {
+  position: relative;
+  display: grid; place-items: center;
+  min-height: 340px;
+}
+.dna-canvas {
+  width: 300px; height: 340px; max-width: 100%;
+  cursor: grab; touch-action: none; user-select: none;
+  position: relative; z-index: 2;
+  filter: drop-shadow(0 18px 30px rgba(47, 98, 230, .22));
+  border-radius: 16px;
+}
+.dna-canvas:active { cursor: grabbing; }
+.dna-hint {
+  position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--muted);
+  background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; white-space: nowrap; pointer-events: none; z-index: 4;
+  transition: opacity .4s;
+}
+.dna-scene:hover .dna-hint, .dna-scene:active .dna-hint { opacity: .35; }
+
+/* 多层光晕：底层大柔光 + 上层聚焦光 */
+.dna-scene .halo {
+  position: absolute; width: 290px; height: 290px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(124,92,255,.20), transparent 60%),
+    radial-gradient(circle at 50% 55%, rgba(14,157,143,.18), transparent 62%),
+    var(--bio-grad-soft);
+  filter: blur(10px); z-index: 1;
+  animation: haloPulse 6s ease-in-out infinite;
+}
+.dna-scene .halo::after {
+  content: ""; position: absolute; inset: 22%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.55), transparent 70%);
+  filter: blur(6px);
+}
+@keyframes haloPulse { 0%,100% { transform: scale(1); opacity: .65; } 50% { transform: scale(1.14); opacity: .95; } }
+
+/* 悬浮基因标签胶囊（玻璃质感 + 轻微 3D 漂移） */
+.gene-float {
+  position: absolute; display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.9); border: 1px solid rgba(47,98,230,.16); border-radius: 999px;
+  padding: 8px 14px; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  color: var(--ink-2); box-shadow: 0 10px 26px -12px rgba(47,98,230,.5), inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter: blur(6px); white-space: nowrap; z-index: 4;
+  transform-style: preserve-3d;
+}
+.gene-float::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: var(--bio-teal); box-shadow: 0 0 0 3px rgba(14,157,143,.18), 0 0 10px var(--bio-teal);
+  animation: genePulse 2.8s ease-in-out infinite;
+}
+.gene-float.gf-1 { top: 7%; left: -3%; animation: floaty 5s ease-in-out infinite; }
+.gene-float.gf-2 { top: 38%; right: -7%; animation: floaty 6s ease-in-out infinite .8s; }
+.gene-float.gf-3 { bottom: 7%; left: 3%; animation: floaty 7s ease-in-out infinite 1.6s; }
+.gene-float.gf-2::before { background: var(--bio-purple); box-shadow: 0 0 0 3px rgba(124,92,255,.18), 0 0 10px var(--bio-purple); animation-delay: .9s; }
+.gene-float.gf-3::before { background: var(--bio-indigo); box-shadow: 0 0 0 3px rgba(47,98,230,.18), 0 0 10px var(--bio-indigo); animation-delay: 1.7s; }
+@keyframes floaty { 0%,100% { transform: translateY(0) translateZ(0); } 50% { transform: translateY(-14px) translateZ(18px); } }
+@keyframes genePulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* ---------- 玻璃质感卡片升级 ---------- */
+.window, .float-card, .app-shell, .dash-card, .kpi, .card, .step, .quick {
+  backdrop-filter: blur(6px);
+}
+.window { border-color: rgba(47, 98, 230, .18); box-shadow: var(--bio-glow), var(--shadow-sm); }
+.kpi { border-top: 3px solid transparent; border-image: var(--bio-grad) 1; }
+.kpi:nth-child(2) { border-image: linear-gradient(90deg, var(--bio-teal), #34d399) 1; }
+.kpi:nth-child(3) { border-image: linear-gradient(90deg, #f2836f, #f87171) 1; }
+.kpi:nth-child(4) { border-image: linear-gradient(90deg, var(--bio-purple), #a78bfa) 1; }
+
+/* ---------- 功能板块：插画图标 + 配图卡 ---------- */
+.quick__icon {
+  background: var(--bio-grad-soft); color: var(--bio-indigo);
+  border-radius: 14px;
+}
+.quick::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: var(--bio-grad); opacity: 0; transition: opacity .25s;
+}
+.quick:hover::before { opacity: 1; }
+
+/* 板块配图（网络图片 + 渐变遮罩） */
+.bio-figure {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--line); box-shadow: var(--shadow); min-height: 220px;
+  background: var(--bio-grad-soft);
+}
+.bio-figure img {
+  width: 100%; height: 100%; object-fit: cover; display: block; opacity: .92;
+}
+.bio-figure .figure-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(16,26,46,.78));
+}
+.bio-figure .figure-caption {
+  position: absolute; left: 22px; right: 22px; bottom: 18px; color: #fff;
+}
+.bio-figure .figure-caption b { display: block; font-size: 16px; }
+.bio-figure .figure-caption span { font-size: 12px; opacity: .82; }
+/* 图片加载失败时隐藏 img，露出渐变底 + 装饰 */
+.bio-figure img.bio-img-fallback { display: none; }
+.bio-figure.bio-fallback::after {
+  content: "✦"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 48px; color: rgba(47,98,230,.25);
+}
+
+/* ---------- 背景/流程板块：基因网络插画 ---------- */
+.network-art {
+  position: absolute; inset: 0; pointer-events: none; opacity: .5; z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 72%);
+}
+.network-art .edge { stroke: rgba(47, 98, 230, .25); stroke-width: 1.5; }
+.network-art .vertex { fill: rgba(14, 157, 143, .5); }
+.network-art .vertex.v2 { fill: rgba(124, 92, 255, .45); }
+.sec--tint { position: relative; overflow: hidden; }
+.sec--tint > .wrap { position: relative; z-index: 1; }
+
+/* ---------- 科学边界徽章 ---------- */
+.boundary { border-left-color: var(--bio-teal); background: linear-gradient(90deg, #fff, var(--bio-grad-soft)); }
+.boundary__no span { border-radius: 999px; background: #fff; }
+
+/* ---------- 流程步骤图标 ---------- */
+.step::before { color: var(--bio-indigo); }
+.step h3 { position: relative; padding-left: 0; }
+
+/* ---------- 页脚渐变光带 ---------- */
+.footer { position: relative; overflow: hidden; }
+.footer::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--bio-grad);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .dna-canvas { width: 240px; height: 280px; }
+  .dna-scene { min-height: 285px; }
+  .gene-float.gf-2 { right: 0; }
+}
+@media (max-width: 620px) {
+  .hero { padding: 72px 0 64px; }
+  .dna-scene { min-height: 230px; margin-top: 12px; }
+  .dna-canvas { width: 200px; height: 240px; }
+  .gene-float { font-size: 10px; padding: 5px 10px; }
+  .gene-float.gf-1 { left: 0; }
+  .gene-float.gf-2 { right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dna-scene .halo, .gene-float, .gene-float::before { animation: none !important; }
+}

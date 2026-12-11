@@ -50,6 +50,7 @@ jobs:
           go run ./cmd/democtl build -out dist
           du -sh dist
           test -f dist/index.html
+          test -f dist/landing.html
           test -f dist/404.html
           test -f dist/fixtures/runs.json
 

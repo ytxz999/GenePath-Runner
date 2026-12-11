@@ -114,6 +114,11 @@
     if (reduceMotion) return;
     each("[data-split]", root, function (el) {
       if (el.dataset.splitReady) return;
+      // Page headlines are whole CJK sentences: split per character the
+      // stagger alone runs past a second, and mid-flight every glyph sits at a
+      // different opacity and offset, which reads as two overlapping titles.
+      // They get one block fade-up from CSS instead (see .page-head h2).
+      if (el.closest(".page-head")) return;
       el.dataset.splitReady = "1";
       const text = el.textContent || "";
       el.textContent = "";

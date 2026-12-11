@@ -1,0 +1,461 @@
+/* Folder — vanilla JS port of React Bits <Folder /> CSS.
+ * Scoped entirely under .folder-root; uses its own --folder-* variables.
+ */
+.folder-root {
+  --folder-ground: rgba(0, 0, 0, 0.5);
+  --folder-ground-soft: rgba(0, 0, 0, 0.3);
+  --folder-focus: #ffffff;
+  position: relative;
+  display: inline-block;
+  width: var(--folder-w);
+  height: calc(var(--folder-tab-h) + var(--folder-h));
+  vertical-align: middle;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  margin: 26px 12px 12px;
+}
+.folder-root[data-theme='light'] {
+  --folder-ground: rgba(24, 22, 40, 0.16);
+  --folder-ground-soft: rgba(24, 22, 40, 0.1);
+  --folder-focus: #18181b;
+}
+.folder-stage {
+  position: absolute;
+  inset: 0;
+  perspective: var(--folder-depth);
+  perspective-origin: calc(var(--folder-w) / 2) calc(var(--folder-tab-h) + var(--folder-h) / 2);
+  cursor: pointer;
+  outline: none;
+  isolation: isolate;
+}
+.folder-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
+.folder-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.folder-ground { z-index: 1; width: var(--folder-w); pointer-events: none; }
+.folder-root[data-mode='book'] .folder-ground,
+.folder-cast {
+  height: var(--folder-h);
+  border-radius: var(--folder-front-radius);
+  box-shadow:
+    0 calc(1px * var(--folder-scale)) calc(2px * var(--folder-scale)) var(--folder-ground),
+    0 calc(10px * var(--folder-scale)) calc(28px * var(--folder-scale)) var(--folder-ground-soft);
+}
+.folder-cast {
+  z-index: 1;
+  width: var(--folder-w);
+  height: calc(var(--folder-h) - var(--folder-front-y) + var(--folder-tab-h));
+  pointer-events: none;
+}
+.folder-root[data-mode='flap'] .folder-ground {
+  height: calc(var(--folder-h) * 0.14);
+  margin-top: calc(var(--folder-h) * -0.07);
+  border-radius: 50%;
+  background: var(--folder-ground);
+  filter: blur(calc(var(--folder-h) * 0.05));
+}
+.folder-back { z-index: 4; width: var(--folder-w); height: calc(var(--folder-tab-h) + var(--folder-h)); }
+.folder-back-fill { position: absolute; inset: 0; overflow: hidden; }
+.folder-gutter {
+  position: absolute;
+  top: var(--folder-tab-h);
+  bottom: 0;
+  left: 0;
+  width: calc(12px * var(--folder-scale));
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0));
+  opacity: var(--folder-gutter, 0);
+}
+.folder-back-rim { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.folder-focus { fill: none; stroke: none; }
+.folder-stage:focus-visible .folder-focus { stroke: var(--folder-focus); stroke-width: 2; }
+.folder-tab-text {
+  position: absolute;
+  top: 0;
+  display: flex;
+  height: var(--folder-tab-h);
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(1px * var(--folder-scale));
+  overflow: hidden;
+  color: var(--folder-tab-ink);
+  opacity: var(--folder-label, 1);
+  font-size: calc(10.5px * var(--folder-scale));
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.folder-measure { left: 0; width: auto; padding: 0; visibility: hidden; pointer-events: none; }
+.folder-item {
+  z-index: 10;
+  width: var(--folder-doc-w);
+  height: var(--folder-doc-h);
+  overflow: hidden;
+  border-radius: calc(7px * var(--folder-scale));
+  background: var(--folder-paper);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06),
+    0 calc(1px * var(--folder-scale)) calc(2px * var(--folder-scale)) rgba(0, 0, 0, 0.12),
+    0 calc((2px + var(--folder-lift, 0) * 16px) * var(--folder-scale))
+      calc((5px + var(--folder-lift, 0) * 26px) * var(--folder-scale))
+      rgba(0, 0, 0, calc(0.1 + var(--folder-lift, 0) * 0.14));
+  outline: none;
+}
+.folder-root[data-open] .folder-item { cursor: pointer; }
+.folder-root[data-draggable] .folder-item { cursor: grab; touch-action: none; }
+.folder-root[data-dragging],
+.folder-root[data-dragging] * { cursor: grabbing !important; }
+.folder-item:focus-visible { outline: 2px solid var(--folder-focus); outline-offset: 3px; }
+.folder-shade {
+  z-index: 39;
+  width: var(--folder-w);
+  height: var(--folder-front-h);
+  border-radius: var(--folder-front-radius);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.16));
+  filter: blur(calc(6px * var(--folder-scale)));
+  opacity: 0;
+  pointer-events: none;
+}
+.folder-front { z-index: 40; width: var(--folder-w); height: var(--folder-front-h); }
+.folder-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--folder-front-radius);
+}
+.folder-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(rgba(255, 255, 255, var(--folder-glint, 0)), rgba(255, 255, 255, var(--folder-glint, 0))),
+    rgba(0, 0, 0, var(--folder-dim, 0));
+  pointer-events: none;
+}
+.folder-face-inner,
+.folder-front[data-face='inner'] .folder-face-outer { visibility: hidden; }
+.folder-face-inner { left: -1px; }
+.folder-front[data-face='inner'] .folder-face-inner { visibility: visible; }
+.folder-inner-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(12px * var(--folder-scale));
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0));
+}
+.folder-root[data-variant='solid'] .folder-back-fill,
+.folder-root[data-variant='solid'] .folder-face-inner {
+  background: linear-gradient(180deg, var(--folder-inside-top), var(--folder-inside-bottom));
+}
+.folder-root[data-variant='solid'] .folder-face-outer {
+  background: linear-gradient(160deg, var(--folder-front-top) 0%, var(--folder-base) 48%, var(--folder-front-bottom) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.folder-root[data-variant='glass'] .folder-back-fill {
+  background: linear-gradient(180deg, var(--folder-inside-top), var(--folder-inside-bottom));
+}
+.folder-root[data-variant='glass'] .folder-face-outer,
+.folder-root[data-variant='glass'] .folder-face-inner {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(255, 255, 255, 0.16) 100%),
+    rgba(var(--folder-rgb), 0.24);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(var(--folder-frost)) saturate(1.8);
+  backdrop-filter: blur(var(--folder-frost)) saturate(1.8);
+}
+.folder-root[data-variant='matte'] .folder-back-fill,
+.folder-root[data-variant='matte'] .folder-face-inner { background: var(--folder-inside-bottom); }
+.folder-root[data-variant='matte'] .folder-face-outer { background: var(--folder-base); }
+
+/* ---- cover texture -------------------------------------------------------
+   The front of a paper folder is a large flat area, which reads as an empty
+   block at this size. Layer a fine grid that fades out downwards, a diagonal
+   sheen, and a hairline inner frame so the cover reads as material. */
+.folder-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(var(--folder-rgb), 0.30) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--folder-rgb), 0.30) 1px, transparent 1px);
+  background-size:
+    calc(18px * var(--folder-scale)) calc(18px * var(--folder-scale)),
+    calc(18px * var(--folder-scale)) calc(18px * var(--folder-scale));
+  background-position: 0 0, 0 0;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.34) 68%, rgba(0, 0, 0, 0.1) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.34) 68%, rgba(0, 0, 0, 0.1) 100%);
+  opacity: 1;
+}
+/* Diagonal sheen across the cover. */
+.folder-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--folder-front-radius);
+  pointer-events: none;
+  background: linear-gradient(
+    122deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(255, 255, 255, 0.05) 52%,
+    transparent 62%
+  );
+  opacity: 0.9;
+}
+/* Hairline inner frame, inset from the cover edge. */
+.folder-root[data-variant='glass'] .folder-face-outer::before,
+.folder-root[data-variant='solid'] .folder-face-outer::before {
+  content: "";
+  position: absolute;
+  inset: calc(9px * var(--folder-scale));
+  border-radius: calc(var(--folder-front-radius) - 6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+/* Dotted weave on the inside back, so the open state has depth too. */
+.folder-back-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.16) 1px, transparent 0);
+  background-size: calc(12px * var(--folder-scale)) calc(12px * var(--folder-scale));
+  opacity: 0.7;
+}
+.folder-doc {
+  position: relative;
+  display: flex;
+  height: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: calc(6px * var(--folder-scale));
+  padding: calc(14px * var(--folder-scale)) calc(13px * var(--folder-scale));
+  overflow: hidden;
+  transition: opacity 0.28s ease;
+}
+/* Faint dotted paper texture + a coloured rule along the top edge, so the
+   sheet never reads as a blank white rectangle. */
+.folder-doc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(47, 98, 230, 0.14) 1px, transparent 0);
+  background-size: calc(10px * var(--folder-scale)) calc(10px * var(--folder-scale));
+  opacity: 0.75;
+}
+.folder-doc::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(3px * var(--folder-scale));
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent, #2f62e6), var(--teal, #0e9d8f));
+  opacity: 0.5;
+}
+.folder-doc > * {
+  position: relative;
+  z-index: 1;
+}
+/* Closed: only the top edge of each paper peeks above the cover, so keep the
+   title readable there and hide everything that would sit behind the cover. */
+.folder-root:not([data-open]) .folder-doc-text,
+.folder-root:not([data-open]) .folder-doc-line,
+.folder-root:not([data-open]) .folder-doc-block,
+.folder-root:not([data-open]) .folder-doc-heading {
+  opacity: 0;
+}
+.folder-root:not([data-open]) .folder-doc {
+  gap: 0;
+  padding-top: calc(9px * var(--folder-scale));
+}
+.folder-root:not([data-open]) .folder-doc-title {
+  margin-bottom: 0;
+  font-size: calc(11px * var(--folder-scale));
+  white-space: nowrap;
+}
+.folder-root:not([data-open]) .folder-doc-icon {
+  width: calc(10px * var(--folder-scale));
+  height: calc(10px * var(--folder-scale));
+  padding: calc(2px * var(--folder-scale));
+  border-radius: calc(3px * var(--folder-scale));
+}
+.folder-doc-title {
+  overflow: hidden;
+  flex: none;
+  margin-bottom: calc(2px * var(--folder-scale));
+  color: var(--folder-paper-text);
+  font-size: calc(12px * var(--folder-scale));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Icon + title row. The icon carries the card's meaning (new / history /
+   results) so the three sheets are distinguishable at a glance. */
+.folder-doc-head {
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--folder-scale));
+  flex: none;
+  min-width: 0;
+}
+.folder-doc-head .folder-doc-title { margin-bottom: 0; }
+.folder-doc-icon {
+  flex: none;
+  width: calc(15px * var(--folder-scale));
+  height: calc(15px * var(--folder-scale));
+  padding: calc(3px * var(--folder-scale));
+  box-sizing: content-box;
+  border-radius: calc(5px * var(--folder-scale));
+  color: var(--folder-icon, #2f62e6);
+  background: var(--folder-icon-bg, rgba(47, 98, 230, 0.12));
+}
+.folder-doc-text {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  max-height: calc(34px * var(--folder-scale));
+  margin-bottom: calc(4px * var(--folder-scale));
+  color: var(--folder-paper-ink-strong);
+  font-size: calc(9px * var(--folder-scale));
+  line-height: 1.35;
+}
+.folder-doc-heading {
+  width: 56%;
+  height: calc(7px * var(--folder-scale));
+  flex: none;
+  margin-bottom: calc(4px * var(--folder-scale));
+  border-radius: 999px;
+  background: var(--folder-paper-ink-strong);
+}
+.folder-doc-line { height: calc(4px * var(--folder-scale)); flex: none; border-radius: 999px; background: var(--folder-paper-ink); }
+.folder-doc-block {
+  height: calc(40px * var(--folder-scale));
+  flex: none;
+  margin: calc(3px * var(--folder-scale)) 0;
+  border-radius: calc(5px * var(--folder-scale));
+  background: var(--folder-paper-ink);
+  opacity: 0.75;
+}
+.folder-photo {
+  position: absolute;
+  inset: calc(5px * var(--folder-scale));
+  overflow: hidden;
+  border-radius: calc(3px * var(--folder-scale));
+}
+.folder-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.folder-slot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 250px;
+  padding: 14px 6px 0;
+  margin: 10px 0 4px;
+}
+.folder-slot-label {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+/* Default-visible feature band that hosts the folder before any run is loaded. */
+.folder-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin: 0 0 34px;
+  padding: 26px 30px;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 22px);
+  background:
+    radial-gradient(560px 220px at 88% -20%, rgba(47,98,230,.16), transparent 70%),
+    radial-gradient(420px 200px at 6% 120%, rgba(14,157,143,.12), transparent 70%),
+    var(--surface);
+}
+.folder-feature::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 18%; bottom: 18%;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--teal));
+}
+.folder-feature__copy {
+  flex: 1 1 320px;
+  min-width: 260px;
+}
+.folder-feature__copy h3 {
+  margin: 8px 0 10px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.25;
+}
+.folder-feature__copy p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.folder-feature__hint {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  opacity: .78;
+}
+.folder-slot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  /* The fanned cards are wider than the folder body; give them room instead of
+     letting the feature band crop them. */
+  min-width: 430px;
+}
+@media (max-width: 900px) {
+  .folder-feature { padding: 22px; gap: 14px; }
+  .folder-feature__copy p { max-width: none; }
+  .folder-feature__hint { display: none; }
+  /* The 430px reserve only makes sense on a wide two-column band; on a phone it
+     would push the folder past the viewport edge. */
+  .folder-slot { min-width: 0; width: 100%; }
+}
+@media (max-width: 460px) {
+  .folder-feature { padding: 18px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder-layer { will-change: auto; }
+}

@@ -1,0 +1,161 @@
+/* ==========================================================================
+   GenePath Runner — Global dark unification layer
+   全局深色 + 统一卡片圆角/边框 · 只调参，不删任何既有样式层
+   加载顺序：... → premium → function-polish → gradient-ascii → dark-unify (LAST)
+   靠 :root 变量重定价 + 少量硬编码覆盖，把整站收敛到同一套深色语言。
+   ========================================================================== */
+
+:root {
+  /* 深色基底 */
+  --bg: #080e1e;
+  --bg-soft: #0d1630;
+  --surface: #101b36;
+  --surface-2: #132144;
+
+  /* 文字 */
+  --ink: #e9f0ff;
+  --ink-2: #c6d4ee;
+  --muted: #97a8c9;
+
+  /* 边框 */
+  --line: #26365c;
+  --line-strong: #354972;
+
+  /* 主色（保留蓝绿学术基调，只在暗底上提亮） */
+  --accent: #5b8bff;
+  --accent-deep: #8fb0ff;
+  --accent-soft: #16264d;
+  --teal: #3dd6c0;
+  --teal-soft: #10352f;
+  --amber: #f3b64b;
+  --amber-soft: #3a2c12;
+
+  /* 状态色软底 */
+  --ok: #3dd6c0;
+  --ok-soft: #10352f;
+  --warn: #f3b64b;
+  --warn-soft: #3a2c12;
+  --err: #ff7a6e;
+  --err-soft: #3d1a1c;
+
+  /* 统一圆角语言 */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+}
+
+/* ---------- 页面基底 ---------- */
+html { color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); }
+.sec--tint { background: var(--bg-soft); }
+
+/* 章节装饰斑块在暗底上改为冷色微光 */
+#apps { background: radial-gradient(700px 300px at 92% 8%, rgba(91, 139, 255, .10), transparent 70%); }
+#console { background: radial-gradient(680px 320px at 6% 90%, rgba(61, 214, 192, .09), transparent 70%); }
+#workflow { background: radial-gradient(700px 300px at 88% 100%, rgba(124, 92, 255, .10), transparent 70%); }
+#problem { background: radial-gradient(700px 320px at 12% 10%, rgba(243, 182, 75, .07), transparent 70%); }
+
+/* bio-art 在浅底上的三色径向渐变改为极淡冷光 */
+.bio-art-body-glow,
+body::before { opacity: .5; }
+
+/* ---------- 统一卡片：同一套边框 / 圆角 / 阴影 ---------- */
+.quick, .kpi, .dash-card, .card, .step, .prov, .side-box,
+.app-shell, .ex-card, .meta-cell, .run-table, .terms,
+.window, .float-card, .note-box, .boundary, .verdict,
+.home-toast, .shot-frame, .empty {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.step, .prov, .meta-cell, .term, .gene-chip, .artifacts a { border-radius: var(--radius-sm); }
+.app-shell, .window, .shot-frame { border-radius: var(--radius-lg); }
+
+/* 卡片内文字颜色归位 */
+.card p, .step p, .prov span, .dash-card__sub, .field__hint,
+.kpi__foot, .run-row__muted, .mini-run__meta, .summary-line span,
+.term__p, .term--head, .run-row--head, .panel-head p, .quick p,
+.ex-card small, .empty, .footer p, .float-card small {
+  color: var(--muted);
+}
+.card h3, .step h3, .dash-card h3, .panel-head h3, .side-box h4,
+.quick h3, .kpi__value, .summary-line b, .mini-run__title,
+.run-row__title, .meta-cell b, .term__name {
+  color: var(--ink);
+}
+
+/* ---------- 表单 / 输入：暗底 ---------- */
+.field textarea, .field select, .field input,
+.filters input, .filters select,
+.app-tabbar, .run-row--head, .term--head, .gauge__track {
+  background: var(--surface-2);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.field textarea::placeholder, .filters input::placeholder,
+#gpResultId::placeholder { color: #6f82a8; }
+.field textarea:focus, .field select:focus, .field input:focus,
+.filters input:focus, .filters select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(91, 139, 255, .18);
+}
+.app-tab.is-active { background: var(--accent); color: #061024; }
+.app-tab:hover { color: var(--accent-deep); }
+
+/* 斑马纹 / 悬停在暗底上的对比 */
+.run-row:nth-of-type(even):not(.run-row--head),
+.term:nth-of-type(even):not(.term--head) { background: var(--surface-2); }
+.run-row:not(.run-row--head):hover,
+.term:not(.term--head):hover { background: var(--accent-soft); }
+
+/* 最近运行行：hover 用更克制的暗色描边块，避免整行高饱和 */
+.mini-run:hover { background: var(--surface-2); border-color: var(--line); }
+.mini-run .pill { border-color: transparent; }
+
+/* 仪表环轨道与进度 */
+.gauge__track { stroke: var(--surface-2); }
+.gauge__label b { color: var(--ink); }
+
+/* 基因胶囊 / 产物入口 */
+.gene-chip { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--line); }
+.artifacts a, .artifacts a:hover { background: var(--surface-2); border-color: var(--line); color: var(--ink-2); }
+.artifacts a:hover { border-color: var(--accent); color: var(--accent-deep); }
+.boundary { background: linear-gradient(120deg, var(--surface), var(--teal-soft)); }
+.boundary__no span { background: var(--surface-2); border-color: var(--line); color: var(--ink-2); }
+.bio-figure-caption { color: var(--muted); }
+
+/* ---------- 硬编码浅色覆盖 ---------- */
+.home-toast { background: var(--surface); }
+.note-box {
+  background: var(--accent-soft);
+  border-color: rgba(91, 139, 255, .28);
+  color: var(--accent-deep);
+}
+.pill--succeeded { background: linear-gradient(120deg, var(--ok-soft), #123a35); color: var(--ok); }
+.pill--failed { background: linear-gradient(120deg, var(--err-soft), #402024); color: var(--err); }
+.pill--running, .pill--pending, .pill--queued { background: linear-gradient(120deg, var(--warn-soft), #3a2c12); color: var(--warn); }
+.mini-run .pill--running { background: linear-gradient(120deg, var(--accent-soft), #1b2d5c); color: var(--accent); }
+.pill--canceled, .pill--interrupted { background: var(--bg-soft); color: var(--muted); }
+.pill { border-color: transparent; }
+
+/* 浮动导航滚动后也保持深色玻璃 */
+.topbar.is-scrolled {
+  background: rgba(8, 14, 30, .88);
+  border-bottom-color: var(--line);
+  box-shadow: 0 8px 30px -18px rgba(0, 0, 0, .7);
+}
+.topbar.is-scrolled .brand,
+.topbar.is-scrolled .nav a { color: var(--ink); }
+.topbar.is-scrolled .nav a:hover { color: var(--accent-deep); border-color: var(--accent-deep); }
+.topbar .btn--ghost { background: rgba(255, 255, 255, .05); color: var(--ink); }
+.topbar .btn--ghost:hover { color: var(--accent-deep); border-color: var(--accent); }
+
+/* 章节标题左侧强调条 / 水印在暗底上提亮 */
+.sec-head::before, .sec-head .eyebrow::before,
+#gpResultBody > div[style*="font-weight:700"]::before {
+  background: linear-gradient(180deg, var(--teal), var(--accent));
+}
+.sec-head h2 { color: var(--ink); }
+
+/* 降低动态偏好下无需额外覆盖 */

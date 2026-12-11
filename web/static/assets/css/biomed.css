@@ -1,0 +1,118 @@
+/* ==========================================================================
+   GenePath Runner — biomedical-inspired accents
+   借鉴生物医学工程项目的局部结构/风格元素：渐变强调条、发光状态胶囊、
+   环形成功率仪表、结果状态横幅、渐变主按钮。整体仍保持浅色学术风，不照搬深色玻璃拟态。
+   依赖 landing.css / home.css 中的变量与类。
+   ========================================================================== */
+
+:root {
+  --grad-main: linear-gradient(90deg, #2f62e6, #4b8bff);
+  --grad-main-hover: linear-gradient(90deg, #1d47b8, #2f62e6);
+  --grad-bar: linear-gradient(180deg, #2f62e6, #38bdf8);
+  --grad-ok: linear-gradient(90deg, #e3f7f3, #f3fbf9);
+  --grad-err: linear-gradient(90deg, #fdeceb, #fff5f4);
+}
+
+/* ---------- 渐变主按钮 (borrowed: gradient CTA + glow) ---------- */
+.btn--primary {
+  background: var(--grad-main);
+  box-shadow: 0 10px 22px -10px rgba(47, 98, 230, .8);
+}
+.btn--primary:hover {
+  background: var(--grad-main-hover);
+  box-shadow: 0 14px 26px -10px rgba(47, 98, 230, .9);
+}
+
+/* ---------- 标题左侧渐变强调条 (borrowed: panel-title accent bar) ---------- */
+.dash-card h3,
+.panel-head h3,
+.side-box h4 {
+  position: relative;
+  padding-left: 13px;
+}
+.dash-card h3::before,
+.panel-head h3::before,
+.side-box h4::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--grad-bar);
+}
+
+/* ---------- 发光状态胶囊 (borrowed: glowing status badge) ---------- */
+.pill--succeeded::before,
+.pill--failed::before,
+.pill--running::before,
+.pill--pending::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 1px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.pill--running::before,
+.pill--pending::before { animation: gpDotPulse 1.4s ease-in-out infinite; }
+@keyframes gpDotPulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---------- 成功率环形仪表 (borrowed: SVG ring gauge) ---------- */
+.trend-body { display: flex; align-items: center; gap: 22px; }
+.trend-body .spark { flex: 1; }
+.gauge { position: relative; width: 112px; height: 112px; flex: none; }
+.gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge__track { fill: none; stroke: var(--bg-soft); stroke-width: 10; }
+.gauge__fill {
+  fill: none; stroke: url(#gaugeGrad); stroke-width: 10; stroke-linecap: round;
+  stroke-dasharray: 301.59; stroke-dashoffset: 301.59;
+  transition: stroke-dashoffset 1s cubic-bezier(.22, 1, .36, 1);
+}
+.gauge__label {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; pointer-events: none;
+}
+.gauge__label b { font-size: 24px; letter-spacing: -.02em; line-height: 1.1; }
+.gauge__label small { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: .06em; margin-top: 3px; }
+
+/* ---------- 结果状态横幅 (borrowed: verdict banner + slideIn) ---------- */
+.verdict {
+  display: flex; align-items: center; gap: 12px;
+  border-radius: 12px; padding: 14px 18px; margin-bottom: 18px;
+  font-size: 14px; font-weight: 700;
+  background: var(--grad-ok); border: 1px solid #cceee8; color: #117a6f;
+  animation: gpVerdictIn .45s cubic-bezier(.22, 1, .36, 1);
+}
+.verdict--failed { background: var(--grad-err); border-color: #f6d5d1; color: #b23f34; }
+.verdict--pending { background: var(--amber-soft); border-color: #f0dcb4; color: var(--amber); }
+.verdict__dot {
+  width: 10px; height: 10px; border-radius: 50%; flex: none; background: currentColor;
+  box-shadow: 0 0 0 4px rgba(14, 157, 143, .16), 0 0 12px rgba(14, 157, 143, .7);
+}
+.verdict--failed .verdict__dot { box-shadow: 0 0 0 4px rgba(208, 87, 75, .16), 0 0 12px rgba(208, 87, 75, .7); }
+.verdict--pending .verdict__dot { box-shadow: 0 0 0 4px rgba(185, 118, 11, .16), 0 0 12px rgba(185, 118, 11, .7); }
+.verdict small { display: block; font-weight: 500; opacity: .85; margin-top: 2px; }
+@keyframes gpVerdictIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 进度条填充动画 (borrowed: animated bar fill) ---------- */
+.mini-bar::after { transition: width .9s cubic-bezier(.22, 1, .36, 1); }
+.term__bar::before { transition: width .9s cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .gauge { width: 96px; height: 96px; }
+}
+@media (max-width: 620px) {
+  .trend-body { flex-direction: column; align-items: stretch; }
+  .gauge { align-self: center; width: 120px; height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .verdict, .pill--running::before, .pill--pending::before { animation: none !important; }
+  .gauge__fill, .mini-bar::after, .term__bar::before { transition: none !important; }
+}

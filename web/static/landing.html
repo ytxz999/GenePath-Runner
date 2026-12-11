@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>GenePath Runner · 可复现的富集分析运行记录</title>
+    <meta name="description" content="GenePath Runner — 把一组基因变成一份可复现的富集分析记录。输入基因 → 调用 g:Profiler → 保存原始请求/响应、结果、数据源版本 → 导出 HTML / Markdown / manifest 报告。" />
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/landing.css" />
+  </head>
+  <body>
+    <!-- ===== top bar ===== -->
+    <header class="topbar">
+      <div class="wrap topbar__in">
+        <a class="brand" href="#top" aria-label="GenePath Runner 首页">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <path d="M5 3c7 4 7 14 14 18" /><path d="M19 3C12 7 12 17 5 21" />
+              <path d="M8.6 7h6.8M8.6 17h6.8M12 10.2v3.6" />
+            </svg>
+          </span>
+          <span>GenePath<small>Enrichment Runner</small></span>
+        </a>
+        <nav class="nav" aria-label="页面导航">
+          <a href="#problem">背景 Background</a>
+          <a href="#workflow">流程 Workflow</a>
+          <a href="#interface">界面 Interface</a>
+        </nav>
+        <a class="btn btn--primary btn--sm" href="/">进入工作台 →</a>
+        <button class="menu-btn" id="menuBtn" aria-label="展开导航">☰</button>
+      </div>
+      <nav class="nav" id="mobileNav" aria-label="移动端导航" style="display:none;padding:0 24px 16px;flex-direction:column;gap:10px">
+        <a href="#problem">背景 Background</a><a href="#workflow">流程 Workflow</a><a href="#interface">界面 Interface</a>
+      </nav>
+    </header>
+
+    <!-- ===== hero ===== -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Bioinformatics · Reproducibility</span>
+          <h1><span>把一组基因</span><span class="grad">变成可复核的记录</span></h1>
+          <p class="hero__lead">
+            GenePath Runner 不重新实现富集算法，而是把<strong>谁、用什么输入、什么参数、在哪个数据源版本下、得到了什么</strong>完整留下来——让三个月前的那张图，依然说得清来处。
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/">进入工作台 · Explore the app</a>
+            <a class="btn btn--ghost" href="#workflow">看看如何运作 ↓</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat"><b>5 类</b><span>归档产物 Artifacts</span></div>
+            <div class="stat"><b>SHA-256</b><span>输入指纹 Fingerprint</span></div>
+            <div class="stat"><b>1 文件</b><span>SQLite 全状态</span></div>
+            <div class="stat"><b>0</b><span>二次统计 Recompute</span></div>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="window">
+            <div class="window__bar"><i></i><i></i><i></i><span>run_5028502f1ddc · manifest.json</span></div>
+            <div class="window__body">
+              <div class="mini-row"><span class="mini-dot"></span><span class="mini-tag">GO:BP</span><span class="mini-bar" style="--w:82%"></span><span class="mini-tag">3.2e-08</span></div>
+              <div class="mini-row"><span class="mini-dot b"></span><span class="mini-tag">KEGG</span><span class="mini-bar" style="--w:64%"></span><span class="mini-tag">1.1e-05</span></div>
+              <div class="mini-row"><span class="mini-dot c"></span><span class="mini-tag">Reactome</span><span class="mini-bar" style="--w:48%"></span><span class="mini-tag">4.7e-04</span></div>
+              <div class="mini-row"><span class="mini-dot"></span><span class="mini-tag">WikiPathways</span><span class="mini-bar" style="--w:31%"></span><span class="mini-tag">8.0e-03</span></div>
+            </div>
+          </div>
+          <div class="float-card" data-reveal>
+            <small>Data version</small>
+            <code>e114_eg62_p19_9dc92ac8</code>
+            <div class="ok">✓ Raw request / response archived</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== problem ===== -->
+    <section class="sec sec--tint" id="problem">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow">01 · Why it exists</span>
+          <h2>科研里最难的，<span class="hl">不是跑一次分析</span></h2>
+          <p>而是三个月后，还能说清那次分析到底发生了什么。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card" data-reveal>
+            <div class="card__icon">⌛</div>
+            <span class="en">The problem</span>
+            <h3>图还在，证据没了</h3>
+            <p>结果图放进论文，但当时用的注释版本、被丢弃的基因、具体参数，往往只留在某个人的终端历史里。</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__icon teal">⛓</div>
+            <span class="en">Our answer</span>
+            <h3>每次运行都带证据</h3>
+            <p>原始请求体、响应 JSON、数据源版本、任务日志与输入 SHA-256 一起落盘，第三方可以逐字节复核。</p>
+          </article>
+          <article class="card" data-reveal>
+            <div class="card__icon amber">🔁</div>
+            <span class="en">Re-run ≠ Review</span>
+            <h3>回看与重跑分开</h3>
+            <p>打开历史是当时的存档，不会重新请求上游；「重新运行」永远创建一条新记录，旧记录原封不动。</p>
+          </article>
+        </div>
+        <div class="boundary" data-reveal>
+          <div>
+            <h3>科学边界 · Scientific boundary</h3>
+            <p>所有富集数字都来自 g:Profiler 的返回值。GenePath 只负责编排、记录与导出，不生产新的生物学结论。</p>
+          </div>
+          <div class="boundary__no">
+            <span>不重算 p 值</span><span>不修改上游统计量</span><span>不生成生物学结论</span><span>不缓存上游结果</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== workflow ===== -->
+    <section class="sec" id="workflow">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow">02 · How it works</span>
+          <h2>四步，<span class="hl">从基因列表到可交付报告</span></h2>
+          <p>前端只做校验与展示；真正的编排在 Go 后端，外部调用只有一个：g:Profiler REST。</p>
+        </div>
+        <div class="flow">
+          <article class="step" data-reveal>
+            <h3>规范化输入</h3>
+            <p>换行 / 逗号 / 分号 / 空格分隔均可，去重、去空白、大小写归一，上限 2000 个。</p>
+          </article>
+          <article class="step" data-reveal>
+            <h3>生成指纹</h3>
+            <p>对排序、小写、去重后的基因集加物种做 <code>SHA-256</code>。顺序与大小写不同 → 同一哈希。</p>
+          </article>
+          <article class="step" data-reveal>
+            <h3>调用与落盘</h3>
+            <p>后台 worker 调用 g:Profiler，记录 HTTP 状态、耗时、请求/响应体积，原样落盘。</p>
+          </article>
+          <article class="step" data-reveal>
+            <h3>导出与复核</h3>
+            <p>生成 <code>manifest.json</code>、HTML / Markdown 报告；每个归档文件都带 SHA-256。</p>
+          </article>
+        </div>
+        <div class="provenance">
+          <div class="prov" data-reveal><b>① Input hash</b><span>规范化基因集 + 物种 → <code>bab8f9850a06…</code></span></div>
+          <div class="prov" data-reveal><b>② Raw exchange</b><span>request.json / response.json 原样保存，不改写。</span></div>
+          <div class="prov" data-reveal><b>③ Data version</b><span><code>e114_eg62_p19_9dc92ac8</code> 写入报告，版本变化会明确提示。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== interface ===== -->
+    <section class="sec sec--tint" id="interface">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow">03 · Interface</span>
+          <h2>真实界面，<span class="hl">真实运行快照</span></h2>
+          <p>以下截图来自一次真实运行导出的只读快照；点击标签切换页面预览，或进入工作台亲自浏览。</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="界面预览切换">
+          <button class="tab is-active" role="tab" aria-selected="true" data-shot="/assets/screens/p4-dashboard.png" data-caption="工作台 Dashboard · 关键指标、趋势与最近运行">工作台 Dashboard</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="/assets/screens/p4-new.png" data-caption="新建分析 New run · 基因输入、物种与参数">新建分析 New run</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="/assets/screens/p4-results.png" data-caption="结果 Results · 富集条形图、表格与溯源">结果 Results</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="/assets/screens/p4-history.png" data-caption="运行历史 History · 搜索、筛选与状态">运行历史 History</button>
+        </div>
+        <div class="shot-frame" data-reveal>
+          <div class="shot-frame__top"><i></i><i></i><i></i><span>localhost:8080 · GenePath Runner</span></div>
+          <img id="shotImg" src="/assets/screens/p4-dashboard.png" alt="GenePath Runner 工作台界面截图" />
+        </div>
+        <p class="shot-caption" id="shotCaption">工作台 Dashboard · 关键指标、趋势与最近运行</p>
+        <div style="text-align:center;margin-top:24px">
+          <a class="btn btn--primary" href="/">打开完整工作台 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== footer ===== -->
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__in">
+          <div>
+            <a class="brand" href="#top">
+              <span class="brand__mark" aria-hidden="true">GP</span>
+              <span>GenePath<small>Enrichment Runner</small></span>
+            </a>
+            <p>GenePath Runner 是一个围绕 g:Profiler 的运行记录与可复现性平台。Go + SQLite + 原生 HTML/CSS/JS，单文件部署，无构建链。</p>
+          </div>
+          <nav class="footer__links" aria-label="页脚导航">
+            <a href="/">工作台</a><a href="#workflow">流程</a><a href="#problem">科学边界</a><a href="/README.md">项目说明</a>
+          </nav>
+        </div>
+        <div class="footer__bottom">
+          <span>© 2026 GenePath Runner · MIT License</span>
+          <span>Data source: g:Profiler REST · 本站为只读静态展示快照</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var img = document.getElementById('shotImg');
+        var cap = document.getElementById('shotCaption');
+        document.querySelectorAll('.tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            document.querySelectorAll('.tab').forEach(function (t) {
+              t.classList.remove('is-active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+            img.src = tab.dataset.shot;
+            img.alt = tab.textContent.trim() + ' 界面截图';
+            cap.textContent = tab.dataset.caption;
+          });
+        });
+        var btn = document.getElementById('menuBtn');
+        var nav = document.getElementById('mobileNav');
+        btn.addEventListener('click', function () {
+          nav.style.display = nav.style.display === 'none' ? 'flex' : 'none';
+        });
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+        } else {
+          document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('in'); });
+        }
+      })();
+    </script>
+  </body>
+</html>

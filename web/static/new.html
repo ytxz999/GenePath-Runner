@@ -57,6 +57,10 @@
         </a>
       </nav>
 
+      <a class="nav__item showcase-home" href="/landing" title="返回项目展示页">
+        <i data-icon="arrowLeft"></i>返回展示页 <small style="opacity:.55">Showcase</small>
+      </a>
+
       <div class="sidebar__footer">
         <div class="provider-card">
           <div class="provider-card__top">
@@ -95,10 +99,10 @@
       <main class="content">
         <div class="page-head" data-reveal>
           <div class="page-head__main">
-            <h2 data-split>提交一组基因做富集分析</h2>
+            <h2>提交一组基因，看看它们指向哪些通路</h2>
             <p>
-              粘贴基因符号（每行一个，或用逗号、空格分隔），选择物种与注释来源。
-              提交后会生成一条运行记录，包含输入哈希、参数与完整审计轨迹。
+              粘贴基因符号，选择物种，点「开始分析」即可。我们会自动调用 g:Profiler
+              完成富集分析，并把结果和来源信息完整保存下来。
             </p>
           </div>
         </div>
@@ -106,145 +110,159 @@
         <div class="notice mt-10" role="status" data-reveal>
           <i data-icon="info"></i>
           <div>
-            提交后任务进入本地队列，由后台 worker 调用 <strong>g:Profiler REST API</strong>
-            完成富集分析（通常 1～3 秒）。原始请求与响应会完整保存，便于复核。
-            打开结果页后会自动刷新到分析完成。
+            不知道从哪开始？直接用下面的示例基因集，点一下就能看到一份真实的分析结果。
+            分析通常 1～3 秒完成。
           </div>
         </div>
+
+        <section class="card mt-14" data-reveal>
+          <div class="card__head card__head--bordered">
+            <div>
+              <div class="card__title">
+                <i data-icon="spark" data-size="16"></i> 示例分析
+              </div>
+              <div class="card__subtitle">
+                选一个现成的基因集，点「开始分析」即可生成真实运行记录
+              </div>
+            </div>
+            <div class="card__actions">
+              <span class="text-xs muted">通常 1～3 秒出结果</span>
+            </div>
+          </div>
+          <div class="card__body pt-16">
+            <div class="example-grid">
+              <div class="example-card">
+                <div class="example-card__title">
+                  <i data-icon="target" data-size="15"></i>细胞周期调控
+                </div>
+                <div class="example-card__desc">
+                  24 个与细胞分裂、周期检查点相关的基因。
+                </div>
+                <div class="example-card__meta">
+                  <span class="badge badge--plain">24 个基因</span>
+                </div>
+                <div class="example-card__foot">
+                  <button type="button" class="btn btn--primary btn--sm" data-example="cell-cycle">
+                    <i data-icon="arrowRight" data-size="13"></i>开始分析
+                  </button>
+                </div>
+              </div>
+
+              <div class="example-card">
+                <div class="example-card__title">
+                  <i data-icon="flask" data-size="15"></i>细胞凋亡
+                </div>
+                <div class="example-card__desc">
+                  18 个与细胞程序性死亡相关的基因。
+                </div>
+                <div class="example-card__meta">
+                  <span class="badge badge--plain">18 个基因</span>
+                </div>
+                <div class="example-card__foot">
+                  <button type="button" class="btn btn--primary btn--sm" data-example="apoptosis">
+                    <i data-icon="arrowRight" data-size="13"></i>开始分析
+                  </button>
+                </div>
+              </div>
+
+              <div class="example-card">
+                <div class="example-card__title">
+                  <i data-icon="gene" data-size="15"></i>T 细胞活化
+                </div>
+                <div class="example-card__desc">
+                  26 个与免疫细胞信号和活化相关的基因。
+                </div>
+                <div class="example-card__meta">
+                  <span class="badge badge--plain">26 个基因</span>
+                </div>
+                <div class="example-card__foot">
+                  <button type="button" class="btn btn--primary btn--sm" data-example="immune">
+                    <i data-icon="arrowRight" data-size="13"></i>开始分析
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="field__hint example-note mt-10">
+              示例会直接创建一个新的分析记录，不需要填写任何参数。
+            </p>
+          </div>
+        </section>
 
         <div class="split mt-14">
           <form class="card" id="analysisForm" novalidate data-reveal data-spotlight>
             <div class="card__head card__head--bordered">
               <div>
                 <div class="card__title">
-                  <i data-icon="flask" data-size="16"></i> 分析定义
+                  <i data-icon="flask" data-size="16"></i> 自己提交
                 </div>
-                <div class="card__subtitle">带 * 的字段为必填项</div>
+                <div class="card__subtitle">只需两项：基因列表和物种</div>
               </div>
             </div>
 
             <div class="card__body pt-16">
               <div class="form-grid">
                 <div class="field">
-                  <label class="field__label" for="runLabel">任务名称</label>
-                  <input
-                    class="input"
-                    id="runLabel"
-                    name="label"
-                    type="text"
-                    maxlength="80"
-                    placeholder="例如：细胞周期基因集 — HeLa 同步化"
-                    autocomplete="off"
-                  />
-                  <span class="field__hint">留空时后端会使用默认名称。</span>
-                </div>
-
-                <div class="field">
                   <label class="field__label" for="organism">
                     物种 <span class="req">*</span>
                   </label>
                   <select class="select" id="organism" name="organism">
-                    <option value="hsapiens">人 · Homo sapiens</option>
+                    <option value="hsapiens">人</option>
+                    <option value="mmusculus">小鼠</option>
+                    <option value="rnorvegicus">大鼠</option>
                   </select>
-                  <span class="field__hint">物种决定基因符号的匹配规则。</span>
+                  <span class="field__hint">选择你的基因来自哪种生物。</span>
                 </div>
-              </div>
 
-              <div class="field mt-14" id="genesField">
-                <div class="gene-input-head">
+                <div class="field">
                   <label class="field__label" for="genes">
                     基因列表 <span class="req">*</span>
                   </label>
                   <span class="gene-counter" id="geneCounter">
                     有效 <strong id="geneValid">0</strong>
-                    <span class="rejected">· 无效 <span id="geneRejected">0</span></span>
-                    <span class="muted">/ 上限 <span id="geneMax">2000</span></span>
                   </span>
-                </div>
+                  <div class="textarea-wrap">
+                    <textarea
+                      class="textarea"
+                      id="genes"
+                      name="genes"
+                      spellcheck="false"
+                      maxlength="40000"
+                      placeholder="每行一个基因符号，例如 TP53；也可以直接粘贴 Excel 的一列。&#10;支持逗号、分号、空格分隔，重复项会自动去掉。"
+                      aria-describedby="genesHint genesError"
+                    ></textarea>
+                  </div>
 
-                <div class="textarea-wrap">
-                  <textarea
-                    class="textarea"
-                    id="genes"
-                    name="genes"
-                    spellcheck="false"
-                    maxlength="40000"
-                    placeholder="每行一个基因符号，例如 TP53；也可以直接粘贴 Excel 的一列。&#10;支持逗号、分号、空格分隔，重复项会自动去重。"
-                    aria-describedby="genesHint genesError"
-                  ></textarea>
-                </div>
+                  <div class="textarea-tools">
+                    <button type="button" class="mini-btn" id="clearGenes">
+                      <i data-icon="trash" data-size="12"></i>清空
+                    </button>
+                    <button type="button" class="mini-btn" id="pasteFocus">
+                      <i data-icon="upload" data-size="12"></i>聚焦输入
+                    </button>
+                  </div>
 
-                <div class="textarea-tools">
-                  <button type="button" class="mini-btn" id="clearGenes">
-                    <i data-icon="trash" data-size="12"></i>清空
-                  </button>
-                  <button type="button" class="mini-btn" id="pasteFocus">
-                    <i data-icon="upload" data-size="12"></i>聚焦输入
-                  </button>
-                </div>
+                  <div class="field__error" id="genesError"></div>
+                  <span class="field__hint" id="genesHint">
+                    支持从 Excel 直接粘贴一列；大小写和顺序不影响结果。
+                  </span>
 
-                <div class="field__error" id="genesError"></div>
-                <span class="field__hint" id="genesHint">
-                  基因符号只允许字母、数字和 <code class="mono">- _ .</code>；
-                  大小写不敏感，重复项会自动去重。支持从 Excel 直接粘贴一列。
-                </span>
-
-                <div class="sample-row">
-                  <span class="text-xs muted align-center">示例基因集：</span>
-                  <button type="button" class="chip" data-sample="cell-cycle">细胞周期调控 · 24 个</button>
-                  <button type="button" class="chip" data-sample="apoptosis">细胞凋亡 · 18 个</button>
-                  <button type="button" class="chip" data-sample="immune">T 细胞活化 · 26 个</button>
-                </div>
-              </div>
-
-              <hr class="divider mt-14" />
-
-              <div class="section-head">
-                <h3>分析参数</h3>
-                <span class="section-head__hint">参数会原样记录，便于复现</span>
-              </div>
-
-              <div class="field">
-                <span class="field__label">注释来源 <span class="req">*</span></span>
-                <div class="check-grid" id="sourcesBox">
-                  <span class="text-sm muted">加载中…</span>
-                </div>
-                <span class="field__hint">至少选择一个；来源越多，请求耗时越长。</span>
-              </div>
-
-              <div class="form-grid form-grid--3 mt-14">
-                <div class="field">
-                  <label class="field__label" for="significance">显著性阈值</label>
-                  <select class="select" id="significance">
-                    <option value="0.05">0.05（常用）</option>
-                    <option value="0.01">0.01</option>
-                    <option value="0.001">0.001</option>
-                    <option value="0.1">0.10</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label class="field__label" for="correction">多重检验校正</label>
-                  <select class="select" id="correction">
-                    <option value="g_SCS">g:SCS（推荐）</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label class="field__label" for="background">背景基因集</label>
-                  <select class="select" id="background">
-                    <option value="annotated">仅注释基因</option>
-                    <option value="known">全部已知基因</option>
-                  </select>
+                  <div class="sample-row">
+                    <span class="text-xs muted align-center">试试示例：</span>
+                    <button type="button" class="chip" data-sample="cell-cycle">细胞周期</button>
+                    <button type="button" class="chip" data-sample="apoptosis">细胞凋亡</button>
+                    <button type="button" class="chip" data-sample="immune">T 细胞活化</button>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="card__footer gap-12">
               <button type="submit" class="btn btn--primary" id="submitBtn" data-magnetic="6" data-spark>
-                <i data-icon="arrowRight"></i>提交分析
+                <i data-icon="arrowRight"></i>开始分析
               </button>
               <button type="button" class="btn btn--ghost" id="resetBtn">重置</button>
               <span class="pagination__spacer"></span>
-              <span class="text-xs muted" id="submitHint">提交后由后台 worker 调用 g:Profiler 分析</span>
+              <span class="text-xs muted" id="submitHint">分析完成后会自动打开结果页</span>
             </div>
           </form>
 
@@ -263,41 +281,10 @@
                     <dd id="sumGenes">0</dd>
                   </div>
                   <div class="summary-list__row">
-                    <dt>重复项</dt>
-                    <dd id="sumDuplicates">0</dd>
-                  </div>
-                  <div class="summary-list__row">
-                    <dt>无效符号</dt>
-                    <dd id="sumRejected">0</dd>
-                  </div>
-                  <div class="summary-list__row">
                     <dt>物种</dt>
                     <dd id="sumOrganism">人</dd>
                   </div>
-                  <div class="summary-list__row">
-                    <dt>注释来源</dt>
-                    <dd id="sumSources">1 个</dd>
-                  </div>
-                  <div class="summary-list__row">
-                    <dt>阈值 / 校正</dt>
-                    <dd id="sumParams">0.05 · g:SCS</dd>
-                  </div>
                 </dl>
-
-                <div class="mt-10">
-                  <div class="text-xs muted mb-5">
-                    输入哈希（sha256，用于识别重复提交）
-                  </div>
-                  <div class="hash-box">
-                    <span class="dot" aria-hidden="true"></span>
-                    <code id="sumHash">等待输入…</code>
-                  </div>
-                </div>
-
-                <div class="notice notice--info mt-10" id="duplicateNotice" hidden>
-                  <i data-icon="info"></i>
-                  <div id="duplicateText"></div>
-                </div>
               </div>
             </section>
 
@@ -313,21 +300,19 @@
                   <div class="timeline__item timeline__item--success">
                     <div class="timeline__kind">1 · 校验与入库</div>
                     <div class="timeline__msg">
-                      服务端重新校验基因符号、去重、计算输入哈希，并写入运行记录。
+                      服务端重新整理基因列表，并写入一条分析记录。
                     </div>
                   </div>
                   <div class="timeline__item">
                     <div class="timeline__kind">2 · 入队与执行</div>
                     <div class="timeline__msg">
-                      任务状态从「排队中」变为「运行中」，worker 用一次 HTTP POST 调用
-                      g:Profiler，并受超时与重试策略约束。
+                      后台调用 g:Profiler 完成富集分析，通常 1～3 秒。
                     </div>
                   </div>
                   <div class="timeline__item">
-                    <div class="timeline__kind">3 · 结果、溯源与报告</div>
+                    <div class="timeline__kind">3 · 结果与报告</div>
                     <div class="timeline__msg">
-                      返回的条目按上游数值原样入库，同时保存原始 JSON、数据源版本与
-                      HTTP 状态；报告可下载为 Markdown。
+                      结果表格、图表和来源信息会一起保存，可随时回看或下载报告。
                     </div>
                   </div>
                 </div>
@@ -338,8 +323,7 @@
               <div class="card__body card__body--tight pt-14">
                 <div class="text-xs muted lh-6">
                   <strong class="text-2">科学诚信提示</strong><br />
-                  GenePath 不重新计算 p 值，也不生成生物学结论。显著条目仅代表
-                  g:Profiler 的统计输出，仍需结合文献与实验验证。
+                  GenePath 不重新计算 p 值，也不生成生物学结论。结果仍需结合文献与实验验证。
                 </div>
               </div>
             </section>

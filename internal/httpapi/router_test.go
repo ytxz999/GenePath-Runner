@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -398,5 +399,45 @@ func TestPagesAreServed(t *testing.T) {
 	}
 	if !strings.Contains(rec.Body.String(), "GenePath") {
 		t.Fatalf("unexpected index body: %s", rec.Body.String())
+	}
+}
+
+// Asset URLs must carry the router version as a query so a rebuilt binary
+// invalidates browser caches instead of letting stale CSS/JS produce
+// rendering ghosts (doubled headings, missing example cards).
+func TestPageAssetURLsAreVersioned(t *testing.T) {
+	f := newFixture(t, true)
+	for _, path := range []string{"/", "/new", "/history", "/runs/run_x"} {
+		rec := f.do(t, http.MethodGet, path, nil)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s status = %d", path, rec.Code)
+		}
+		body := rec.Body.String()
+		// Every .css/.js asset reference must carry the version query. The
+		// favicon is intentionally unversioned: a stale icon is harmless.
+		// Pages use different stylesheets (the homepage uses landing.css +
+		// home.css; the app pages use pages.css), so assert versioning on
+		// whatever assets the page actually references instead of a fixed file.
+		assets := regexp.MustCompile(`/assets/[A-Za-z0-9_./-]+\.(?:css|js)`).FindAllString(body, -1)
+		if len(assets) == 0 {
+			t.Fatalf("%s: no versioned css/js assets found: %s", path, body[:min(400, len(body))])
+		}
+		for _, m := range assets {
+			if !strings.Contains(body, m+"?v=0.2.0") {
+				t.Fatalf("%s: asset %q is not versioned", path, m)
+			}
+		}
+	}
+}
+
+// The asset handler must still serve files when the version query is present.
+func TestAssetsServeWithVersionQuery(t *testing.T) {
+	f := newFixture(t, true)
+	rec := f.do(t, http.MethodGet, "/assets/css/pages.css?v=0.2.0", nil)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d", rec.Code)
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.Contains(ct, "text/css") {
+		t.Fatalf("content-type = %q", ct)
 	}
 }

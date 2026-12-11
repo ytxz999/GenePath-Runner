@@ -38,6 +38,30 @@ func TestRewriteHTMLRejectsPageWithoutAPI(t *testing.T) {
 	}
 }
 
+func TestRewriteStandaloneHTMLMakesURLsRelative(t *testing.T) {
+	in := `<link rel="stylesheet" href="/assets/css/landing.css" />
+<img src="/assets/screens/p4-new.png" />
+<button data-shot="/assets/screens/p4-results.png"></button>
+<a class="btn" href="/">进入工作台</a>
+<a href="/README.md">项目说明</a>`
+
+	out := rewriteStandaloneHTML(in)
+	for _, want := range []string{
+		`href="assets/css/landing.css"`,
+		`src="assets/screens/p4-new.png"`,
+		`data-shot="assets/screens/p4-results.png"`,
+		`href="index.html"`,
+		`href="https://github.com/ytxz999/GenePath-Runner#readme"`,
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("output missing %q\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, `href="/`) || strings.Contains(out, `src="/`) {
+		t.Errorf("root-absolute URL survived:\n%s", out)
+	}
+}
+
 func TestRewriteJSReplacesRunRoutes(t *testing.T) {
 	in := `window.location.href = "/runs/" + encodeURIComponent(run.id);
 window.history.replaceState(null, "", "/history" + (qs ? "?" + qs : ""));

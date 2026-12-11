@@ -1,0 +1,163 @@
+/* ==========================================================================
+   GenePath Runner — Function-panel polish
+   功能界面减负 + 流畅体验 · 只改外观不改逻辑
+   纯 CSS 增强层：不新增 DOM、不改动任何 id、不触碰 home.js 业务逻辑。
+   加载顺序：landing → home → biomed → bio-art → premium → function-polish
+   ========================================================================== */
+
+/* ---------- 1. 呼吸感：全区加大内边距与行距 ---------- */
+.app-panel { padding: 40px 44px 46px; }
+.panel-head { margin-bottom: 30px; }
+.panel-head h3 { font-family: var(--serif); font-size: 24px; letter-spacing: -.02em; }
+.panel-head p { font-size: 13.5px; line-height: 1.7; }
+.ex-grid { gap: 18px; margin-bottom: 36px; }
+.ex-card { padding: 22px 20px 20px; }
+.ex-card small { line-height: 1.65; }
+.form-grid { gap: 30px; }
+.field { margin-bottom: 22px; }
+.field textarea { min-height: 200px; }
+.side-box { padding: 24px; }
+.summary-line { padding: 13px 0; }
+.run-row { padding: 16px 18px; }
+.term { padding: 14px 18px; row-gap: 10px; }
+.result-meta { gap: 14px; margin-bottom: 26px; }
+.meta-cell { padding: 14px 16px; }
+
+/* ---------- 2. 分区标签：用伪元素做步骤感（不改 DOM） ---------- */
+.ex-grid::before,
+.form-grid::before {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 2px;
+}
+.ex-grid::before { content: "01 · 快速示例 / QUICK START"; }
+.form-grid::before { content: "02 · 自定义输入 / CUSTOM INPUT"; }
+.ex-grid::after,
+.form-grid::after {
+  grid-column: 1 / -1;
+  content: ""; display: block; height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), transparent 70%);
+  margin: -8px 0 6px;
+}
+.side-box::before {
+  content: "03 · 摘要与提交 / SUMMARY";
+  display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em;
+  color: var(--teal); text-transform: uppercase;
+  padding-bottom: 12px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+/* 结果页的两个内嵌小标题，做成带序号的分区标题 */
+#gpResultBody > div[style*="font-weight:700"] {
+  font-size: 13.5px !important; font-weight: 800 !important;
+  letter-spacing: .02em; margin: 26px 0 12px !important;
+  padding-left: 13px; position: relative;
+}
+#gpResultBody > div[style*="font-weight:700"]::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 15px; border-radius: 3px;
+  background: linear-gradient(180deg, var(--teal), var(--accent));
+}
+
+/* ---------- 3. 通透排版：斑马纹 + 弱化密集边框 + 悬停高亮 ---------- */
+.run-table { border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.run-row:nth-of-type(even):not(.run-row--head) { background: var(--surface-2); }
+.run-row { border-bottom-color: var(--line); transition: background .18s, transform .18s; }
+.run-row:not(.run-row--head):hover { background: var(--accent-soft); transform: translateX(4px); }
+.run-row--head { border-bottom: 1px solid var(--line-strong); }
+.terms { box-shadow: var(--shadow-sm); }
+.term:nth-of-type(even):not(.term--head) { background: var(--surface-2); }
+.term:not(.term--head) { transition: background .18s; }
+.term:not(.term--head):hover { background: var(--accent-soft); }
+.term__name { font-weight: 700; }
+.term__p { font-weight: 700; color: var(--accent-deep); }
+.gene-chip { box-shadow: 0 1px 0 rgba(47, 98, 230, .12); }
+.meta-cell { background: var(--surface-2); }
+.artifacts a { background: var(--surface-2); }
+.artifacts a:hover { background: var(--accent-soft); }
+
+/* ---------- 4. 流畅反馈：面板淡入 + 列表逐个浮现 + 空/加载态 ---------- */
+@keyframes fpRowIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.run-row:not(.run-row--head),
+.term:not(.term--head),
+.mini-run,
+.gene-chip {
+  animation: fpRowIn .42s cubic-bezier(.22, 1, .36, 1) both;
+}
+.run-row:nth-of-type(1) { animation-delay: .02s; }
+.run-row:nth-of-type(2) { animation-delay: .06s; }
+.run-row:nth-of-type(3) { animation-delay: .10s; }
+.run-row:nth-of-type(4) { animation-delay: .14s; }
+.run-row:nth-of-type(5) { animation-delay: .18s; }
+.run-row:nth-of-type(6) { animation-delay: .22s; }
+.run-row:nth-of-type(n+7) { animation-delay: .26s; }
+.term:nth-of-type(1) { animation-delay: .02s; }
+.term:nth-of-type(2) { animation-delay: .05s; }
+.term:nth-of-type(3) { animation-delay: .08s; }
+.term:nth-of-type(4) { animation-delay: .11s; }
+.term:nth-of-type(5) { animation-delay: .14s; }
+.term:nth-of-type(n+6) { animation-delay: .17s; }
+.mini-run:nth-of-type(1) { animation-delay: .03s; }
+.mini-run:nth-of-type(2) { animation-delay: .08s; }
+.mini-run:nth-of-type(3) { animation-delay: .13s; }
+.mini-run:nth-of-type(4) { animation-delay: .18s; }
+.mini-run:nth-of-type(n+5) { animation-delay: .23s; }
+
+/* 空态 / 加载态：柔和脉冲，暗示「正在发生」 */
+.empty { position: relative; border: 1px dashed var(--line-strong); border-radius: var(--radius); margin: 6px 0; }
+@keyframes fpPulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.run-table .empty, .terms .empty { animation: fpPulse 1.8s ease-in-out infinite; }
+
+/* 按钮与表单：按下 + 焦点反馈 */
+.btn:active { transform: scale(.975) !important; }
+.app-tab, .ex-card, .quick, .btn, .artifacts a, .filters input, .filters select,
+.field textarea, .field select { transition: transform .18s, box-shadow .2s, border-color .2s, background .2s, color .2s; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 3px solid rgba(47, 98, 230, .55); outline-offset: 2px;
+}
+.app-tab { position: relative; }
+.app-tab.is-active::after {
+  content: ""; position: absolute; left: 18px; right: 18px; bottom: 5px; height: 2px;
+  border-radius: 2px; background: rgba(255, 255, 255, .65);
+}
+
+/* 面板切换：更顺滑的淡入位移 */
+@keyframes fpPanelIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.app-panel.is-active { animation: fpPanelIn .34s cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- 5. 风格统一：衬线小标题 + 细强调线 + 渐变状态点 ---------- */
+.side-box h4 { font-family: var(--serif); font-size: 16px; }
+.dash-card h3 { font-family: var(--serif); font-size: 17px; }
+.summary-line b { font-family: var(--serif); font-size: 18px; }
+.pill { border: 1px solid transparent; }
+.pill--succeeded { background: linear-gradient(120deg, var(--ok-soft), #f3fbf9); }
+.pill--failed { background: linear-gradient(120deg, var(--err-soft), #fff5f4); }
+.verdict { box-shadow: var(--shadow-sm); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .app-panel { padding: 30px 26px 34px; }
+  .panel-head h3 { font-size: 21px; }
+  .form-grid { gap: 22px; }
+}
+@media (max-width: 620px) {
+  .app-panel { padding: 22px 16px 26px; }
+  .ex-grid::before, .form-grid::before { font-size: 11px; }
+  .run-row, .term { padding: 13px 12px; }
+}
+
+/* ---------- 降低动态偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .run-row, .term, .mini-run, .gene-chip, .app-panel.is-active,
+  .run-table .empty, .terms .empty { animation: none !important; }
+  .mini-run__dot, .pill::before { animation: none !important; }
+  .btn:active { transform: none !important; }
+}
