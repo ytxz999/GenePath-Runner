@@ -5,6 +5,17 @@
 
 GenePath Runner 是一个**围绕 g:Profiler 的运行记录与可复现性平台**：它不重新实现富集算法，只负责把"谁、用什么输入、什么参数、在哪个数据源版本下、得到了什么"完整地留下来，并且能被第三方复核。
 
+## 项目展示站
+
+面向课程 / 作业展示的首页有一份内容、两种分发方式：
+
+| 位置 | 怎么用 |
+| --- | --- |
+| `landing.html` + `showcase.css`（仓库根目录） | 独立静态版，双击就能在浏览器打开，不需要起服务；截图引 `docs/screens/`，按钮指向 `dist/index.html`（先跑一次 `democtl build` 才有） |
+| `web/static/landing.html` | 服务端版，`go run ./cmd/server` 后访问 `/landing`；静态快照构建后是 `dist/landing.html`，随 GitHub Pages 一起发布 |
+
+两版都是明亮学术风、中英混排，内容一致：要解决的问题与科学边界、四步流程与数据溯源、真实界面截图（工作台 / 新建 / 结果 / 历史四张可切换），末尾「进入工作台」衔接到应用本体。新建 / 历史 / 结果三个页面的侧边栏都有「返回展示页」入口（`/landing`）。
+
 ## 在线演示（只读静态快照）
 
 **https://ytxz999.github.io/GenePath-Runner/**
@@ -12,7 +23,8 @@ GenePath Runner 是一个**围绕 g:Profiler 的运行记录与可复现性平�
 GitHub Pages 只能托管静态文件、跑不了 Go 后端，所以线上版本是一份**只读快照**：
 
 - 页面就是仓库里这套真实前端，数据取自一次真实运行（2026-10-30，g:Profiler 数据源 `e114_eg62_p19_9dc92ac8`）导出的 API 快照；
-- 可以浏览工作台、运行历史、结果表格与图表，下载当时真实生成的 HTML / Markdown / manifest 报告；
+- 可以浏览单页工作台、运行历史、结果表格与图表，下载当时真实生成的 HTML / Markdown / manifest 报告；
+- 「最近运行」中的 DNA 损伤应答那一条，就是回放动画（04 · Live animation）所用的同一次运行，两处数字一致；
 - 输入框能体验实时校验与哈希计算——哈希规则与后端 `internal/gene.Hash` 逐字节一致——但**提交不会写入数据**，也不会调用上游；
 - 页面底部常驻提示条说明这是快照，不把演示数据伪装成实时结果。
 
@@ -35,6 +47,8 @@ go run ./cmd/democtl serve -dir dist -addr 127.0.0.1:8099
 ```
 
 ![工作台](docs/screens/p4-dashboard.png)
+
+其余页面与边界状态（历史、新建、结果、报告、移动端）的截图都在 [`docs/screens/`](docs/screens)，命名规则 `p4-*` 是最近一代。展示页的样张是 `web/static/assets/screens/` 下那四张。
 
 ---
 
@@ -69,6 +83,9 @@ GenePath Runner 把每次分析都当成一次**带证据的运行**：
 | 报告导出 | HTML（自包含、可打印）、Markdown、manifest.json，全部可从页面下载 |
 | 重跑 | "重新运行"用同一输入与参数新建一次运行，旧记录保持不变；明确区分"回看存档"与"重新执行" |
 | 历史与工作台 | 真实统计（总数/成功/失败/平均耗时/14 天趋势/来源分布）、搜索与筛选、空状态设计 |
+| 单页工作台 | 首页把「新建 / 历史 / 结果」三块面板收进同一页，点标签就地切换，不用在页面之间跳；首屏有可拖拽的 3D DNA 双螺旋、ASCII 渐变背景与真实运行回放卡片 |
+| 运行过程动画 | 首页「04 · Live animation」把一次真实运行拆成四个站点（输入基因 → 调度 worker → 上游调用 → 注释条目），计数与耗时取自 run 的真实事件（6 genes / 8 ms / 2.73 s / 111 terms），可重播 |
+| 视觉层 | v2 / v3 / v4 三层渐进式改造：统一设计 token、动效与滚动揭示、键盘可达与对比度修复、`prefers-reduced-motion` / `forced-colors` / 打印样式 |
 | 工程化 | 单元与集成测试、GitHub Actions CI、Dockerfile、docker-compose、Makefile、严格 CSP、结构化错误响应 |
 
 ### 未实现（明确不做，或留待以后）
@@ -97,6 +114,8 @@ go build -o bin/genepath.exe ./cmd/server    # Windows
 ```
 
 打开 <http://127.0.0.1:8080>，在"新建分析"里粘贴几个基因（例如 `TP53, BAX, CDKN1A, MDM2, BBC3`），提交后几秒内会看到真实结果。
+
+首页就是工作台：Hero 下面是「新建 / 历史 / 结果」三块可直接切换的面板，再往下是概览、问题背景、运行回放动画与四步流程。想看展示页则访问 <http://127.0.0.1:8080/landing>；不启动服务也可以直接双击仓库根目录的 `landing.html`。
 
 首次启动会自动建库（`data/genepath.db`）并创建 `data/artifacts/`。若想先看看界面，可加 `-seed=true` 写入 42 条**明确标记为「演示数据」**的示例记录（页面会显示「演示数据」徽章，不会伪装成真实分析）。
 
@@ -278,6 +297,7 @@ curl -s http://127.0.0.1:8080/api/v1/runs/run_xxxx/manifest.json | jq .data_vers
 
 ```text
 cmd/server/                 入口：参数、装配、优雅停机
+cmd/democtl/                静态快照工具：capture 抓 API / build 打包 / serve 本地预览
 internal/
   catalog/                  物种、来源、参数枚举（与前端共享的"字典"）
   config/                   默认配置与 env 覆盖
@@ -292,12 +312,23 @@ internal/
   httpapi/                  路由、handler、错误映射、安全头
 web/
   embed.go                  go:embed 整个前端
-  static/                   index.html / new.html / results.html / history.html
-    assets/css/             tokens / app / pages / polish / v2 / v3 / v4 / 404（独立 404 页）
+  static/
+    index.html              单页工作台（首页）：Hero + 00～05 六个分节，含运行回放动画
+    landing.html            展示首页（服务端版，路由 /landing）
+    new.html  history.html  results.html
+    assets/css/             tokens / app / pages / polish / 404（独立 404 页）
+                            + v2 / v3 / v4 三层视觉
+                            + home / landing / pipeline / premium / biomed / bio-art
+                              / dark-unify / folder / function-polish / gradient-ascii / ui-polish
     assets/js/              api / ui / motion / v3 / v4 / 各页面脚本（原生 ES2020）
+                            + home / pipeline / premium / dna-three / dna-viewer
+    assets/js/vendor/       three.min.js / folder.js / gradient-ascii.js（本地内置，不走 CDN）
+    assets/screens/         展示页用的真实界面截图
+  demo/                     static 快照：demo.js 拦截 fetch，fixtures/ 是真实运行的 API 快照，404.html
+landing.html  showcase.css  展示页的独立静态版（双击可开，不依赖服务）
 docs/
-  API.md  DESIGN.md  testing.md  screens/
-Dockerfile  docker-compose.yml  Makefile  .github/workflows/ci.yml
+  API.md  DESIGN.md  testing.md  deploy.md  screens/
+Dockerfile  docker-compose.yml  Makefile  .github/workflows/ci.yml  .github/workflows/pages.yml
 ```
 
 ---
@@ -310,17 +341,20 @@ go test ./... -count=1
 
 覆盖的内容包括：输入解析与哈希、参数校验边界、上游客户端（用 `httptest` 模拟 5xx、超时、坏 JSON、错误体）、队列语义（恰好一次、队列满、worker panic 隔离）、报告与 manifest 生成、HTML 转义、附件下载、重跑、404 语义、安全响应头、优雅停机、SQLite 重开后的持久化。
 
-最近一次本地测量的语句覆盖率（`go test ./... -cover`）：
+最近一次本地测量的语句覆盖率（2026-12-11，`go test ./... -coverprofile`）：
 
 | 包 | 覆盖率 |
 | --- | --- |
 | `internal/gene` | 98.0% |
 | `internal/executor` | 91.4% |
-| `internal/httpapi` | 78.3% |
+| `internal/httpapi` | 80.4% |
 | `internal/provider/gprofiler` | 74.1% |
 | `internal/service` | 64.7% |
 | `internal/repository` | 21.1% |
-| 全部语句 | **65.0%** |
+| `cmd/democtl` | 10.1% |
+| 全部语句（含无测试的 config / database / model 等） | **47.6%** |
+
+`cmd/server`、`internal/config`、`internal/database`、`internal/model`、`internal/catalog` 目前没有包内测试文件：前三者的行为通过 `httpapi` 的集成测试间接覆盖，模型与字典是纯声明式结构。
 
 功能测试矩阵、手动验证步骤与"哪些没验证"的说明见 [docs/testing.md](docs/testing.md)。
 
@@ -330,7 +364,10 @@ go test ./... -count=1
 
 - **Go + SQLite，而不是 Python + FastAPI**：项目卖点是"运行记录与工程可靠性"，Go 的静态二进制、单文件部署、并发与超时控制更直接；g:Profiler 是 HTTP 服务，用什么语言调用都一样，不需要 Python 生态。
 - **不重算 p 值**：重算会引入"和上游不一致"的风险，也会让结论失去可追溯性。GenePath 只搬运与保存。
-- **前端不用框架**：四个页面、一套设计变量，原生 JS 足够；避免构建链与依赖膨胀，也让 `go build` 之后二进制自带界面。
+- **前端不用框架**：五个页面（含展示页）、一套设计变量，原生 JS 足够；避免构建链与依赖膨胀，也让 `go build` 之后二进制自带界面。
+- **视觉效果分层叠加，而不是重写**：v2 / v3 / v4 三层各自只追加一份 CSS/JS，旧页面不回改也能逐步升级；出问题可以整层撤掉。
+- **重资源本地内置**：`three.min.js`、ASCII 渐变、折叠动画都放进 `assets/js/vendor/`，不引 CDN——离线打开、无网络也完整，且不受第三方脚本变更影响。
+- **动效可关闭**：所有揭示、视差与回放都先检查 `prefers-reduced-motion`，关闭时页面就是静态完整内容，不是"少了一半"。
 - **SQLite 单机**：瓶颈在外部 HTTP 调用而不是数据库；单机串行写入换来"一个文件就是全部状态"，便于复现与备份。
 - **轮询而不是 WebSocket**：任务通常 1–3 秒完成，轮询实现与调试成本更低，也不会多一套连接状态要维护。
 - **产物落盘 + 数据库索引**：报告是可被外部引用的文件，不应该只能从数据库重新渲染。
@@ -344,7 +381,7 @@ go test ./... -count=1
 - Docker 镜像构建与容器冒烟只配置在 CI 中，本机 Docker daemon 不可用，因此**未在本地实测**。
 - 上游可用性依赖 g:Profiler；其数据版本会随时间变化，历史记录只保证"当时是什么"，不保证"重跑一模一样"。
 - 没有实现任务取消；"中断"状态只在进程重启回收在途任务时出现。
-- 前端未做系统性的无障碍审计（键盘可达、屏幕阅读器标签只覆盖了主要控件）。
+- 前端做了针对性的无障碍修复（键盘可达、focus 可见、屏幕阅读器标签、`forced-colors` / `prefers-contrast` / 打印样式、动效可关），但**没有做过完整的外部审计**（没有跑过 axe 全量扫描，也没请真实辅助技术用户验收）。
 - 界面只有中文。
 
 ---
